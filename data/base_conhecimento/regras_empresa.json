@@ -1,0 +1,10 @@
+[
+  {"id": "RG-01", "tipo": "*", "titulo": "Limiar de confiança", "texto": "Todo documento só é arquivado automaticamente quando a confiança geral é maior ou igual ao limiar (padrão 80%) e todas as validações passam. Abaixo disso vai para a fila de revisão humana.", "acao": "revisao"},
+  {"id": "RG-02", "tipo": "*", "titulo": "Tipo desconhecido", "texto": "Documento que não corresponde a nenhum tipo da base (ata, proposta, documento genérico) nunca é arquivado automaticamente: vai para revisão humana para classificação manual.", "acao": "revisao"},
+  {"id": "NF-01", "tipo": "nota_fiscal", "titulo": "Alçada de nota fiscal", "texto": "Nota fiscal com valor total acima da alçada (padrão R$ 50.000,00) exige conferência humana antes do arquivamento e do lançamento no ERP.", "campo": "valor_total", "operador": ">", "valor": "LIMITE_ALCADA_NF", "acao": "revisao"},
+  {"id": "NF-02", "tipo": "nota_fiscal", "titulo": "Soma dos itens", "texto": "A soma dos itens da discriminação dos serviços deve ser igual ao valor total da nota fiscal, com tolerância de um centavo.", "acao": "validacao"},
+  {"id": "CT-01", "tipo": "contrato", "titulo": "Vigência do contrato", "texto": "Contrato precisa ter data de assinatura e vigência; a vigência deve terminar depois da assinatura. Contrato sem vigência vai para revisão do jurídico.", "acao": "validacao"},
+  {"id": "CT-02", "tipo": "contrato", "titulo": "CNPJ das partes", "texto": "O CNPJ da contratada e da contratante deve ter dígitos verificadores válidos. CNPJ inválido indica erro de digitação ou fraude e vai para revisão.", "acao": "validacao"},
+  {"id": "CP-01", "tipo": "comprovante_pagamento", "titulo": "Comprovante", "texto": "Comprovante de pagamento precisa de ID da transação, valor pago maior que zero e CNPJ do recebedor válido para conciliação com o contas a pagar.", "acao": "validacao"},
+  {"id": "DP-01", "tipo": "documento_pessoal", "titulo": "LGPD", "texto": "Documento pessoal é arquivado em pasta restrita com acesso controlado. O CPF é mascarado em logs, índice e painel (LGPD). CPF com dígito verificador inválido vai para revisão.", "acao": "restrito"}
+]

@@ -1,0 +1,46 @@
+[
+  {
+    "tipo": "nota_fiscal",
+    "nome": "Nota fiscal de serviços (NFS-e)",
+    "descricao": "Nota fiscal eletrônica de serviços emitida por um prestador para o tomador, com número da nota, data de emissão, CNPJ do prestador e do tomador, discriminação dos serviços em itens e valor total da nota. Tributação municipal ISS.",
+    "palavras_chave": ["nota fiscal", "nfs-e", "número da nota", "data de emissão", "prestador", "tomador", "discriminação", "valor total da nota", "iss", "tributação"],
+    "campos_obrigatorios": ["numero", "data_emissao", "emitente", "cnpj_emitente", "cnpj_destinatario", "valor_total"],
+    "parte": "emitente",
+    "numero": "numero",
+    "data": "data_emissao",
+    "pasta": "financeiro/notas-fiscais"
+  },
+  {
+    "tipo": "contrato",
+    "nome": "Contrato de prestação de serviços",
+    "descricao": "Instrumento contratual entre contratante e contratada com cláusulas de objeto, valor total do contrato, data de assinatura, vigência e foro. Identifica as partes pelo CNPJ.",
+    "palavras_chave": ["contrato", "contratante", "contratada", "cláusula", "objeto", "vigência", "assinatura", "foro", "instrumento", "partes"],
+    "campos_obrigatorios": ["numero", "contratante", "contratada", "cnpj_contratada", "valor_total", "data_assinatura"],
+    "parte": "contratada",
+    "numero": "numero",
+    "data": "data_assinatura",
+    "pasta": "juridico/contratos"
+  },
+  {
+    "tipo": "comprovante_pagamento",
+    "nome": "Comprovante de pagamento",
+    "descricao": "Comprovante bancário de pagamento ou transferência PIX com ID da transação, data do pagamento, pagador, recebedor, CNPJ e valor pago. Possui autenticação bancária.",
+    "palavras_chave": ["comprovante", "pagamento", "pix", "transferência", "id da transação", "pagador", "recebedor", "valor pago", "autenticação bancária"],
+    "campos_obrigatorios": ["id_transacao", "data_pagamento", "pagador", "recebedor", "cnpj_recebedor", "valor_pago"],
+    "parte": "recebedor",
+    "numero": "id_transacao",
+    "data": "data_pagamento",
+    "pasta": "financeiro/comprovantes"
+  },
+  {
+    "tipo": "documento_pessoal",
+    "nome": "Documento pessoal (RG/CNH)",
+    "descricao": "Documento de identificação de pessoa física, como carteira de identidade (RG) ou CNH, com nome, registro geral, CPF, data de nascimento, data de expedição e naturalidade. Contém dados pessoais sensíveis (LGPD).",
+    "palavras_chave": ["carteira de identidade", "registro geral", "rg", "cpf", "data de nascimento", "expedição", "naturalidade", "documento pessoal", "cnh"],
+    "campos_obrigatorios": ["nome", "cpf", "data_nascimento", "rg"],
+    "parte": "nome",
+    "numero": "rg",
+    "data": "data_expedicao",
+    "pasta": "restrito/documentos-pessoais"
+  }
+]

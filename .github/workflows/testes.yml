@@ -1,0 +1,33 @@
+# Lint + testes a cada push e pull request (gate antes do merge).
+name: Testes
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar Tesseract (OCR)
+        run: sudo apt-get update -q && sudo apt-get install -y -q tesseract-ocr tesseract-ocr-por
+
+      - name: Instalar dependências
+        run: pip install -r requirements.txt ruff
+
+      - name: Lint (ruff)
+        run: ruff check src tests scripts
+
+      - name: Testes
+        run: pytest
+
+      - name: Workflows do n8n em dia com o gerador
+        run: python scripts/gerar_workflows.py && git diff --exit-code n8n/workflows

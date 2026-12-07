@@ -1,0 +1,80 @@
+{
+  "contrato_ponte_alta.pdf": {
+    "tipo": "contrato",
+    "decisao": "auto",
+    "cenario": "Contrato digital completo"
+  },
+  "nfse_000123_nimbus.pdf": {
+    "tipo": "nota_fiscal",
+    "decisao": "auto",
+    "cenario": "NF digital, soma confere"
+  },
+  "scan_nf_000877_lumen.jpg": {
+    "tipo": "nota_fiscal",
+    "decisao": "auto",
+    "cenario": "NF escaneada (OCR)"
+  },
+  "contrato_casa_forte.pdf": {
+    "tipo": "contrato",
+    "decisao": "revisao",
+    "cenario": "CNPJ da contratada com dígito verificador inválido"
+  },
+  "nfse_004410_aurora.pdf": {
+    "tipo": "nota_fiscal",
+    "decisao": "revisao",
+    "cenario": "NF acima da alçada (regra da empresa)"
+  },
+  "comprovante_pix_vale_verde.pdf": {
+    "tipo": "comprovante_pagamento",
+    "decisao": "auto",
+    "cenario": "Comprovante digital"
+  },
+  "nfse_000951_vale_verde.pdf": {
+    "tipo": "nota_fiscal",
+    "decisao": "auto",
+    "cenario": "NF digital (anexo de e-mail)"
+  },
+  "scan_comprovante_nimbus.jpg": {
+    "tipo": "comprovante_pagamento",
+    "decisao": "auto",
+    "cenario": "Comprovante escaneado (OCR)"
+  },
+  "nfse_000302_lumen.pdf": {
+    "tipo": "nota_fiscal",
+    "decisao": "revisao",
+    "cenario": "Soma dos itens diferente do total"
+  },
+  "scan_rg_mariana.jpg": {
+    "tipo": "documento_pessoal",
+    "decisao": "auto",
+    "cenario": "Documento pessoal (pasta restrita, CPF mascarado)"
+  },
+  "erp_comprovante_ponte_alta.pdf": {
+    "tipo": "comprovante_pagamento",
+    "decisao": "auto",
+    "cenario": "Comprovante vindo do ERP"
+  },
+  "erp_nfse_001207_casa_forte.pdf": {
+    "tipo": "nota_fiscal",
+    "decisao": "auto",
+    "cenario": "NF vinda do ERP"
+  },
+  "erp_scan_ilegivel.jpg": {
+    "tipo": "desconhecido",
+    "decisao": "revisao",
+    "cenario": "Scan ilegível: OCR com baixa confiança, tipo não identificável"
+  },
+  "erp_ata_comite.pdf": {
+    "tipo": "desconhecido",
+    "decisao": "revisao",
+    "cenario": "Tipo fora da base de documentos"
+  },
+  "erp_contrato_nimbus.pdf": {
+    "tipo": "contrato",
+    "decisao": "auto",
+    "cenario": "Contrato vindo do ERP"
+  },
+  "_duplicados": [
+    "nfse_000123_nimbus.pdf"
+  ]
+}

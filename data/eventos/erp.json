@@ -1,0 +1,52 @@
+[
+  {
+    "evento": "documento.criado",
+    "documento": {
+      "id": "ERP-2026-00400",
+      "tipo_erp": "PAGAMENTO",
+      "arquivo_url": "/arquivos/erp_comprovante_ponte_alta.pdf",
+      "nome": "erp_comprovante_ponte_alta.pdf",
+      "criado_em": "2026-03-27T10:00:00-03:00"
+    }
+  },
+  {
+    "evento": "documento.criado",
+    "documento": {
+      "id": "ERP-2026-00401",
+      "tipo_erp": "NF_ENTRADA",
+      "arquivo_url": "/arquivos/erp_nfse_001207_casa_forte.pdf",
+      "nome": "erp_nfse_001207_casa_forte.pdf",
+      "criado_em": "2026-03-27T11:00:00-03:00"
+    }
+  },
+  {
+    "evento": "documento.criado",
+    "documento": {
+      "id": "ERP-2026-00402",
+      "tipo_erp": "NF_ENTRADA",
+      "arquivo_url": "/arquivos/erp_scan_ilegivel.jpg",
+      "nome": "erp_scan_ilegivel.jpg",
+      "criado_em": "2026-03-27T12:00:00-03:00"
+    }
+  },
+  {
+    "evento": "documento.criado",
+    "documento": {
+      "id": "ERP-2026-00403",
+      "tipo_erp": "ANEXO_GERAL",
+      "arquivo_url": "/arquivos/erp_ata_comite.pdf",
+      "nome": "erp_ata_comite.pdf",
+      "criado_em": "2026-03-28T13:00:00-03:00"
+    }
+  },
+  {
+    "evento": "documento.criado",
+    "documento": {
+      "id": "ERP-2026-00404",
+      "tipo_erp": "CONTRATO",
+      "arquivo_url": "/arquivos/erp_contrato_nimbus.pdf",
+      "nome": "erp_contrato_nimbus.pdf",
+      "criado_em": "2026-03-28T14:00:00-03:00"
+    }
+  }
+]

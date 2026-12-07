@@ -1,0 +1,4017 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triagem inteligente de documentos · simulador</title>
+<meta name="description" content="Simulador da triagem inteligente de documentos: 3 canais, OCR, agente classificador com RAG, validações, revisão humana e arquivamento, orquestrado por n8n. Dados fictícios.">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#141826;--mute:#5d6478;--line:#e4e7ef;--acc:#4f46e5;--acc2:#eef0ff;--ok:#0f9d58;--okbg:#e6f6ee;--warn:#c27c0e;--warnbg:#fff4e0;--bad:#d14343;--badbg:#fdecec;--dup:#6b7280;--dupbg:#eef0f3;--n8n:#ea4b71;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sh:0 1px 2px rgba(20,24,38,.05),0 4px 14px rgba(20,24,38,.04)}
+:root[data-tema=escuro]{--bg:#0e111a;--card:#161a26;--ink:#e8eaf2;--mute:#9aa1b5;--line:#262b3b;--acc:#8b85ff;--acc2:#23244a;--ok:#3ccf8e;--okbg:#10291f;--warn:#f0b04a;--warnbg:#2d2412;--bad:#ff6b6b;--badbg:#311719;--dup:#9aa1b5;--dupbg:#222736;--sh:none}
+@media (prefers-color-scheme:dark){:root:not([data-tema=claro]){--bg:#0e111a;--card:#161a26;--ink:#e8eaf2;--mute:#9aa1b5;--line:#262b3b;--acc:#8b85ff;--acc2:#23244a;--ok:#3ccf8e;--okbg:#10291f;--warn:#f0b04a;--warnbg:#2d2412;--bad:#ff6b6b;--badbg:#311719;--dup:#9aa1b5;--dupbg:#222736;--sh:none}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}button{font:inherit;cursor:pointer}
+.wrap{max-width:1400px;margin:0 auto;padding:0 20px 40px}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top{max-width:1400px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:12px}
+.marca{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px}.marca i{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--acc),#06b6d4);display:grid;place-items:center;color:#fff;font-style:normal;font-size:14px}
+.pill{font-size:12px;padding:3px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}.pill.vivo{color:var(--n8n);border-color:color-mix(in srgb,var(--n8n) 40%,transparent);background:color-mix(in srgb,var(--n8n) 8%,transparent)}
+.pill.vivo::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--n8n);margin-right:6px;animation:pulso 1.4s infinite}
+@keyframes pulso{50%{opacity:.3}}
+.esp{flex:1}.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:7px 12px}.btn:hover{border-color:var(--acc)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600;padding:8px 16px}.btn.pri:disabled{opacity:.6;cursor:wait}
+.btn.n8n{color:var(--n8n);border-color:color-mix(in srgb,var(--n8n) 45%,transparent);text-decoration:none;font-size:13px}
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:18px 0 10px}
+.hero h1{margin:0;font-size:22px;letter-spacing:-.01em}.hero p{margin:4px 0 0;color:var(--mute);max-width:760px}
+.status{font-family:var(--mono);font-size:12px;color:var(--mute);text-align:right;white-space:nowrap}
+.fluxo{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:6px 0 14px}
+.passo{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;position:relative;box-shadow:var(--sh);transition:border-color .3s,background .3s}
+.passo b{display:block;font-size:12.5px}.passo span{font-size:11.5px;color:var(--mute)}.passo em{position:absolute;right:9px;top:8px;font-style:normal;font-family:var(--mono);font-size:12px;color:var(--mute)}
+.passo.ativo{border-color:var(--acc);background:var(--acc2)}.passo.ativo em{color:var(--acc);font-weight:700}
+.grid{display:grid;gap:14px}.g-canais{grid-template-columns:repeat(3,1fr)}.g-kpi{grid-template-columns:repeat(8,1fr);margin:14px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh)}
+.canal{padding:12px 14px}.canal h3{margin:0;font-size:13.5px;display:flex;gap:8px;align-items:center}.canal small{color:var(--mute);font-size:12px}
+.canal ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:5px}
+.canal li{font-family:var(--mono);font-size:11px;padding:2px 7px;border-radius:6px;background:var(--dupbg);color:var(--mute);transition:all .3s}
+.canal li.auto{background:var(--okbg);color:var(--ok)}.canal li.revisao{background:var(--warnbg);color:var(--warn)}.canal li.duplicado{text-decoration:line-through}.canal li.proc{background:var(--acc2);color:var(--acc)}
+.kpi{padding:10px 12px}.kpi span{font-size:11.5px;color:var(--mute);display:block}.kpi b{font-size:21px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}.kpi.ok b{color:var(--ok)}.kpi.warn b{color:var(--warn)}.kpi.bad b{color:var(--bad)}.kpi.acc b{color:var(--acc)}
+.principal{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:14px;align-items:start}
+.sec{padding:12px 14px}.sec h2{margin:0 0 8px;font-size:14px;display:flex;align-items:center;gap:8px}.sec h2 small{color:var(--mute);font-weight:400;font-size:12px}
+.filtros{margin-left:auto;display:flex;gap:4px}.filtros button{border:1px solid var(--line);background:none;color:var(--mute);border-radius:99px;padding:2px 10px;font-size:12px}.filtros button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+table{width:100%;border-collapse:collapse}th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);text-align:left;font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:middle;font-size:13px}tbody tr{cursor:pointer;transition:background .2s}tbody tr:hover,tbody tr.sel{background:var(--acc2)}
+tr.novo{animation:entra .5s}@keyframes entra{from{opacity:0;transform:translateY(-4px)}}
+.mono{font-family:var(--mono);font-size:12px}.mute{color:var(--mute)}
+.etapas{display:flex;gap:3px}.etapas i{width:16px;height:6px;border-radius:3px;background:var(--line)}.etapas i.f{background:var(--acc)}.etapas i.c{background:var(--acc);animation:pulso 1s infinite}
+.barra{display:flex;align-items:center;gap:6px}.barra div{width:56px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}.barra div i{display:block;height:100%;border-radius:3px}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.t-auto{background:var(--okbg);color:var(--ok)}.t-revisao{background:var(--warnbg);color:var(--warn)}.t-dup{background:var(--dupbg);color:var(--dup)}.t-proc{background:var(--acc2);color:var(--acc)}.t-rej{background:var(--badbg);color:var(--bad)}
+.det{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto}.det h3{margin:0;font-size:14px}.det .vazio{color:var(--mute);padding:30px 0;text-align:center}
+.det dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:8px 0;font-size:12.5px}.det dt{color:var(--mute)}.det dd{margin:0;overflow-wrap:anywhere}
+.det h4{margin:12px 0 5px;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.campo{display:grid;grid-template-columns:120px 1fr 74px;gap:8px;align-items:center;font-size:12.5px;padding:3px 0;border-bottom:1px dashed var(--line)}.campo .v{overflow-wrap:anywhere}
+.val{font-size:12px;padding:2px 0}.val.ok::before{content:"✓ ";color:var(--ok)}.val.no{color:var(--bad)}.val.no::before{content:"✗ "}
+.rag{font-size:12px;border-left:3px solid var(--acc);padding:3px 8px;margin:4px 0;background:var(--acc2);border-radius:0 6px 6px 0}
+.motivo{font-size:12px;color:var(--warn);padding:2px 0}.destino{font-family:var(--mono);font-size:11.5px;background:var(--okbg);color:var(--ok);padding:6px 8px;border-radius:6px;overflow-wrap:anywhere}
+.linha{display:flex;gap:4px;flex-wrap:wrap}.linha span{font-size:11px;font-family:var(--mono);padding:1px 6px;border-radius:5px;background:var(--dupbg);color:var(--mute)}
+.g-baixo{grid-template-columns:1.1fr 1fr 1fr;margin-top:14px}
+.fila .item{border:1px solid var(--line);border-radius:10px;padding:9px 10px;margin-bottom:8px}.fila .item.parado{border-color:var(--bad)}
+.fila .acoes{display:flex;gap:6px;margin-top:6px;align-items:center}.fila select{font:inherit;font-size:12px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:3px}
+.btn.s{padding:3px 10px;font-size:12px}.btn.ok{color:var(--ok)}.btn.no{color:var(--bad)}
+.arvore{font-family:var(--mono);font-size:12px;line-height:1.7}.arvore .p{color:var(--mute)}.arvore .f{color:var(--ok);padding-left:16px;overflow-wrap:anywhere}.arvore .f.r{color:var(--warn)}
+.dist .l{display:grid;grid-template-columns:150px 1fr 26px;gap:8px;align-items:center;font-size:12.5px;margin:4px 0}.dist .l div{height:8px;border-radius:4px;background:var(--line)}.dist .l div i{display:block;height:100%;border-radius:4px;background:var(--acc);transition:width .4s}
+.alerta{font-size:12.5px;padding:6px 8px;border-radius:8px;background:var(--badbg);color:var(--bad);margin:4px 0}
+.log{background:#0b0e16;color:#c9d1e3;border-radius:10px;padding:10px 12px;font-family:var(--mono);font-size:11.5px;height:220px;overflow:auto;line-height:1.55}
+.log .W{color:#f0b04a}.log .E{color:#ff6b6b}.log .k{color:#7f8aa8}
+.g-fim{grid-template-columns:1.6fr 1fr;margin-top:14px}
+.codigo{font-size:12.5px}.codigo li{margin:3px 0}.codigo code{font-family:var(--mono);font-size:12px;background:var(--dupbg);padding:1px 5px;border-radius:4px}
+footer{color:var(--mute);font-size:12px;margin-top:18px;text-align:center}
+@media (max-width:1100px){.principal,.g-baixo,.g-fim{grid-template-columns:1fr}.g-kpi{grid-template-columns:repeat(4,1fr)}.fluxo{grid-template-columns:repeat(4,1fr)}.det{position:static;max-height:none}}
+@media (max-width:640px){.g-canais{grid-template-columns:1fr}.g-kpi{grid-template-columns:repeat(2,1fr)}.fluxo{grid-template-columns:repeat(2,1fr)}.hide-sm{display:none}}
+</style>
+</head>
+<body>
+<header><div class="top">
+  <div class="marca"><i>◆</i>DocTriage</div>
+  <span id="modo" class="pill">carregando…</span>
+  <div class="esp"></div>
+  <a id="linkN8n" class="btn n8n" target="_blank" rel="noopener" hidden>Abrir execuções no n8n ↗</a>
+  <button class="btn" id="tema" title="Tema claro/escuro">◐</button>
+  <button class="btn pri" id="executar">▶ Executar</button>
+</div></header>
+
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Triagem inteligente de documentos</h1>
+      <p>Documentos chegam por Google Drive, e-mail e ERP. O n8n orquestra: normaliza e deduplica, extrai o texto (PDF ou OCR), o agente classifica com RAG, valida campo a campo, arquiva sozinho o que tem confiança alta e manda o resto para revisão humana, com trilha de auditoria completa.</p>
+    </div>
+    <div class="status" id="status">—</div>
+  </div>
+
+  <div class="fluxo" id="fluxo"></div>
+
+  <div class="grid g-canais" id="canais"></div>
+  <div class="grid g-kpi" id="kpis"></div>
+
+  <div class="principal">
+    <div class="card sec">
+      <h2>Esteira de documentos <small id="contagem"></small>
+        <div class="filtros" id="filtros">
+          <button data-f="todos" class="on">Todos</button><button data-f="auto">Automático</button><button data-f="revisao">Revisão</button><button data-f="duplicado">Duplicado</button>
+        </div>
+      </h2>
+      <table>
+        <thead><tr><th>ID</th><th>Canal</th><th>Arquivo recebido</th><th class="hide-sm">Etapas</th><th>Tipo</th><th>Confiança</th><th>Decisão</th></tr></thead>
+        <tbody id="tabela"></tbody>
+      </table>
+    </div>
+    <div class="card sec det" id="detalhe"><div class="vazio">Clique em um documento para ver extração, campos, validações, trechos do RAG e o destino.</div></div>
+  </div>
+
+  <div class="grid g-baixo">
+    <div class="card sec fila"><h2>Fila de revisão humana <small id="filaN"></small></h2><div id="fila"></div></div>
+    <div class="card sec"><h2>Arquivo organizado <small>data_tipo_parte_número</small></h2><div class="arvore" id="arvore"></div></div>
+    <div class="card sec dist"><h2>Distribuição</h2><div id="dist"></div><h2 style="margin-top:12px">Alertas</h2><div id="alertas"></div></div>
+  </div>
+
+  <div class="grid g-fim">
+    <div class="card sec"><h2>Log estruturado <small>auditoria.jsonl · um JSON por linha</small></h2><div class="log" id="log"></div></div>
+    <div class="card sec codigo"><h2>O código por trás</h2>
+      <ul>
+        <li><code>n8n/workflows/</code> 3 workflows: ponta a ponta, revisão humana, monitor</li>
+        <li><code>src/ingestao.py</code> normalização dos 3 canais + hash SHA-256</li>
+        <li><code>src/extracao.py</code> texto do PDF ou OCR (Tesseract)</li>
+        <li><code>src/classificador.py</code> + <code>src/rag.py</code> agente com RAG (Claude ou simulado)</li>
+        <li><code>src/validacao.py</code> CNPJ, CPF, datas, somas, confiança e decisão</li>
+        <li><code>src/arquivamento.py</code> renomeia, move e indexa</li>
+        <li><code>src/api/main.py</code> um endpoint por etapa (nós do n8n)</li>
+      </ul>
+      <p class="mute" id="meta" style="font-size:12px"></p>
+    </div>
+  </div>
+  <footer>Dados 100% fictícios. Na versão local (<code>docker compose up</code>) o botão ▶ Executar dispara os webhooks reais do n8n; no GitHub Pages a animação reproduz o log e os números do <code>resultado.json</code> gerado pelo Python.</footer>
+</div>
+
+<!--DATA_START--><script id="dados" type="application/json">{
+ "meta": {
+  "gerado_em": "2026-12-07T01:59:00.764+00:00",
+  "versao": "1.0.0",
+  "ambiente": "local",
+  "modo_ia": "simulado",
+  "ocr": "tesseract",
+  "python": "3.13.18",
+  "duracao_ms": 3242,
+  "parametros": {
+   "limiar_confianca": 0.8,
+   "sla_revisao_horas": 24.0,
+   "limite_alcada_nf": 50000.0,
+   "rag_top_k": 3
+  }
+ },
+ "fontes": [
+  {
+   "canal": "drive",
+   "nome": "Google Drive",
+   "eventos": 5,
+   "arquivos": 5
+  },
+  {
+   "canal": "email",
+   "nome": "E-mail (anexos)",
+   "eventos": 4,
+   "arquivos": 6
+  },
+  {
+   "canal": "erp",
+   "nome": "ERP",
+   "eventos": 5,
+   "arquivos": 5
+  }
+ ],
+ "kpis": {
+  "recebidos": 16,
+  "unicos": 15,
+  "duplicados_evitados": 1,
+  "arquivados_auto": 10,
+  "em_revisao": 6,
+  "revisados": 0,
+  "taxa_automacao": 0.667,
+  "confianca_media": 0.725,
+  "tempo_medio_ms": 214,
+  "alertas": 1,
+  "em_processamento": 0
+ },
+ "distribuicao": {
+  "por_tipo": {
+   "comprovante_pagamento": 3,
+   "contrato": 3,
+   "desconhecido": 2,
+   "documento_pessoal": 1,
+   "nota_fiscal": 6,
+   "—": 1
+  },
+  "por_canal": {
+   "drive": 5,
+   "email": 6,
+   "erp": 5
+  },
+  "por_status": {
+   "arquivado": 10,
+   "duplicado": 1,
+   "revisao": 5
+  }
+ },
+ "etapas": [
+  {
+   "etapa": "ingestao",
+   "execucoes": 16,
+   "ms_medio": 0,
+   "ms_total": 5
+  },
+  {
+   "etapa": "extracao",
+   "execucoes": 15,
+   "ms_medio": 199,
+   "ms_total": 2982
+  },
+  {
+   "etapa": "classificacao",
+   "execucoes": 15,
+   "ms_medio": 1,
+   "ms_total": 8
+  },
+  {
+   "etapa": "validacao",
+   "execucoes": 15,
+   "ms_medio": 0,
+   "ms_total": 3
+  },
+  {
+   "etapa": "lote: preparar",
+   "ms": 16
+  },
+  {
+   "etapa": "lote: canal drive",
+   "ms": 1208
+  },
+  {
+   "etapa": "lote: canal email",
+   "ms": 1604
+  },
+  {
+   "etapa": "lote: canal erp",
+   "ms": 407
+  },
+  {
+   "etapa": "lote: monitor",
+   "ms": 5
+  }
+ ],
+ "itens": [
+  {
+   "id": "DOC-0000",
+   "canal": "drive",
+   "nome_original": "contrato_locacao_galpao.pdf",
+   "origem": {
+    "canal": "drive",
+    "id_externo": "drv_0000",
+    "pasta": "Entrada/Jurídico",
+    "nota": "dado de demonstração: já estava na fila desde ontem"
+   },
+   "hash": "",
+   "status": "revisao",
+   "etapa": "revisao",
+   "duplicado_de": null,
+   "metodo": null,
+   "confianca_leitura": null,
+   "texto": "",
+   "tipo": "contrato",
+   "confianca_tipo": 0.91,
+   "confianca": 0.62,
+   "campos": {
+    "contratada": {
+     "valor": "Galpões Norte Locações Ltda",
+     "confianca": 0.62,
+     "ok": true
+    },
+    "numero": {
+     "valor": "CT-2026-009",
+     "confianca": 0.88,
+     "ok": true
+    }
+   },
+   "validacoes": [],
+   "rag": [],
+   "decisao": "revisao",
+   "motivos": [
+    "RG-01 · confiança 62% abaixo do limiar 80%",
+    "Assinatura da contratada ilegível"
+   ],
+   "destino": null,
+   "revisor": null,
+   "duracao_ms": 0,
+   "linha_do_tempo": [
+    {
+     "etapa": "alerta",
+     "t_ms": 3222,
+     "nivel": "WARNING"
+    }
+   ],
+   "destino_previsto": "juridico/contratos/sem-data/00/sem-data_contrato_galpoes-norte-locacoes_CT-2026-009.pdf"
+  },
+  {
+   "id": "DOC-0001",
+   "canal": "drive",
+   "nome_original": "contrato_ponte_alta.pdf",
+   "origem": {
+    "canal": "drive",
+    "evento": "arquivo.criado",
+    "id_externo": "drv_0001",
+    "pasta": "Entrada/Jurídico",
+    "autor": "financeiro@atlas.exemplo",
+    "criado_em": "2026-03-21T09:11:00-03:00"
+   },
+   "hash": "d7664f8c85c8dc54",
+   "status": "arquivado",
+   "etapa": "arquivamento",
+   "duplicado_de": null,
+   "metodo": "pdf-texto",
+   "confianca_leitura": 0.99,
+   "texto": "CONTRATO DE PRESTAÇÃO DE SERVIÇOS Nº CT-2026-014\nCONTRATANTE: Atlas Comércio e Distribuição Ltda\nCNPJ da contratante: 10.433.218/0001-93\nCONTRATADA: Ponte Alta Serviços Contábeis Ltda\nCNPJ da contratada: 89.083.863/0001-83\nCláusula 1 - Objeto: assessoria contábil e fiscal mensal\nCláusula 2 - Valor total do contrato: R$ 36.000,00\nData de assinatura: 10/02/2026\nVigência até: 09/02/2027\nCláusula 9 - Foro da comarca de São Paulo/SP\nAs partes assinam o presente instrumento.\nDocumento fictício gerado para demonstração\n",
+   "tipo": "contrato",
+   "confianca_tipo": 0.897,
+   "confianca": 0.888,
+   "campos": {
+    "numero": {
+     "valor": "CT-2026-014",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "contratante": {
+     "valor": "Atlas Comércio e Distribuição Ltda",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "cnpj_contratante": {
+     "valor": "10.433.218/0001-93",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "contratada": {
+     "valor": "Ponte Alta Serviços Contábeis Ltda",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "cnpj_contratada": {
+     "valor": "89.083.863/0001-83",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "valor_total": {
+     "valor": 36000.0,
+     "confianca": 0.99,
+     "ok": true
+    },
+    "data_assinatura": {
+     "valor": "10/02/2026",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "vigencia_fim": {
+     "valor": "09/02/2027",
+     "confianca": 0.99,
+     "ok": true
+    }
+   },
+   "validacoes": [
+    {
+     "campo": "numero",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "contratante",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "contratada",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "cnpj_contratada",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "valor_total",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "data_assinatura",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "cnpj_contratante",
+     "regra": "cnpj_dv",
+     "ok": true,
+     "mensagem": "dígitos verificadores ok"
+    },
+    {
+     "campo": "cnpj_contratada",
+     "regra": "cnpj_dv",
+     "ok": true,
+     "mensagem": "dígitos verificadores ok"
+    },
+    {
+     "campo": "valor_total",
+     "regra": "valor_positivo",
+     "ok": true,
+     "mensagem": "valor positivo"
+    },
+    {
+     "campo": "data_assinatura",
+     "regra": "data_valida",
+     "ok": true,
+     "mensagem": "data válida"
+    },
+    {
+     "campo": "vigencia_fim",
+     "regra": "data_valida",
+     "ok": true,
+     "mensagem": "data válida"
+    },
+    {
+     "campo": "vigencia_fim",
+     "regra": "vigencia",
+     "ok": true,
+     "mensagem": "vigência após a assinatura"
+    }
+   ],
+   "rag": [
+    {
+     "id": "TD-contrato",
+     "titulo": "Contrato de prestação de serviços",
+     "score": 29.887
+    },
+    {
+     "id": "TD-nota_fiscal",
+     "titulo": "Nota fiscal de serviços (NFS-e)",
+     "score": 7.368
+    },
+    {
+     "id": "TD-documento_pessoal",
+     "titulo": "Documento pessoal (RG/CNH)",
+     "score": 2.714
+    }
+   ],
+   "decisao": "auto",
+   "motivos": [],
+   "destino": "juridico/contratos/2026/02/2026-02-10_contrato_ponte-alta-servicos-contabeis_CT-2026-014.pdf",
+   "revisor": null,
+   "duracao_ms": 86,
+   "linha_do_tempo": [
+    {
+     "etapa": "ingestao",
+     "t_ms": 2,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "extracao",
+     "t_ms": 75,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "classificacao",
+     "t_ms": 78,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "validacao",
+     "t_ms": 82,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "arquivamento",
+     "t_ms": 85,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "auditoria",
+     "t_ms": 87,
+     "nivel": "INFO"
+    }
+   ],
+   "destino_previsto": "juridico/contratos/2026/02/2026-02-10_contrato_ponte-alta-servicos-contabeis_CT-2026-014.pdf"
+  },
+  {
+   "id": "DOC-0002",
+   "canal": "drive",
+   "nome_original": "nfse_000123_nimbus.pdf",
+   "origem": {
+    "canal": "drive",
+    "evento": "arquivo.criado",
+    "id_externo": "drv_0002",
+    "pasta": "Entrada/Financeiro",
+    "autor": "financeiro@atlas.exemplo",
+    "criado_em": "2026-03-22T09:12:00-03:00"
+   },
+   "hash": "472627558396758e",
+   "status": "arquivado",
+   "etapa": "arquivamento",
+   "duplicado_de": null,
+   "metodo": "pdf-texto",
+   "confianca_leitura": 0.99,
+   "texto": "NOTA FISCAL DE SERVIÇOS ELETRÔNICA - NFS-e\nNúmero da nota: 000123\nData de emissão: 05/03/2026\nPrestador: Nimbus Cloud Hosting Ltda\nCNPJ do prestador: 19.600.133/0001-27\nTomador: Atlas Comércio e Distribuição Ltda\nCNPJ do tomador: 10.433.218/0001-93\nDiscriminação dos serviços\nItem 1: Hospedagem de servidores - R$ 3.200,00\nItem 2: Backup gerenciado - R$ 850,00\nValor total da nota: R$ 4.050,00\nTributação municipal - ISS retido na fonte\nDocumento fictício gerado para demonstração\n",
+   "tipo": "nota_fiscal",
+   "confianca_tipo": 0.944,
+   "confianca": 0.935,
+   "campos": {
+    "numero": {
+     "valor": "000123",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "data_emissao": {
+     "valor": "05/03/2026",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "emitente": {
+     "valor": "Nimbus Cloud Hosting Ltda",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "cnpj_emitente": {
+     "valor": "19.600.133/0001-27",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "destinatario": {
+     "valor": "Atlas Comércio e Distribuição Ltda",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "cnpj_destinatario": {
+     "valor": "10.433.218/0001-93",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "valor_total": {
+     "valor": 4050.0,
+     "confianca": 0.99,
+     "ok": true
+    },
+    "itens": {
+     "valor": [
+      {
+       "descricao": "Hospedagem de servidores",
+       "valor": 3200.0
+      },
+      {
+       "descricao": "Backup gerenciado",
+       "valor": 850.0
+      }
+     ],
+     "confianca": 0.99,
+     "ok": true
+    }
+   },
+   "validacoes": [
+    {
+     "campo": "numero",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "data_emissao",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "emitente",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "cnpj_emitente",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "cnpj_destinatario",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "valor_total",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "data_emissao",
+     "regra": "data_valida",
+     "ok": true,
+     "mensagem": "data válida"
+    },
+    {
+     "campo": "cnpj_emitente",
+     "regra": "cnpj_dv",
+     "ok": true,
+     "mensagem": "dígitos verificadores ok"
+    },
+    {
+     "campo": "cnpj_destinatario",
+     "regra": "cnpj_dv",
+     "ok": true,
+     "mensagem": "dígitos verificadores ok"
+    },
+    {
+     "campo": "valor_total",
+     "regra": "valor_positivo",
+     "ok": true,
+     "mensagem": "valor positivo"
+    },
+    {
+     "campo": "valor_total",
+     "regra": "soma_itens",
+     "ok": true,
+     "mensagem": "soma dos itens R$ 4.050,00 = total R$ 4.050,00"
+    }
+   ],
+   "rag": [
+    {
+     "id": "TD-nota_fiscal",
+     "titulo": "Nota fiscal de serviços (NFS-e)",
+     "score": 33.572
+    },
+    {
+     "id": "TD-contrato",
+     "titulo": "Contrato de prestação de serviços",
+     "score": 4.285
+    },
+    {
+     "id": "TD-documento_pessoal",
+     "titulo": "Documento pessoal (RG/CNH)",
+     "score": 2.714
+    }
+   ],
+   "decisao": "auto",
+   "motivos": [],
+   "destino": "financeiro/notas-fiscais/2026/03/2026-03-05_nota_fiscal_nimbus-cloud-hosting_000123.pdf",
+   "revisor": null,
+   "duracao_ms": 15,
+   "linha_do_tempo": [
+    {
+     "etapa": "ingestao",
+     "t_ms": 89,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "extracao",
+     "t_ms": 95,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "classificacao",
+     "t_ms": 98,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "validacao",
+     "t_ms": 100,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "arquivamento",
+     "t_ms": 103,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "auditoria",
+     "t_ms": 105,
+     "nivel": "INFO"
+    }
+   ],
+   "destino_previsto": "financeiro/notas-fiscais/2026/03/2026-03-05_nota_fiscal_nimbus-cloud-hosting_000123.pdf"
+  },
+  {
+   "id": "DOC-0003",
+   "canal": "drive",
+   "nome_original": "scan_nf_000877_lumen.jpg",
+   "origem": {
+    "canal": "drive",
+    "evento": "arquivo.criado",
+    "id_externo": "drv_0003",
+    "pasta": "Entrada/Financeiro",
+    "autor": "financeiro@atlas.exemplo",
+    "criado_em": "2026-03-23T09:13:00-03:00"
+   },
+   "hash": "a54116edfa9d82de",
+   "status": "arquivado",
+   "etapa": "arquivamento",
+   "duplicado_de": null,
+   "metodo": "ocr",
+   "confianca_leitura": 0.938,
+   "texto": "NOTA FISCAL DE SERVIÇOS ELETRÔNICA - NFS-e\nNúmero da nota: 000877\nData de emissão: 18/03/2026\nPrestador: Lumen Marketing Digital Ltda\nCNP) do prestador: 59.407.816/0001-87\nTomador: Atlas Comércio e Distribuição Ltda\nCNP) do tomador: 10.433.218/0001-93\nDiscriminação dos serviços\nItem 1: Gestão de mídia paga - R$ 5.400,00\nItem 2: Produção de conteúdo - R$ 2.100,00\nValor total da nota: R$ 7.500,00\nTributação municipal - ISS retido na fonte\nDocumento fictício gerado para demonstração",
+   "tipo": "nota_fiscal",
+   "confianca_tipo": 0.928,
+   "confianca": 0.87,
+   "campos": {
+    "numero": {
+     "valor": "000877",
+     "confianca": 0.938,
+     "ok": true
+    },
+    "data_emissao": {
+     "valor": "18/03/2026",
+     "confianca": 0.938,
+     "ok": true
+    },
+    "emitente": {
+     "valor": "Lumen Marketing Digital Ltda",
+     "confianca": 0.938,
+     "ok": true
+    },
+    "cnpj_emitente": {
+     "valor": "59.407.816/0001-87",
+     "confianca": 0.938,
+     "ok": true
+    },
+    "destinatario": {
+     "valor": "Atlas Comércio e Distribuição Ltda",
+     "confianca": 0.938,
+     "ok": true
+    },
+    "cnpj_destinatario": {
+     "valor": "10.433.218/0001-93",
+     "confianca": 0.938,
+     "ok": true
+    },
+    "valor_total": {
+     "valor": 7500.0,
+     "confianca": 0.938,
+     "ok": true
+    },
+    "itens": {
+     "valor": [
+      {
+       "descricao": "Gestão de mídia paga",
+       "valor": 5400.0
+      },
+      {
+       "descricao": "Produção de conteúdo",
+       "valor": 2100.0
+      }
+     ],
+     "confianca": 0.938,
+     "ok": true
+    }
+   },
+   "validacoes": [
+    {
+     "campo": "numero",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "data_emissao",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "emitente",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "cnpj_emitente",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "cnpj_destinatario",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "valor_total",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "data_emissao",
+     "regra": "data_valida",
+     "ok": true,
+     "mensagem": "data válida"
+    },
+    {
+     "campo": "cnpj_emitente",
+     "regra": "cnpj_dv",
+     "ok": true,
+     "mensagem": "dígitos verificadores ok"
+    },
+    {
+     "campo": "cnpj_destinatario",
+     "regra": "cnpj_dv",
+     "ok": true,
+     "mensagem": "dígitos verificadores ok"
+    },
+    {
+     "campo": "valor_total",
+     "regra": "valor_positivo",
+     "ok": true,
+     "mensagem": "valor positivo"
+    },
+    {
+     "campo": "valor_total",
+     "regra": "soma_itens",
+     "ok": true,
+     "mensagem": "soma dos itens R$ 7.500,00 = total R$ 7.500,00"
+    }
+   ],
+   "rag": [
+    {
+     "id": "TD-nota_fiscal",
+     "titulo": "Nota fiscal de serviços (NFS-e)",
+     "score": 32.914
+    },
+    {
+     "id": "TD-contrato",
+     "titulo": "Contrato de prestação de serviços",
+     "score": 3.515
+    },
+    {
+     "id": "TD-documento_pessoal",
+     "titulo": "Documento pessoal (RG/CNH)",
+     "score": 2.714
+    }
+   ],
+   "decisao": "auto",
+   "motivos": [],
+   "destino": "financeiro/notas-fiscais/2026/03/2026-03-18_nota_fiscal_lumen-marketing-digital_000877.jpg",
+   "revisor": null,
+   "duracao_ms": 1055,
+   "linha_do_tempo": [
+    {
+     "etapa": "ingestao",
+     "t_ms": 108,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "extracao",
+     "t_ms": 1151,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "classificacao",
+     "t_ms": 1154,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "validacao",
+     "t_ms": 1156,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "arquivamento",
+     "t_ms": 1159,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "auditoria",
+     "t_ms": 1161,
+     "nivel": "INFO"
+    }
+   ],
+   "destino_previsto": "financeiro/notas-fiscais/2026/03/2026-03-18_nota_fiscal_lumen-marketing-digital_000877.jpg"
+  },
+  {
+   "id": "DOC-0004",
+   "canal": "drive",
+   "nome_original": "contrato_casa_forte.pdf",
+   "origem": {
+    "canal": "drive",
+    "evento": "arquivo.criado",
+    "id_externo": "drv_0004",
+    "pasta": "Entrada/Jurídico",
+    "autor": "financeiro@atlas.exemplo",
+    "criado_em": "2026-03-24T09:14:00-03:00"
+   },
+   "hash": "c38f56158067637c",
+   "status": "revisao",
+   "etapa": "revisao",
+   "duplicado_de": null,
+   "metodo": "pdf-texto",
+   "confianca_leitura": 0.99,
+   "texto": "CONTRATO DE PRESTAÇÃO DE SERVIÇOS Nº CT-2026-031\nCONTRATANTE: Atlas Comércio e Distribuição Ltda\nCNPJ da contratante: 10.433.218/0001-93\nCONTRATADA: Casa Forte Engenharia Ltda\nCNPJ da contratada: 23.511.615/0001-81\nCláusula 1 - Objeto: reforma do centro de distribuição\nCláusula 2 - Valor total do contrato: R$ 128.500,00\nData de assinatura: 02/03/2026\nVigência até: 30/09/2026\nCláusula 9 - Foro da comarca de São Paulo/SP\nAs partes assinam o presente instrumento.\nDocumento fictício gerado para demonstração\n",
+   "tipo": "contrato",
+   "confianca_tipo": 0.921,
+   "confianca": 0.274,
+   "campos": {
+    "numero": {
+     "valor": "CT-2026-031",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "contratante": {
+     "valor": "Atlas Comércio e Distribuição Ltda",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "cnpj_contratante": {
+     "valor": "10.433.218/0001-93",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "contratada": {
+     "valor": "Casa Forte Engenharia Ltda",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "cnpj_contratada": {
+     "valor": "23.511.615/0001-81",
+     "confianca": 0.297,
+     "ok": false
+    },
+    "valor_total": {
+     "valor": 128500.0,
+     "confianca": 0.99,
+     "ok": true
+    },
+    "data_assinatura": {
+     "valor": "02/03/2026",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "vigencia_fim": {
+     "valor": "30/09/2026",
+     "confianca": 0.99,
+     "ok": true
+    }
+   },
+   "validacoes": [
+    {
+     "campo": "numero",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "contratante",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "contratada",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "cnpj_contratada",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "valor_total",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "data_assinatura",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "cnpj_contratante",
+     "regra": "cnpj_dv",
+     "ok": true,
+     "mensagem": "dígitos verificadores ok"
+    },
+    {
+     "campo": "cnpj_contratada",
+     "regra": "cnpj_dv",
+     "ok": false,
+     "mensagem": "CNPJ inválido: 23.511.615/0001-81"
+    },
+    {
+     "campo": "valor_total",
+     "regra": "valor_positivo",
+     "ok": true,
+     "mensagem": "valor positivo"
+    },
+    {
+     "campo": "data_assinatura",
+     "regra": "data_valida",
+     "ok": true,
+     "mensagem": "data válida"
+    },
+    {
+     "campo": "vigencia_fim",
+     "regra": "data_valida",
+     "ok": true,
+     "mensagem": "data válida"
+    },
+    {
+     "campo": "vigencia_fim",
+     "regra": "vigencia",
+     "ok": true,
+     "mensagem": "vigência após a assinatura"
+    }
+   ],
+   "rag": [
+    {
+     "id": "TD-contrato",
+     "titulo": "Contrato de prestação de serviços",
+     "score": 29.887
+    },
+    {
+     "id": "TD-nota_fiscal",
+     "titulo": "Nota fiscal de serviços (NFS-e)",
+     "score": 5.529
+    },
+    {
+     "id": "TD-documento_pessoal",
+     "titulo": "Documento pessoal (RG/CNH)",
+     "score": 2.714
+    }
+   ],
+   "decisao": "revisao",
+   "motivos": [
+    "Validação · cnpj_contratada: CNPJ inválido: 23.511.615/0001-81",
+    "RG-01 · confiança 27% abaixo do limiar 80%"
+   ],
+   "destino": null,
+   "revisor": null,
+   "duracao_ms": 24,
+   "linha_do_tempo": [
+    {
+     "etapa": "ingestao",
+     "t_ms": 1163,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "extracao",
+     "t_ms": 1178,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "classificacao",
+     "t_ms": 1182,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "validacao",
+     "t_ms": 1184,
+     "nivel": "WARNING"
+    },
+    {
+     "etapa": "revisao",
+     "t_ms": 1186,
+     "nivel": "WARNING"
+    },
+    {
+     "etapa": "auditoria",
+     "t_ms": 1188,
+     "nivel": "INFO"
+    }
+   ],
+   "destino_previsto": "juridico/contratos/2026/03/2026-03-02_contrato_casa-forte-engenharia_CT-2026-031.pdf"
+  },
+  {
+   "id": "DOC-0005",
+   "canal": "drive",
+   "nome_original": "nfse_004410_aurora.pdf",
+   "origem": {
+    "canal": "drive",
+    "evento": "arquivo.criado",
+    "id_externo": "drv_0005",
+    "pasta": "Entrada/Financeiro",
+    "autor": "financeiro@atlas.exemplo",
+    "criado_em": "2026-03-25T09:15:00-03:00"
+   },
+   "hash": "c830cb9e0474b790",
+   "status": "revisao",
+   "etapa": "revisao",
+   "duplicado_de": null,
+   "metodo": "pdf-texto",
+   "confianca_leitura": 0.99,
+   "texto": "NOTA FISCAL DE SERVIÇOS ELETRÔNICA - NFS-e\nNúmero da nota: 004410\nData de emissão: 20/03/2026\nPrestador: Aurora Tecnologia Ltda\nCNPJ do prestador: 18.495.931/0001-73\nTomador: Atlas Comércio e Distribuição Ltda\nCNPJ do tomador: 10.433.218/0001-93\nDiscriminação dos serviços\nItem 1: Licenças anuais ERP - R$ 61.000,00\nItem 2: Implantação - R$ 14.500,00\nValor total da nota: R$ 75.500,00\nTributação municipal - ISS retido na fonte\nDocumento fictício gerado para demonstração\n",
+   "tipo": "nota_fiscal",
+   "confianca_tipo": 0.944,
+   "confianca": 0.935,
+   "campos": {
+    "numero": {
+     "valor": "004410",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "data_emissao": {
+     "valor": "20/03/2026",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "emitente": {
+     "valor": "Aurora Tecnologia Ltda",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "cnpj_emitente": {
+     "valor": "18.495.931/0001-73",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "destinatario": {
+     "valor": "Atlas Comércio e Distribuição Ltda",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "cnpj_destinatario": {
+     "valor": "10.433.218/0001-93",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "valor_total": {
+     "valor": 75500.0,
+     "confianca": 0.99,
+     "ok": true
+    },
+    "itens": {
+     "valor": [
+      {
+       "descricao": "Licenças anuais ERP",
+       "valor": 61000.0
+      },
+      {
+       "descricao": "Implantação",
+       "valor": 14500.0
+      }
+     ],
+     "confianca": 0.99,
+     "ok": true
+    }
+   },
+   "validacoes": [
+    {
+     "campo": "numero",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "data_emissao",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "emitente",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "cnpj_emitente",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "cnpj_destinatario",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "valor_total",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "data_emissao",
+     "regra": "data_valida",
+     "ok": true,
+     "mensagem": "data válida"
+    },
+    {
+     "campo": "cnpj_emitente",
+     "regra": "cnpj_dv",
+     "ok": true,
+     "mensagem": "dígitos verificadores ok"
+    },
+    {
+     "campo": "cnpj_destinatario",
+     "regra": "cnpj_dv",
+     "ok": true,
+     "mensagem": "dígitos verificadores ok"
+    },
+    {
+     "campo": "valor_total",
+     "regra": "valor_positivo",
+     "ok": true,
+     "mensagem": "valor positivo"
+    },
+    {
+     "campo": "valor_total",
+     "regra": "soma_itens",
+     "ok": true,
+     "mensagem": "soma dos itens R$ 75.500,00 = total R$ 75.500,00"
+    }
+   ],
+   "rag": [
+    {
+     "id": "TD-nota_fiscal",
+     "titulo": "Nota fiscal de serviços (NFS-e)",
+     "score": 33.572
+    },
+    {
+     "id": "TD-contrato",
+     "titulo": "Contrato de prestação de serviços",
+     "score": 4.285
+    },
+    {
+     "id": "TD-documento_pessoal",
+     "titulo": "Documento pessoal (RG/CNH)",
+     "score": 2.714
+    }
+   ],
+   "decisao": "revisao",
+   "motivos": [
+    "NF-01 · alçada de nota fiscal: R$ 75.500,00 acima de R$ 50.000,00"
+   ],
+   "destino": null,
+   "revisor": null,
+   "duracao_ms": 17,
+   "linha_do_tempo": [
+    {
+     "etapa": "ingestao",
+     "t_ms": 1191,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "extracao",
+     "t_ms": 1199,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "classificacao",
+     "t_ms": 1201,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "validacao",
+     "t_ms": 1202,
+     "nivel": "WARNING"
+    },
+    {
+     "etapa": "revisao",
+     "t_ms": 1205,
+     "nivel": "WARNING"
+    },
+    {
+     "etapa": "auditoria",
+     "t_ms": 1207,
+     "nivel": "INFO"
+    }
+   ],
+   "destino_previsto": "financeiro/notas-fiscais/2026/03/2026-03-20_nota_fiscal_aurora-tecnologia_004410.pdf"
+  },
+  {
+   "id": "DOC-0006",
+   "canal": "email",
+   "nome_original": "nfse_000951_vale_verde.pdf",
+   "origem": {
+    "canal": "email",
+    "evento": "email.recebido",
+    "id_externo": "msg_0001#1",
+    "remetente": "cobranca@valeverde.exemplo",
+    "assunto": "NF 951 e comprovante de março",
+    "criado_em": "2026-03-26T10:02:00-03:00"
+   },
+   "hash": "f0fca80c9d7c8aa3",
+   "status": "arquivado",
+   "etapa": "arquivamento",
+   "duplicado_de": null,
+   "metodo": "pdf-texto",
+   "confianca_leitura": 0.99,
+   "texto": "NOTA FISCAL DE SERVIÇOS ELETRÔNICA - NFS-e\nNúmero da nota: 000951\nData de emissão: 11/03/2026\nPrestador: Vale Verde Logística S.A.\nCNPJ do prestador: 79.402.654/0001-00\nTomador: Atlas Comércio e Distribuição Ltda\nCNPJ do tomador: 10.433.218/0001-93\nDiscriminação dos serviços\nItem 1: Frete rodoviário - R$ 4.200,00\nItem 2: Seguro de carga - R$ 690,00\nValor total da nota: R$ 4.890,00\nTributação municipal - ISS retido na fonte\nDocumento fictício gerado para demonstração\n",
+   "tipo": "nota_fiscal",
+   "confianca_tipo": 0.944,
+   "confianca": 0.935,
+   "campos": {
+    "numero": {
+     "valor": "000951",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "data_emissao": {
+     "valor": "11/03/2026",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "emitente": {
+     "valor": "Vale Verde Logística S.A.",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "cnpj_emitente": {
+     "valor": "79.402.654/0001-00",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "destinatario": {
+     "valor": "Atlas Comércio e Distribuição Ltda",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "cnpj_destinatario": {
+     "valor": "10.433.218/0001-93",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "valor_total": {
+     "valor": 4890.0,
+     "confianca": 0.99,
+     "ok": true
+    },
+    "itens": {
+     "valor": [
+      {
+       "descricao": "Frete rodoviário",
+       "valor": 4200.0
+      },
+      {
+       "descricao": "Seguro de carga",
+       "valor": 690.0
+      }
+     ],
+     "confianca": 0.99,
+     "ok": true
+    }
+   },
+   "validacoes": [
+    {
+     "campo": "numero",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "data_emissao",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "emitente",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "cnpj_emitente",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "cnpj_destinatario",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "valor_total",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "data_emissao",
+     "regra": "data_valida",
+     "ok": true,
+     "mensagem": "data válida"
+    },
+    {
+     "campo": "cnpj_emitente",
+     "regra": "cnpj_dv",
+     "ok": true,
+     "mensagem": "dígitos verificadores ok"
+    },
+    {
+     "campo": "cnpj_destinatario",
+     "regra": "cnpj_dv",
+     "ok": true,
+     "mensagem": "dígitos verificadores ok"
+    },
+    {
+     "campo": "valor_total",
+     "regra": "valor_positivo",
+     "ok": true,
+     "mensagem": "valor positivo"
+    },
+    {
+     "campo": "valor_total",
+     "regra": "soma_itens",
+     "ok": true,
+     "mensagem": "soma dos itens R$ 4.890,00 = total R$ 4.890,00"
+    }
+   ],
+   "rag": [
+    {
+     "id": "TD-nota_fiscal",
+     "titulo": "Nota fiscal de serviços (NFS-e)",
+     "score": 33.572
+    },
+    {
+     "id": "TD-contrato",
+     "titulo": "Contrato de prestação de serviços",
+     "score": 4.285
+    },
+    {
+     "id": "TD-documento_pessoal",
+     "titulo": "Documento pessoal (RG/CNH)",
+     "score": 2.714
+    }
+   ],
+   "decisao": "auto",
+   "motivos": [],
+   "destino": "financeiro/notas-fiscais/2026/03/2026-03-11_nota_fiscal_vale-verde-logistica_000951.pdf",
+   "revisor": null,
+   "duracao_ms": 27,
+   "linha_do_tempo": [
+    {
+     "etapa": "ingestao",
+     "t_ms": 1210,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "extracao",
+     "t_ms": 1225,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "classificacao",
+     "t_ms": 1228,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "validacao",
+     "t_ms": 1230,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "arquivamento",
+     "t_ms": 1234,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "auditoria",
+     "t_ms": 1236,
+     "nivel": "INFO"
+    }
+   ],
+   "destino_previsto": "financeiro/notas-fiscais/2026/03/2026-03-11_nota_fiscal_vale-verde-logistica_000951.pdf"
+  },
+  {
+   "id": "DOC-0007",
+   "canal": "email",
+   "nome_original": "comprovante_pix_vale_verde.pdf",
+   "origem": {
+    "canal": "email",
+    "evento": "email.recebido",
+    "id_externo": "msg_0001#2",
+    "remetente": "cobranca@valeverde.exemplo",
+    "assunto": "NF 951 e comprovante de março",
+    "criado_em": "2026-03-26T10:02:00-03:00"
+   },
+   "hash": "e8e5c78a7fa21816",
+   "status": "arquivado",
+   "etapa": "arquivamento",
+   "duplicado_de": null,
+   "metodo": "pdf-texto",
+   "confianca_leitura": 0.99,
+   "texto": "COMPROVANTE DE PAGAMENTO - TRANSFERÊNCIA PIX\nID da transação: E2026031214Z9A7\nData do pagamento: 12/03/2026\nPagador: Atlas Comércio e Distribuição Ltda\nCNPJ do pagador: 10.433.218/0001-93\nRecebedor: Vale Verde Logística S.A.\nCNPJ do recebedor: 79.402.654/0001-00\nValor pago: R$ 4.890,00\nAutenticação bancária: 9F3A-77C1-0B2E\nDocumento fictício gerado para demonstração\n",
+   "tipo": "comprovante_pagamento",
+   "confianca_tipo": 0.959,
+   "confianca": 0.949,
+   "campos": {
+    "id_transacao": {
+     "valor": "E2026031214Z9A7",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "data_pagamento": {
+     "valor": "12/03/2026",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "pagador": {
+     "valor": "Atlas Comércio e Distribuição Ltda",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "cnpj_pagador": {
+     "valor": "10.433.218/0001-93",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "recebedor": {
+     "valor": "Vale Verde Logística S.A.",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "cnpj_recebedor": {
+     "valor": "79.402.654/0001-00",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "valor_pago": {
+     "valor": 4890.0,
+     "confianca": 0.99,
+     "ok": true
+    }
+   },
+   "validacoes": [
+    {
+     "campo": "id_transacao",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "data_pagamento",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "pagador",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "recebedor",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "cnpj_recebedor",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "valor_pago",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "data_pagamento",
+     "regra": "data_valida",
+     "ok": true,
+     "mensagem": "data válida"
+    },
+    {
+     "campo": "cnpj_pagador",
+     "regra": "cnpj_dv",
+     "ok": true,
+     "mensagem": "dígitos verificadores ok"
+    },
+    {
+     "campo": "cnpj_recebedor",
+     "regra": "cnpj_dv",
+     "ok": true,
+     "mensagem": "dígitos verificadores ok"
+    },
+    {
+     "campo": "valor_pago",
+     "regra": "valor_positivo",
+     "ok": true,
+     "mensagem": "valor positivo"
+    }
+   ],
+   "rag": [
+    {
+     "id": "TD-comprovante_pagamento",
+     "titulo": "Comprovante de pagamento",
+     "score": 30.118
+    },
+    {
+     "id": "TD-documento_pessoal",
+     "titulo": "Documento pessoal (RG/CNH)",
+     "score": 2.714
+    },
+    {
+     "id": "TD-nota_fiscal",
+     "titulo": "Nota fiscal de serviços (NFS-e)",
+     "score": 2.46
+    }
+   ],
+   "decisao": "auto",
+   "motivos": [],
+   "destino": "financeiro/comprovantes/2026/03/2026-03-12_comprovante_pagamento_vale-verde-logistica_E2026031214Z9A7.pdf",
+   "revisor": null,
+   "duracao_ms": 43,
+   "linha_do_tempo": [
+    {
+     "etapa": "ingestao",
+     "t_ms": 1213,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "extracao",
+     "t_ms": 1244,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "classificacao",
+     "t_ms": 1247,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "validacao",
+     "t_ms": 1249,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "arquivamento",
+     "t_ms": 1253,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "auditoria",
+     "t_ms": 1255,
+     "nivel": "INFO"
+    }
+   ],
+   "destino_previsto": "financeiro/comprovantes/2026/03/2026-03-12_comprovante_pagamento_vale-verde-logistica_E2026031214Z9A7.pdf"
+  },
+  {
+   "id": "DOC-0008",
+   "canal": "email",
+   "nome_original": "scan_comprovante_nimbus.jpg",
+   "origem": {
+    "canal": "email",
+    "evento": "email.recebido",
+    "id_externo": "msg_0002#1",
+    "remetente": "financeiro@nimbus.exemplo",
+    "assunto": "Comprovante e segunda via da NF 123",
+    "criado_em": "2026-03-26T11:40:00-03:00"
+   },
+   "hash": "214394dc10bd4833",
+   "status": "arquivado",
+   "etapa": "arquivamento",
+   "duplicado_de": null,
+   "metodo": "ocr",
+   "confianca_leitura": 0.918,
+   "texto": "COMPROVANTE DE PAGAMENTO - TRANSFERÊNCIA PIX\nID da transação: E2026031509kK2B4\nData do pagamento: 15/03/2026\nPagador: Atlas Comércio e Distribuição Ltda\nCNP) do pagador: 10.433.218/0001-93\nRecebedor: Nimbus Cloud Hosting Ltda\nCNPJ do recebedor: 19.600.133/0001-27\nValor pago: R$ 4.050,00\nAutenticação bancária: 9F3A-77C1-0B2E\nDocumento fictício gerado para demonstração",
+   "tipo": "comprovante_pagamento",
+   "confianca_tipo": 0.924,
+   "confianca": 0.848,
+   "campos": {
+    "id_transacao": {
+     "valor": "E2026031509kK2B4",
+     "confianca": 0.918,
+     "ok": true
+    },
+    "data_pagamento": {
+     "valor": "15/03/2026",
+     "confianca": 0.918,
+     "ok": true
+    },
+    "pagador": {
+     "valor": "Atlas Comércio e Distribuição Ltda",
+     "confianca": 0.918,
+     "ok": true
+    },
+    "cnpj_pagador": {
+     "valor": "10.433.218/0001-93",
+     "confianca": 0.918,
+     "ok": true
+    },
+    "recebedor": {
+     "valor": "Nimbus Cloud Hosting Ltda",
+     "confianca": 0.918,
+     "ok": true
+    },
+    "cnpj_recebedor": {
+     "valor": "19.600.133/0001-27",
+     "confianca": 0.918,
+     "ok": true
+    },
+    "valor_pago": {
+     "valor": 4050.0,
+     "confianca": 0.918,
+     "ok": true
+    }
+   },
+   "validacoes": [
+    {
+     "campo": "id_transacao",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "data_pagamento",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "pagador",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "recebedor",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "cnpj_recebedor",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "valor_pago",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "data_pagamento",
+     "regra": "data_valida",
+     "ok": true,
+     "mensagem": "data válida"
+    },
+    {
+     "campo": "cnpj_pagador",
+     "regra": "cnpj_dv",
+     "ok": true,
+     "mensagem": "dígitos verificadores ok"
+    },
+    {
+     "campo": "cnpj_recebedor",
+     "regra": "cnpj_dv",
+     "ok": true,
+     "mensagem": "dígitos verificadores ok"
+    },
+    {
+     "campo": "valor_pago",
+     "regra": "valor_positivo",
+     "ok": true,
+     "mensagem": "valor positivo"
+    }
+   ],
+   "rag": [
+    {
+     "id": "TD-comprovante_pagamento",
+     "titulo": "Comprovante de pagamento",
+     "score": 30.118
+    },
+    {
+     "id": "TD-documento_pessoal",
+     "titulo": "Documento pessoal (RG/CNH)",
+     "score": 2.714
+    },
+    {
+     "id": "TD-nota_fiscal",
+     "titulo": "Nota fiscal de serviços (NFS-e)",
+     "score": 2.46
+    }
+   ],
+   "decisao": "auto",
+   "motivos": [],
+   "destino": "financeiro/comprovantes/2026/03/2026-03-15_comprovante_pagamento_nimbus-cloud-hosting_E2026031509kK2B4.jpg",
+   "revisor": null,
+   "duracao_ms": 893,
+   "linha_do_tempo": [
+    {
+     "etapa": "ingestao",
+     "t_ms": 1259,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "extracao",
+     "t_ms": 2136,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "classificacao",
+     "t_ms": 2139,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "validacao",
+     "t_ms": 2144,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "arquivamento",
+     "t_ms": 2149,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "auditoria",
+     "t_ms": 2151,
+     "nivel": "INFO"
+    }
+   ],
+   "destino_previsto": "financeiro/comprovantes/2026/03/2026-03-15_comprovante_pagamento_nimbus-cloud-hosting_E2026031509kK2B4.jpg"
+  },
+  {
+   "id": "DOC-0009",
+   "canal": "email",
+   "nome_original": "nfse_000123_nimbus.pdf",
+   "origem": {
+    "canal": "email",
+    "evento": "email.recebido",
+    "id_externo": "msg_0002#2",
+    "remetente": "financeiro@nimbus.exemplo",
+    "assunto": "Comprovante e segunda via da NF 123",
+    "criado_em": "2026-03-26T11:40:00-03:00"
+   },
+   "hash": "472627558396758e",
+   "status": "duplicado",
+   "etapa": "ingestao",
+   "duplicado_de": "DOC-0002",
+   "metodo": null,
+   "confianca_leitura": null,
+   "texto": "",
+   "tipo": null,
+   "confianca_tipo": null,
+   "confianca": null,
+   "campos": {},
+   "validacoes": [],
+   "rag": [],
+   "decisao": null,
+   "motivos": [],
+   "destino": null,
+   "revisor": null,
+   "duracao_ms": 895,
+   "linha_do_tempo": [
+    {
+     "etapa": "ingestao",
+     "t_ms": 1261,
+     "nivel": "WARNING"
+    },
+    {
+     "etapa": "auditoria",
+     "t_ms": 2153,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "auditoria",
+     "t_ms": 2155,
+     "nivel": "INFO"
+    }
+   ],
+   "destino_previsto": null
+  },
+  {
+   "id": "DOC-0010",
+   "canal": "email",
+   "nome_original": "nfse_000302_lumen.pdf",
+   "origem": {
+    "canal": "email",
+    "evento": "email.recebido",
+    "id_externo": "msg_0003#1",
+    "remetente": "faturamento@lumen.exemplo",
+    "assunto": "NFS-e 302 campanha de lançamento",
+    "criado_em": "2026-03-27T08:15:00-03:00"
+   },
+   "hash": "8d823779d046c5be",
+   "status": "revisao",
+   "etapa": "revisao",
+   "duplicado_de": null,
+   "metodo": "pdf-texto",
+   "confianca_leitura": 0.99,
+   "texto": "NOTA FISCAL DE SERVIÇOS ELETRÔNICA - NFS-e\nNúmero da nota: 000302\nData de emissão: 25/03/2026\nPrestador: Lumen Marketing Digital Ltda\nCNPJ do prestador: 59.407.816/0001-87\nTomador: Atlas Comércio e Distribuição Ltda\nCNPJ do tomador: 10.433.218/0001-93\nDiscriminação dos serviços\nItem 1: Campanha de lançamento - R$ 7.800,00\nItem 2: Relatório de performance - R$ 1.200,00\nValor total da nota: R$ 9.800,00\nTributação municipal - ISS retido na fonte\nDocumento fictício gerado para demonstração\n",
+   "tipo": "nota_fiscal",
+   "confianca_tipo": 0.944,
+   "confianca": 0.28,
+   "campos": {
+    "numero": {
+     "valor": "000302",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "data_emissao": {
+     "valor": "25/03/2026",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "emitente": {
+     "valor": "Lumen Marketing Digital Ltda",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "cnpj_emitente": {
+     "valor": "59.407.816/0001-87",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "destinatario": {
+     "valor": "Atlas Comércio e Distribuição Ltda",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "cnpj_destinatario": {
+     "valor": "10.433.218/0001-93",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "valor_total": {
+     "valor": 9800.0,
+     "confianca": 0.297,
+     "ok": false
+    },
+    "itens": {
+     "valor": [
+      {
+       "descricao": "Campanha de lançamento",
+       "valor": 7800.0
+      },
+      {
+       "descricao": "Relatório de performance",
+       "valor": 1200.0
+      }
+     ],
+     "confianca": 0.99,
+     "ok": true
+    }
+   },
+   "validacoes": [
+    {
+     "campo": "numero",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "data_emissao",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "emitente",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "cnpj_emitente",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "cnpj_destinatario",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "valor_total",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "data_emissao",
+     "regra": "data_valida",
+     "ok": true,
+     "mensagem": "data válida"
+    },
+    {
+     "campo": "cnpj_emitente",
+     "regra": "cnpj_dv",
+     "ok": true,
+     "mensagem": "dígitos verificadores ok"
+    },
+    {
+     "campo": "cnpj_destinatario",
+     "regra": "cnpj_dv",
+     "ok": true,
+     "mensagem": "dígitos verificadores ok"
+    },
+    {
+     "campo": "valor_total",
+     "regra": "valor_positivo",
+     "ok": true,
+     "mensagem": "valor positivo"
+    },
+    {
+     "campo": "valor_total",
+     "regra": "soma_itens",
+     "ok": false,
+     "mensagem": "soma dos itens R$ 9.000,00 ≠ total R$ 9.800,00"
+    }
+   ],
+   "rag": [
+    {
+     "id": "TD-nota_fiscal",
+     "titulo": "Nota fiscal de serviços (NFS-e)",
+     "score": 33.572
+    },
+    {
+     "id": "TD-contrato",
+     "titulo": "Contrato de prestação de serviços",
+     "score": 4.285
+    },
+    {
+     "id": "TD-documento_pessoal",
+     "titulo": "Documento pessoal (RG/CNH)",
+     "score": 2.714
+    }
+   ],
+   "decisao": "revisao",
+   "motivos": [
+    "Validação · valor_total: soma dos itens R$ 9.000,00 ≠ total R$ 9.800,00",
+    "RG-01 · confiança 28% abaixo do limiar 80%"
+   ],
+   "destino": null,
+   "revisor": null,
+   "duracao_ms": 18,
+   "linha_do_tempo": [
+    {
+     "etapa": "ingestao",
+     "t_ms": 2158,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "extracao",
+     "t_ms": 2167,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "classificacao",
+     "t_ms": 2169,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "validacao",
+     "t_ms": 2171,
+     "nivel": "WARNING"
+    },
+    {
+     "etapa": "revisao",
+     "t_ms": 2173,
+     "nivel": "WARNING"
+    },
+    {
+     "etapa": "auditoria",
+     "t_ms": 2175,
+     "nivel": "INFO"
+    }
+   ],
+   "destino_previsto": "financeiro/notas-fiscais/2026/03/2026-03-25_nota_fiscal_lumen-marketing-digital_000302.pdf"
+  },
+  {
+   "id": "DOC-0011",
+   "canal": "email",
+   "nome_original": "scan_rg_mariana.jpg",
+   "origem": {
+    "canal": "email",
+    "evento": "email.recebido",
+    "id_externo": "msg_0004#1",
+    "remetente": "rh@atlas.exemplo",
+    "assunto": "Documentos de admissão",
+    "criado_em": "2026-03-27T14:30:00-03:00"
+   },
+   "hash": "a3a3f627abe65101",
+   "status": "arquivado",
+   "etapa": "arquivamento",
+   "duplicado_de": null,
+   "metodo": "ocr",
+   "confianca_leitura": 0.952,
+   "texto": "(oculto: documento pessoal)",
+   "tipo": "documento_pessoal",
+   "confianca_tipo": 0.961,
+   "confianca": 0.915,
+   "campos": {
+    "nome": {
+     "valor": "Mariana Costa Albuquerque",
+     "confianca": 0.952,
+     "ok": true
+    },
+    "rg": {
+     "valor": "12.345.678-9",
+     "confianca": 0.952,
+     "ok": true
+    },
+    "cpf": {
+     "valor": "***.131.***-**",
+     "confianca": 0.952,
+     "ok": true
+    },
+    "data_nascimento": {
+     "valor": "14/08/1991",
+     "confianca": 0.952,
+     "ok": true
+    },
+    "data_expedicao": {
+     "valor": "03/05/2019",
+     "confianca": 0.952,
+     "ok": true
+    }
+   },
+   "validacoes": [
+    {
+     "campo": "nome",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "cpf",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "data_nascimento",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "rg",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "cpf",
+     "regra": "cpf_dv",
+     "ok": true,
+     "mensagem": "dígitos verificadores ok"
+    },
+    {
+     "campo": "data_nascimento",
+     "regra": "data_valida",
+     "ok": true,
+     "mensagem": "data válida"
+    },
+    {
+     "campo": "data_expedicao",
+     "regra": "data_valida",
+     "ok": true,
+     "mensagem": "data válida"
+    }
+   ],
+   "rag": [
+    {
+     "id": "TD-documento_pessoal",
+     "titulo": "Documento pessoal (RG/CNH)",
+     "score": 25.365
+    },
+    {
+     "id": "TD-nota_fiscal",
+     "titulo": "Nota fiscal de serviços (NFS-e)",
+     "score": 0.998
+    },
+    {
+     "id": "TD-contrato",
+     "titulo": "Contrato de prestação de serviços",
+     "score": 0.77
+    }
+   ],
+   "decisao": "auto",
+   "motivos": [],
+   "destino": "restrito/documentos-pessoais/2019/05/2019-05-03_documento_pessoal_mariana-costa-albuquerque_rg.jpg",
+   "revisor": null,
+   "duracao_ms": 633,
+   "linha_do_tempo": [
+    {
+     "etapa": "ingestao",
+     "t_ms": 2179,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "extracao",
+     "t_ms": 2800,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "classificacao",
+     "t_ms": 2804,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "validacao",
+     "t_ms": 2806,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "arquivamento",
+     "t_ms": 2810,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "auditoria",
+     "t_ms": 2811,
+     "nivel": "INFO"
+    }
+   ],
+   "destino_previsto": "restrito/documentos-pessoais/2019/05/2019-05-03_documento_pessoal_mariana-costa-albuquerque_rg.jpg"
+  },
+  {
+   "id": "DOC-0012",
+   "canal": "erp",
+   "nome_original": "erp_comprovante_ponte_alta.pdf",
+   "origem": {
+    "canal": "erp",
+    "evento": "documento.criado",
+    "id_externo": "ERP-2026-00400",
+    "tipo_erp": "PAGAMENTO",
+    "criado_em": "2026-03-27T10:00:00-03:00"
+   },
+   "hash": "e0267e0c3a5c2915",
+   "status": "arquivado",
+   "etapa": "arquivamento",
+   "duplicado_de": null,
+   "metodo": "pdf-texto",
+   "confianca_leitura": 0.99,
+   "texto": "COMPROVANTE DE PAGAMENTO - TRANSFERÊNCIA PIX\nID da transação: E2026031011P3C8\nData do pagamento: 10/03/2026\nPagador: Atlas Comércio e Distribuição Ltda\nCNPJ do pagador: 10.433.218/0001-93\nRecebedor: Ponte Alta Serviços Contábeis Ltda\nCNPJ do recebedor: 89.083.863/0001-83\nValor pago: R$ 3.000,00\nAutenticação bancária: 9F3A-77C1-0B2E\nDocumento fictício gerado para demonstração\n",
+   "tipo": "comprovante_pagamento",
+   "confianca_tipo": 0.938,
+   "confianca": 0.929,
+   "campos": {
+    "id_transacao": {
+     "valor": "E2026031011P3C8",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "data_pagamento": {
+     "valor": "10/03/2026",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "pagador": {
+     "valor": "Atlas Comércio e Distribuição Ltda",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "cnpj_pagador": {
+     "valor": "10.433.218/0001-93",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "recebedor": {
+     "valor": "Ponte Alta Serviços Contábeis Ltda",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "cnpj_recebedor": {
+     "valor": "89.083.863/0001-83",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "valor_pago": {
+     "valor": 3000.0,
+     "confianca": 0.99,
+     "ok": true
+    }
+   },
+   "validacoes": [
+    {
+     "campo": "id_transacao",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "data_pagamento",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "pagador",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "recebedor",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "cnpj_recebedor",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "valor_pago",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "data_pagamento",
+     "regra": "data_valida",
+     "ok": true,
+     "mensagem": "data válida"
+    },
+    {
+     "campo": "cnpj_pagador",
+     "regra": "cnpj_dv",
+     "ok": true,
+     "mensagem": "dígitos verificadores ok"
+    },
+    {
+     "campo": "cnpj_recebedor",
+     "regra": "cnpj_dv",
+     "ok": true,
+     "mensagem": "dígitos verificadores ok"
+    },
+    {
+     "campo": "valor_pago",
+     "regra": "valor_positivo",
+     "ok": true,
+     "mensagem": "valor positivo"
+    }
+   ],
+   "rag": [
+    {
+     "id": "TD-comprovante_pagamento",
+     "titulo": "Comprovante de pagamento",
+     "score": 30.118
+    },
+    {
+     "id": "TD-nota_fiscal",
+     "titulo": "Nota fiscal de serviços (NFS-e)",
+     "score": 4.298
+    },
+    {
+     "id": "TD-contrato",
+     "titulo": "Contrato de prestação de serviços",
+     "score": 3.336
+    }
+   ],
+   "decisao": "auto",
+   "motivos": [],
+   "destino": "financeiro/comprovantes/2026/03/2026-03-10_comprovante_pagamento_ponte-alta-servicos-contabeis_E2026031011P3C8.pdf",
+   "revisor": null,
+   "duracao_ms": 15,
+   "linha_do_tempo": [
+    {
+     "etapa": "ingestao",
+     "t_ms": 2817,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "extracao",
+     "t_ms": 2822,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "classificacao",
+     "t_ms": 2824,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "validacao",
+     "t_ms": 2826,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "arquivamento",
+     "t_ms": 2829,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "auditoria",
+     "t_ms": 2831,
+     "nivel": "INFO"
+    }
+   ],
+   "destino_previsto": "financeiro/comprovantes/2026/03/2026-03-10_comprovante_pagamento_ponte-alta-servicos-contabeis_E2026031011P3C8.pdf"
+  },
+  {
+   "id": "DOC-0013",
+   "canal": "erp",
+   "nome_original": "erp_nfse_001207_casa_forte.pdf",
+   "origem": {
+    "canal": "erp",
+    "evento": "documento.criado",
+    "id_externo": "ERP-2026-00401",
+    "tipo_erp": "NF_ENTRADA",
+    "criado_em": "2026-03-27T11:00:00-03:00"
+   },
+   "hash": "9ee2b415e44e19a5",
+   "status": "arquivado",
+   "etapa": "arquivamento",
+   "duplicado_de": null,
+   "metodo": "pdf-texto",
+   "confianca_leitura": 0.99,
+   "texto": "NOTA FISCAL DE SERVIÇOS ELETRÔNICA - NFS-e\nNúmero da nota: 001207\nData de emissão: 27/03/2026\nPrestador: Casa Forte Engenharia Ltda\nCNPJ do prestador: 23.511.615/0001-88\nTomador: Atlas Comércio e Distribuição Ltda\nCNPJ do tomador: 10.433.218/0001-93\nDiscriminação dos serviços\nItem 1: Medição 1 da reforma - R$ 18.000,00\nItem 2: Materiais - R$ 6.350,00\nValor total da nota: R$ 24.350,00\nTributação municipal - ISS retido na fonte\nDocumento fictício gerado para demonstração\n",
+   "tipo": "nota_fiscal",
+   "confianca_tipo": 0.944,
+   "confianca": 0.935,
+   "campos": {
+    "numero": {
+     "valor": "001207",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "data_emissao": {
+     "valor": "27/03/2026",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "emitente": {
+     "valor": "Casa Forte Engenharia Ltda",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "cnpj_emitente": {
+     "valor": "23.511.615/0001-88",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "destinatario": {
+     "valor": "Atlas Comércio e Distribuição Ltda",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "cnpj_destinatario": {
+     "valor": "10.433.218/0001-93",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "valor_total": {
+     "valor": 24350.0,
+     "confianca": 0.99,
+     "ok": true
+    },
+    "itens": {
+     "valor": [
+      {
+       "descricao": "Medição 1 da reforma",
+       "valor": 18000.0
+      },
+      {
+       "descricao": "Materiais",
+       "valor": 6350.0
+      }
+     ],
+     "confianca": 0.99,
+     "ok": true
+    }
+   },
+   "validacoes": [
+    {
+     "campo": "numero",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "data_emissao",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "emitente",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "cnpj_emitente",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "cnpj_destinatario",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "valor_total",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "data_emissao",
+     "regra": "data_valida",
+     "ok": true,
+     "mensagem": "data válida"
+    },
+    {
+     "campo": "cnpj_emitente",
+     "regra": "cnpj_dv",
+     "ok": true,
+     "mensagem": "dígitos verificadores ok"
+    },
+    {
+     "campo": "cnpj_destinatario",
+     "regra": "cnpj_dv",
+     "ok": true,
+     "mensagem": "dígitos verificadores ok"
+    },
+    {
+     "campo": "valor_total",
+     "regra": "valor_positivo",
+     "ok": true,
+     "mensagem": "valor positivo"
+    },
+    {
+     "campo": "valor_total",
+     "regra": "soma_itens",
+     "ok": true,
+     "mensagem": "soma dos itens R$ 24.350,00 = total R$ 24.350,00"
+    }
+   ],
+   "rag": [
+    {
+     "id": "TD-nota_fiscal",
+     "titulo": "Nota fiscal de serviços (NFS-e)",
+     "score": 33.572
+    },
+    {
+     "id": "TD-contrato",
+     "titulo": "Contrato de prestação de serviços",
+     "score": 4.285
+    },
+    {
+     "id": "TD-documento_pessoal",
+     "titulo": "Documento pessoal (RG/CNH)",
+     "score": 2.714
+    }
+   ],
+   "decisao": "auto",
+   "motivos": [],
+   "destino": "financeiro/notas-fiscais/2026/03/2026-03-27_nota_fiscal_casa-forte-engenharia_001207.pdf",
+   "revisor": null,
+   "duracao_ms": 13,
+   "linha_do_tempo": [
+    {
+     "etapa": "ingestao",
+     "t_ms": 2833,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "extracao",
+     "t_ms": 2838,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "classificacao",
+     "t_ms": 2839,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "validacao",
+     "t_ms": 2841,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "arquivamento",
+     "t_ms": 2844,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "auditoria",
+     "t_ms": 2845,
+     "nivel": "INFO"
+    }
+   ],
+   "destino_previsto": "financeiro/notas-fiscais/2026/03/2026-03-27_nota_fiscal_casa-forte-engenharia_001207.pdf"
+  },
+  {
+   "id": "DOC-0014",
+   "canal": "erp",
+   "nome_original": "erp_scan_ilegivel.jpg",
+   "origem": {
+    "canal": "erp",
+    "evento": "documento.criado",
+    "id_externo": "ERP-2026-00402",
+    "tipo_erp": "NF_ENTRADA",
+    "criado_em": "2026-03-27T12:00:00-03:00"
+   },
+   "hash": "745f2ccd11969ce4",
+   "status": "revisao",
+   "etapa": "revisao",
+   "duplicado_de": null,
+   "metodo": "ocr",
+   "confianca_leitura": 0.0,
+   "texto": "",
+   "tipo": "desconhecido",
+   "confianca_tipo": 0.0,
+   "confianca": 0.0,
+   "campos": {},
+   "validacoes": [],
+   "rag": [
+    {
+     "id": "TD-comprovante_pagamento",
+     "titulo": "Comprovante de pagamento",
+     "score": 0.0
+    },
+    {
+     "id": "TD-contrato",
+     "titulo": "Contrato de prestação de serviços",
+     "score": 0.0
+    },
+    {
+     "id": "TD-documento_pessoal",
+     "titulo": "Documento pessoal (RG/CNH)",
+     "score": 0.0
+    }
+   ],
+   "decisao": "revisao",
+   "motivos": [
+    "Leitura com baixa confiança (0%): documento ilegível ou mal escaneado",
+    "RG-02 · tipo não encontrado na base de documentos",
+    "RG-01 · confiança 0% abaixo do limiar 80%"
+   ],
+   "destino": null,
+   "revisor": null,
+   "duracao_ms": 332,
+   "linha_do_tempo": [
+    {
+     "etapa": "ingestao",
+     "t_ms": 2847,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "extracao",
+     "t_ms": 3170,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "classificacao",
+     "t_ms": 3172,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "validacao",
+     "t_ms": 3175,
+     "nivel": "WARNING"
+    },
+    {
+     "etapa": "revisao",
+     "t_ms": 3177,
+     "nivel": "WARNING"
+    },
+    {
+     "etapa": "auditoria",
+     "t_ms": 3178,
+     "nivel": "INFO"
+    }
+   ],
+   "destino_previsto": null
+  },
+  {
+   "id": "DOC-0015",
+   "canal": "erp",
+   "nome_original": "erp_ata_comite.pdf",
+   "origem": {
+    "canal": "erp",
+    "evento": "documento.criado",
+    "id_externo": "ERP-2026-00403",
+    "tipo_erp": "ANEXO_GERAL",
+    "criado_em": "2026-03-28T13:00:00-03:00"
+   },
+   "hash": "4859f6e3e71af6b5",
+   "status": "revisao",
+   "etapa": "revisao",
+   "duplicado_de": null,
+   "metodo": "pdf-texto",
+   "confianca_leitura": 0.99,
+   "texto": "ATA DA REUNIÃO DO COMITÊ DE INOVAÇÃO Nº 07/2026\nRealizada em 30/03/2026, na sala 4 do escritório central.\nParticipantes: diretoria de operações, produto e dados.\nPauta: roadmap de automações do segundo trimestre.\nEncaminhamentos: priorizar a triagem de documentos.\nNada mais havendo a tratar, encerrou-se a reunião.\nDocumento fictício gerado para demonstração\n",
+   "tipo": "desconhecido",
+   "confianca_tipo": 0.264,
+   "confianca": 0.264,
+   "campos": {},
+   "validacoes": [],
+   "rag": [
+    {
+     "id": "TD-documento_pessoal",
+     "titulo": "Documento pessoal (RG/CNH)",
+     "score": 3.172
+    },
+    {
+     "id": "TD-comprovante_pagamento",
+     "titulo": "Comprovante de pagamento",
+     "score": 0.0
+    },
+    {
+     "id": "TD-contrato",
+     "titulo": "Contrato de prestação de serviços",
+     "score": 0.0
+    }
+   ],
+   "decisao": "revisao",
+   "motivos": [
+    "RG-02 · tipo não encontrado na base de documentos",
+    "RG-01 · confiança 26% abaixo do limiar 80%"
+   ],
+   "destino": null,
+   "revisor": null,
+   "duracao_ms": 14,
+   "linha_do_tempo": [
+    {
+     "etapa": "ingestao",
+     "t_ms": 3181,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "extracao",
+     "t_ms": 3187,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "classificacao",
+     "t_ms": 3189,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "validacao",
+     "t_ms": 3191,
+     "nivel": "WARNING"
+    },
+    {
+     "etapa": "revisao",
+     "t_ms": 3193,
+     "nivel": "WARNING"
+    },
+    {
+     "etapa": "auditoria",
+     "t_ms": 3194,
+     "nivel": "INFO"
+    }
+   ],
+   "destino_previsto": null
+  },
+  {
+   "id": "DOC-0016",
+   "canal": "erp",
+   "nome_original": "erp_contrato_nimbus.pdf",
+   "origem": {
+    "canal": "erp",
+    "evento": "documento.criado",
+    "id_externo": "ERP-2026-00404",
+    "tipo_erp": "CONTRATO",
+    "criado_em": "2026-03-28T14:00:00-03:00"
+   },
+   "hash": "f0d0d42be21febbe",
+   "status": "arquivado",
+   "etapa": "arquivamento",
+   "duplicado_de": null,
+   "metodo": "pdf-texto",
+   "confianca_leitura": 0.99,
+   "texto": "CONTRATO DE PRESTAÇÃO DE SERVIÇOS Nº CT-2026-022\nCONTRATANTE: Atlas Comércio e Distribuição Ltda\nCNPJ da contratante: 10.433.218/0001-93\nCONTRATADA: Nimbus Cloud Hosting Ltda\nCNPJ da contratada: 19.600.133/0001-27\nCláusula 1 - Objeto: hospedagem e sustentação em nuvem\nCláusula 2 - Valor total do contrato: R$ 48.600,00\nData de assinatura: 01/03/2026\nVigência até: 28/02/2027\nCláusula 9 - Foro da comarca de São Paulo/SP\nAs partes assinam o presente instrumento.\nDocumento fictício gerado para demonstração\n",
+   "tipo": "contrato",
+   "confianca_tipo": 0.921,
+   "confianca": 0.912,
+   "campos": {
+    "numero": {
+     "valor": "CT-2026-022",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "contratante": {
+     "valor": "Atlas Comércio e Distribuição Ltda",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "cnpj_contratante": {
+     "valor": "10.433.218/0001-93",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "contratada": {
+     "valor": "Nimbus Cloud Hosting Ltda",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "cnpj_contratada": {
+     "valor": "19.600.133/0001-27",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "valor_total": {
+     "valor": 48600.0,
+     "confianca": 0.99,
+     "ok": true
+    },
+    "data_assinatura": {
+     "valor": "01/03/2026",
+     "confianca": 0.99,
+     "ok": true
+    },
+    "vigencia_fim": {
+     "valor": "28/02/2027",
+     "confianca": 0.99,
+     "ok": true
+    }
+   },
+   "validacoes": [
+    {
+     "campo": "numero",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "contratante",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "contratada",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "cnpj_contratada",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "valor_total",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "data_assinatura",
+     "regra": "obrigatorio",
+     "ok": true,
+     "mensagem": "presente"
+    },
+    {
+     "campo": "cnpj_contratante",
+     "regra": "cnpj_dv",
+     "ok": true,
+     "mensagem": "dígitos verificadores ok"
+    },
+    {
+     "campo": "cnpj_contratada",
+     "regra": "cnpj_dv",
+     "ok": true,
+     "mensagem": "dígitos verificadores ok"
+    },
+    {
+     "campo": "valor_total",
+     "regra": "valor_positivo",
+     "ok": true,
+     "mensagem": "valor positivo"
+    },
+    {
+     "campo": "data_assinatura",
+     "regra": "data_valida",
+     "ok": true,
+     "mensagem": "data válida"
+    },
+    {
+     "campo": "vigencia_fim",
+     "regra": "data_valida",
+     "ok": true,
+     "mensagem": "data válida"
+    },
+    {
+     "campo": "vigencia_fim",
+     "regra": "vigencia",
+     "ok": true,
+     "mensagem": "vigência após a assinatura"
+    }
+   ],
+   "rag": [
+    {
+     "id": "TD-contrato",
+     "titulo": "Contrato de prestação de serviços",
+     "score": 29.887
+    },
+    {
+     "id": "TD-nota_fiscal",
+     "titulo": "Nota fiscal de serviços (NFS-e)",
+     "score": 5.529
+    },
+    {
+     "id": "TD-documento_pessoal",
+     "titulo": "Documento pessoal (RG/CNH)",
+     "score": 2.714
+    }
+   ],
+   "decisao": "auto",
+   "motivos": [],
+   "destino": "juridico/contratos/2026/03/2026-03-01_contrato_nimbus-cloud-hosting_CT-2026-022.pdf",
+   "revisor": null,
+   "duracao_ms": 21,
+   "linha_do_tempo": [
+    {
+     "etapa": "ingestao",
+     "t_ms": 3197,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "extracao",
+     "t_ms": 3204,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "classificacao",
+     "t_ms": 3207,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "validacao",
+     "t_ms": 3210,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "arquivamento",
+     "t_ms": 3215,
+     "nivel": "INFO"
+    },
+    {
+     "etapa": "auditoria",
+     "t_ms": 3217,
+     "nivel": "INFO"
+    }
+   ],
+   "destino_previsto": "juridico/contratos/2026/03/2026-03-01_contrato_nimbus-cloud-hosting_CT-2026-022.pdf"
+  }
+ ],
+ "fila_revisao": [
+  "DOC-0000",
+  "DOC-0004",
+  "DOC-0005",
+  "DOC-0010",
+  "DOC-0014",
+  "DOC-0015"
+ ],
+ "alertas": [
+  {
+   "seq": 1,
+   "ts": "2026-12-07T01:59:00.757+00:00",
+   "tipo": "parado_fila",
+   "doc_id": "DOC-0000",
+   "mensagem": "DOC-0000 (contrato_locacao_galpao.pdf) parado na revisão há 26 h (SLA 24 h)",
+   "enviado": "simulado"
+  }
+ ],
+ "entregas": [
+  {
+   "canal": "Arquivo",
+   "detalhe": "10 documentos renomeados e movidos",
+   "status": "ok"
+  },
+  {
+   "canal": "Índice",
+   "detalhe": "output/arquivo/indice.json",
+   "status": "ok"
+  },
+  {
+   "canal": "Fila de revisão",
+   "detalhe": "6 documento(s) aguardando",
+   "status": "ok"
+  },
+  {
+   "canal": "Slack",
+   "detalhe": "1 alerta(s)",
+   "status": "simulado"
+  }
+ ],
+ "eventos": [
+  {
+   "seq": 1,
+   "t_ms": 0,
+   "doc_id": null,
+   "etapa": "sistema",
+   "nivel": "INFO",
+   "mensagem": "Demo reiniciada: banco, arquivo e trilha de auditoria limpos"
+  },
+  {
+   "seq": 2,
+   "t_ms": 2,
+   "doc_id": "DOC-0001",
+   "etapa": "ingestao",
+   "nivel": "INFO",
+   "mensagem": "contrato_ponte_alta.pdf recebido via Google Drive (23 KB, hash d7664f8c85…)"
+  },
+  {
+   "seq": 3,
+   "t_ms": 75,
+   "doc_id": "DOC-0001",
+   "etapa": "extracao",
+   "nivel": "INFO",
+   "mensagem": "pdf-texto: 518 caracteres, leitura 99%"
+  },
+  {
+   "seq": 4,
+   "t_ms": 78,
+   "doc_id": "DOC-0001",
+   "etapa": "classificacao",
+   "nivel": "INFO",
+   "mensagem": "Agente (simulado) classificou como contrato (90%); 8 campos extraídos; RAG: TD-contrato, TD-nota_fiscal, TD-documento_pessoal"
+  },
+  {
+   "seq": 5,
+   "t_ms": 82,
+   "doc_id": "DOC-0001",
+   "etapa": "validacao",
+   "nivel": "INFO",
+   "mensagem": "12/12 validações ok · confiança 89% → arquivar automaticamente"
+  },
+  {
+   "seq": 6,
+   "t_ms": 85,
+   "doc_id": "DOC-0001",
+   "etapa": "arquivamento",
+   "nivel": "INFO",
+   "mensagem": "Arquivado em juridico/contratos/2026/02/2026-02-10_contrato_ponte-alta-servicos-contabeis_CT-2026-014.pdf"
+  },
+  {
+   "seq": 7,
+   "t_ms": 87,
+   "doc_id": "DOC-0001",
+   "etapa": "auditoria",
+   "nivel": "INFO",
+   "mensagem": "Trilha completa · arquivado · 86 ms ponta a ponta"
+  },
+  {
+   "seq": 8,
+   "t_ms": 89,
+   "doc_id": "DOC-0002",
+   "etapa": "ingestao",
+   "nivel": "INFO",
+   "mensagem": "nfse_000123_nimbus.pdf recebido via Google Drive (23 KB, hash 4726275583…)"
+  },
+  {
+   "seq": 9,
+   "t_ms": 95,
+   "doc_id": "DOC-0002",
+   "etapa": "extracao",
+   "nivel": "INFO",
+   "mensagem": "pdf-texto: 481 caracteres, leitura 99%"
+  },
+  {
+   "seq": 10,
+   "t_ms": 98,
+   "doc_id": "DOC-0002",
+   "etapa": "classificacao",
+   "nivel": "INFO",
+   "mensagem": "Agente (simulado) classificou como nota_fiscal (94%); 8 campos extraídos; RAG: TD-nota_fiscal, TD-contrato, TD-documento_pessoal"
+  },
+  {
+   "seq": 11,
+   "t_ms": 100,
+   "doc_id": "DOC-0002",
+   "etapa": "validacao",
+   "nivel": "INFO",
+   "mensagem": "11/11 validações ok · confiança 94% → arquivar automaticamente"
+  },
+  {
+   "seq": 12,
+   "t_ms": 103,
+   "doc_id": "DOC-0002",
+   "etapa": "arquivamento",
+   "nivel": "INFO",
+   "mensagem": "Arquivado em financeiro/notas-fiscais/2026/03/2026-03-05_nota_fiscal_nimbus-cloud-hosting_000123.pdf"
+  },
+  {
+   "seq": 13,
+   "t_ms": 105,
+   "doc_id": "DOC-0002",
+   "etapa": "auditoria",
+   "nivel": "INFO",
+   "mensagem": "Trilha completa · arquivado · 15 ms ponta a ponta"
+  },
+  {
+   "seq": 14,
+   "t_ms": 108,
+   "doc_id": "DOC-0003",
+   "etapa": "ingestao",
+   "nivel": "INFO",
+   "mensagem": "scan_nf_000877_lumen.jpg recebido via Google Drive (133 KB, hash a54116edfa…)"
+  },
+  {
+   "seq": 15,
+   "t_ms": 1151,
+   "doc_id": "DOC-0003",
+   "etapa": "extracao",
+   "nivel": "INFO",
+   "mensagem": "ocr: 484 caracteres, leitura 94%"
+  },
+  {
+   "seq": 16,
+   "t_ms": 1154,
+   "doc_id": "DOC-0003",
+   "etapa": "classificacao",
+   "nivel": "INFO",
+   "mensagem": "Agente (simulado) classificou como nota_fiscal (93%); 8 campos extraídos; RAG: TD-nota_fiscal, TD-contrato, TD-documento_pessoal"
+  },
+  {
+   "seq": 17,
+   "t_ms": 1156,
+   "doc_id": "DOC-0003",
+   "etapa": "validacao",
+   "nivel": "INFO",
+   "mensagem": "11/11 validações ok · confiança 87% → arquivar automaticamente"
+  },
+  {
+   "seq": 18,
+   "t_ms": 1159,
+   "doc_id": "DOC-0003",
+   "etapa": "arquivamento",
+   "nivel": "INFO",
+   "mensagem": "Arquivado em financeiro/notas-fiscais/2026/03/2026-03-18_nota_fiscal_lumen-marketing-digital_000877.jpg"
+  },
+  {
+   "seq": 19,
+   "t_ms": 1161,
+   "doc_id": "DOC-0003",
+   "etapa": "auditoria",
+   "nivel": "INFO",
+   "mensagem": "Trilha completa · arquivado · 1055 ms ponta a ponta"
+  },
+  {
+   "seq": 20,
+   "t_ms": 1163,
+   "doc_id": "DOC-0004",
+   "etapa": "ingestao",
+   "nivel": "INFO",
+   "mensagem": "contrato_casa_forte.pdf recebido via Google Drive (23 KB, hash c38f561580…)"
+  },
+  {
+   "seq": 21,
+   "t_ms": 1178,
+   "doc_id": "DOC-0004",
+   "etapa": "extracao",
+   "nivel": "INFO",
+   "mensagem": "pdf-texto: 509 caracteres, leitura 99%"
+  },
+  {
+   "seq": 22,
+   "t_ms": 1182,
+   "doc_id": "DOC-0004",
+   "etapa": "classificacao",
+   "nivel": "INFO",
+   "mensagem": "Agente (simulado) classificou como contrato (92%); 8 campos extraídos; RAG: TD-contrato, TD-nota_fiscal, TD-documento_pessoal"
+  },
+  {
+   "seq": 23,
+   "t_ms": 1184,
+   "doc_id": "DOC-0004",
+   "etapa": "validacao",
+   "nivel": "WARNING",
+   "mensagem": "11/12 validações ok · confiança 27% → revisão humana (Validação · cnpj_contratada: CNPJ inválido: 23.511.615/0001-81)"
+  },
+  {
+   "seq": 24,
+   "t_ms": 1186,
+   "doc_id": "DOC-0004",
+   "etapa": "revisao",
+   "nivel": "WARNING",
+   "mensagem": "Na fila de revisão humana (posição 2): Validação · cnpj_contratada: CNPJ inválido: 23.511.615/0001-81; RG-01 · confiança 27% abaixo do limiar 80%"
+  },
+  {
+   "seq": 25,
+   "t_ms": 1188,
+   "doc_id": "DOC-0004",
+   "etapa": "auditoria",
+   "nivel": "INFO",
+   "mensagem": "Trilha completa · revisao · 24 ms ponta a ponta"
+  },
+  {
+   "seq": 26,
+   "t_ms": 1191,
+   "doc_id": "DOC-0005",
+   "etapa": "ingestao",
+   "nivel": "INFO",
+   "mensagem": "nfse_004410_aurora.pdf recebido via Google Drive (23 KB, hash c830cb9e04…)"
+  },
+  {
+   "seq": 27,
+   "t_ms": 1199,
+   "doc_id": "DOC-0005",
+   "etapa": "extracao",
+   "nivel": "INFO",
+   "mensagem": "pdf-texto: 472 caracteres, leitura 99%"
+  },
+  {
+   "seq": 28,
+   "t_ms": 1201,
+   "doc_id": "DOC-0005",
+   "etapa": "classificacao",
+   "nivel": "INFO",
+   "mensagem": "Agente (simulado) classificou como nota_fiscal (94%); 8 campos extraídos; RAG: TD-nota_fiscal, TD-contrato, TD-documento_pessoal"
+  },
+  {
+   "seq": 29,
+   "t_ms": 1202,
+   "doc_id": "DOC-0005",
+   "etapa": "validacao",
+   "nivel": "WARNING",
+   "mensagem": "11/11 validações ok · confiança 94% → revisão humana (NF-01 · alçada de nota fiscal: R$ 75.500,00 acima de R$ 50.000,00)"
+  },
+  {
+   "seq": 30,
+   "t_ms": 1205,
+   "doc_id": "DOC-0005",
+   "etapa": "revisao",
+   "nivel": "WARNING",
+   "mensagem": "Na fila de revisão humana (posição 3): NF-01 · alçada de nota fiscal: R$ 75.500,00 acima de R$ 50.000,00"
+  },
+  {
+   "seq": 31,
+   "t_ms": 1207,
+   "doc_id": "DOC-0005",
+   "etapa": "auditoria",
+   "nivel": "INFO",
+   "mensagem": "Trilha completa · revisao · 17 ms ponta a ponta"
+  },
+  {
+   "seq": 32,
+   "t_ms": 1210,
+   "doc_id": "DOC-0006",
+   "etapa": "ingestao",
+   "nivel": "INFO",
+   "mensagem": "nfse_000951_vale_verde.pdf recebido via E-mail (anexos) (23 KB, hash f0fca80c9d…)"
+  },
+  {
+   "seq": 33,
+   "t_ms": 1213,
+   "doc_id": "DOC-0007",
+   "etapa": "ingestao",
+   "nivel": "INFO",
+   "mensagem": "comprovante_pix_vale_verde.pdf recebido via E-mail (anexos) (23 KB, hash e8e5c78a7f…)"
+  },
+  {
+   "seq": 34,
+   "t_ms": 1225,
+   "doc_id": "DOC-0006",
+   "etapa": "extracao",
+   "nivel": "INFO",
+   "mensagem": "pdf-texto: 471 caracteres, leitura 99%"
+  },
+  {
+   "seq": 35,
+   "t_ms": 1228,
+   "doc_id": "DOC-0006",
+   "etapa": "classificacao",
+   "nivel": "INFO",
+   "mensagem": "Agente (simulado) classificou como nota_fiscal (94%); 8 campos extraídos; RAG: TD-nota_fiscal, TD-contrato, TD-documento_pessoal"
+  },
+  {
+   "seq": 36,
+   "t_ms": 1230,
+   "doc_id": "DOC-0006",
+   "etapa": "validacao",
+   "nivel": "INFO",
+   "mensagem": "11/11 validações ok · confiança 94% → arquivar automaticamente"
+  },
+  {
+   "seq": 37,
+   "t_ms": 1234,
+   "doc_id": "DOC-0006",
+   "etapa": "arquivamento",
+   "nivel": "INFO",
+   "mensagem": "Arquivado em financeiro/notas-fiscais/2026/03/2026-03-11_nota_fiscal_vale-verde-logistica_000951.pdf"
+  },
+  {
+   "seq": 38,
+   "t_ms": 1236,
+   "doc_id": "DOC-0006",
+   "etapa": "auditoria",
+   "nivel": "INFO",
+   "mensagem": "Trilha completa · arquivado · 27 ms ponta a ponta"
+  },
+  {
+   "seq": 39,
+   "t_ms": 1244,
+   "doc_id": "DOC-0007",
+   "etapa": "extracao",
+   "nivel": "INFO",
+   "mensagem": "pdf-texto: 369 caracteres, leitura 99%"
+  },
+  {
+   "seq": 40,
+   "t_ms": 1247,
+   "doc_id": "DOC-0007",
+   "etapa": "classificacao",
+   "nivel": "INFO",
+   "mensagem": "Agente (simulado) classificou como comprovante_pagamento (96%); 7 campos extraídos; RAG: TD-comprovante_pagamento, TD-documento_pessoal, TD-nota_fiscal"
+  },
+  {
+   "seq": 41,
+   "t_ms": 1249,
+   "doc_id": "DOC-0007",
+   "etapa": "validacao",
+   "nivel": "INFO",
+   "mensagem": "10/10 validações ok · confiança 95% → arquivar automaticamente"
+  },
+  {
+   "seq": 42,
+   "t_ms": 1253,
+   "doc_id": "DOC-0007",
+   "etapa": "arquivamento",
+   "nivel": "INFO",
+   "mensagem": "Arquivado em financeiro/comprovantes/2026/03/2026-03-12_comprovante_pagamento_vale-verde-logistica_E2026031214Z9A7.pdf"
+  },
+  {
+   "seq": 43,
+   "t_ms": 1255,
+   "doc_id": "DOC-0007",
+   "etapa": "auditoria",
+   "nivel": "INFO",
+   "mensagem": "Trilha completa · arquivado · 43 ms ponta a ponta"
+  },
+  {
+   "seq": 44,
+   "t_ms": 1259,
+   "doc_id": "DOC-0008",
+   "etapa": "ingestao",
+   "nivel": "INFO",
+   "mensagem": "scan_comprovante_nimbus.jpg recebido via E-mail (anexos) (121 KB, hash 214394dc10…)"
+  },
+  {
+   "seq": 45,
+   "t_ms": 1261,
+   "doc_id": "DOC-0009",
+   "etapa": "ingestao",
+   "nivel": "WARNING",
+   "mensagem": "nfse_000123_nimbus.pdf via E-mail (anexos): duplicado de DOC-0002 (hash 4726275583…), não será reprocessado"
+  },
+  {
+   "seq": 46,
+   "t_ms": 2136,
+   "doc_id": "DOC-0008",
+   "etapa": "extracao",
+   "nivel": "INFO",
+   "mensagem": "ocr: 369 caracteres, leitura 92%"
+  },
+  {
+   "seq": 47,
+   "t_ms": 2139,
+   "doc_id": "DOC-0008",
+   "etapa": "classificacao",
+   "nivel": "INFO",
+   "mensagem": "Agente (simulado) classificou como comprovante_pagamento (92%); 7 campos extraídos; RAG: TD-comprovante_pagamento, TD-documento_pessoal, TD-nota_fiscal"
+  },
+  {
+   "seq": 48,
+   "t_ms": 2144,
+   "doc_id": "DOC-0008",
+   "etapa": "validacao",
+   "nivel": "INFO",
+   "mensagem": "10/10 validações ok · confiança 85% → arquivar automaticamente"
+  },
+  {
+   "seq": 49,
+   "t_ms": 2149,
+   "doc_id": "DOC-0008",
+   "etapa": "arquivamento",
+   "nivel": "INFO",
+   "mensagem": "Arquivado em financeiro/comprovantes/2026/03/2026-03-15_comprovante_pagamento_nimbus-cloud-hosting_E2026031509kK2B4.jpg"
+  },
+  {
+   "seq": 50,
+   "t_ms": 2151,
+   "doc_id": "DOC-0008",
+   "etapa": "auditoria",
+   "nivel": "INFO",
+   "mensagem": "Trilha completa · arquivado · 893 ms ponta a ponta"
+  },
+  {
+   "seq": 51,
+   "t_ms": 2153,
+   "doc_id": "DOC-0009",
+   "etapa": "auditoria",
+   "nivel": "INFO",
+   "mensagem": "Replay/duplicado ignorado com segurança (original DOC-0002)"
+  },
+  {
+   "seq": 52,
+   "t_ms": 2155,
+   "doc_id": "DOC-0009",
+   "etapa": "auditoria",
+   "nivel": "INFO",
+   "mensagem": "Trilha completa · duplicado · 895 ms ponta a ponta"
+  },
+  {
+   "seq": 53,
+   "t_ms": 2158,
+   "doc_id": "DOC-0010",
+   "etapa": "ingestao",
+   "nivel": "INFO",
+   "mensagem": "nfse_000302_lumen.pdf recebido via E-mail (anexos) (23 KB, hash 8d823779d0…)"
+  },
+  {
+   "seq": 54,
+   "t_ms": 2167,
+   "doc_id": "DOC-0010",
+   "etapa": "extracao",
+   "nivel": "INFO",
+   "mensagem": "pdf-texto: 491 caracteres, leitura 99%"
+  },
+  {
+   "seq": 55,
+   "t_ms": 2169,
+   "doc_id": "DOC-0010",
+   "etapa": "classificacao",
+   "nivel": "INFO",
+   "mensagem": "Agente (simulado) classificou como nota_fiscal (94%); 8 campos extraídos; RAG: TD-nota_fiscal, TD-contrato, TD-documento_pessoal"
+  },
+  {
+   "seq": 56,
+   "t_ms": 2171,
+   "doc_id": "DOC-0010",
+   "etapa": "validacao",
+   "nivel": "WARNING",
+   "mensagem": "10/11 validações ok · confiança 28% → revisão humana (Validação · valor_total: soma dos itens R$ 9.000,00 ≠ total R$ 9.800,00)"
+  },
+  {
+   "seq": 57,
+   "t_ms": 2173,
+   "doc_id": "DOC-0010",
+   "etapa": "revisao",
+   "nivel": "WARNING",
+   "mensagem": "Na fila de revisão humana (posição 4): Validação · valor_total: soma dos itens R$ 9.000,00 ≠ total R$ 9.800,00; RG-01 · confiança 28% abaixo do limiar 80%"
+  },
+  {
+   "seq": 58,
+   "t_ms": 2175,
+   "doc_id": "DOC-0010",
+   "etapa": "auditoria",
+   "nivel": "INFO",
+   "mensagem": "Trilha completa · revisao · 18 ms ponta a ponta"
+  },
+  {
+   "seq": 59,
+   "t_ms": 2179,
+   "doc_id": "DOC-0011",
+   "etapa": "ingestao",
+   "nivel": "INFO",
+   "mensagem": "scan_rg_mariana.jpg recebido via E-mail (anexos) (107 KB, hash a3a3f627ab…)"
+  },
+  {
+   "seq": 60,
+   "t_ms": 2800,
+   "doc_id": "DOC-0011",
+   "etapa": "extracao",
+   "nivel": "INFO",
+   "mensagem": "ocr: 270 caracteres, leitura 95%"
+  },
+  {
+   "seq": 61,
+   "t_ms": 2804,
+   "doc_id": "DOC-0011",
+   "etapa": "classificacao",
+   "nivel": "INFO",
+   "mensagem": "Agente (simulado) classificou como documento_pessoal (96%); 5 campos extraídos; RAG: TD-documento_pessoal, TD-nota_fiscal, TD-contrato"
+  },
+  {
+   "seq": 62,
+   "t_ms": 2806,
+   "doc_id": "DOC-0011",
+   "etapa": "validacao",
+   "nivel": "INFO",
+   "mensagem": "7/7 validações ok · confiança 92% → arquivar automaticamente"
+  },
+  {
+   "seq": 63,
+   "t_ms": 2810,
+   "doc_id": "DOC-0011",
+   "etapa": "arquivamento",
+   "nivel": "INFO",
+   "mensagem": "Arquivado em restrito/documentos-pessoais/2019/05/2019-05-03_documento_pessoal_mariana-costa-albuquerque_rg.jpg"
+  },
+  {
+   "seq": 64,
+   "t_ms": 2811,
+   "doc_id": "DOC-0011",
+   "etapa": "auditoria",
+   "nivel": "INFO",
+   "mensagem": "Trilha completa · arquivado · 633 ms ponta a ponta"
+  },
+  {
+   "seq": 65,
+   "t_ms": 2817,
+   "doc_id": "DOC-0012",
+   "etapa": "ingestao",
+   "nivel": "INFO",
+   "mensagem": "erp_comprovante_ponte_alta.pdf recebido via ERP (23 KB, hash e0267e0c3a…)"
+  },
+  {
+   "seq": 66,
+   "t_ms": 2822,
+   "doc_id": "DOC-0012",
+   "etapa": "extracao",
+   "nivel": "INFO",
+   "mensagem": "pdf-texto: 378 caracteres, leitura 99%"
+  },
+  {
+   "seq": 67,
+   "t_ms": 2824,
+   "doc_id": "DOC-0012",
+   "etapa": "classificacao",
+   "nivel": "INFO",
+   "mensagem": "Agente (simulado) classificou como comprovante_pagamento (94%); 7 campos extraídos; RAG: TD-comprovante_pagamento, TD-nota_fiscal, TD-contrato"
+  },
+  {
+   "seq": 68,
+   "t_ms": 2826,
+   "doc_id": "DOC-0012",
+   "etapa": "validacao",
+   "nivel": "INFO",
+   "mensagem": "10/10 validações ok · confiança 93% → arquivar automaticamente"
+  },
+  {
+   "seq": 69,
+   "t_ms": 2829,
+   "doc_id": "DOC-0012",
+   "etapa": "arquivamento",
+   "nivel": "INFO",
+   "mensagem": "Arquivado em financeiro/comprovantes/2026/03/2026-03-10_comprovante_pagamento_ponte-alta-servicos-contabeis_E2026031011P3C8.pdf"
+  },
+  {
+   "seq": 70,
+   "t_ms": 2831,
+   "doc_id": "DOC-0012",
+   "etapa": "auditoria",
+   "nivel": "INFO",
+   "mensagem": "Trilha completa · arquivado · 15 ms ponta a ponta"
+  },
+  {
+   "seq": 71,
+   "t_ms": 2833,
+   "doc_id": "DOC-0013",
+   "etapa": "ingestao",
+   "nivel": "INFO",
+   "mensagem": "erp_nfse_001207_casa_forte.pdf recebido via ERP (23 KB, hash 9ee2b415e4…)"
+  },
+  {
+   "seq": 72,
+   "t_ms": 2838,
+   "doc_id": "DOC-0013",
+   "etapa": "extracao",
+   "nivel": "INFO",
+   "mensagem": "pdf-texto: 474 caracteres, leitura 99%"
+  },
+  {
+   "seq": 73,
+   "t_ms": 2839,
+   "doc_id": "DOC-0013",
+   "etapa": "classificacao",
+   "nivel": "INFO",
+   "mensagem": "Agente (simulado) classificou como nota_fiscal (94%); 8 campos extraídos; RAG: TD-nota_fiscal, TD-contrato, TD-documento_pessoal"
+  },
+  {
+   "seq": 74,
+   "t_ms": 2841,
+   "doc_id": "DOC-0013",
+   "etapa": "validacao",
+   "nivel": "INFO",
+   "mensagem": "11/11 validações ok · confiança 94% → arquivar automaticamente"
+  },
+  {
+   "seq": 75,
+   "t_ms": 2844,
+   "doc_id": "DOC-0013",
+   "etapa": "arquivamento",
+   "nivel": "INFO",
+   "mensagem": "Arquivado em financeiro/notas-fiscais/2026/03/2026-03-27_nota_fiscal_casa-forte-engenharia_001207.pdf"
+  },
+  {
+   "seq": 76,
+   "t_ms": 2845,
+   "doc_id": "DOC-0013",
+   "etapa": "auditoria",
+   "nivel": "INFO",
+   "mensagem": "Trilha completa · arquivado · 13 ms ponta a ponta"
+  },
+  {
+   "seq": 77,
+   "t_ms": 2847,
+   "doc_id": "DOC-0014",
+   "etapa": "ingestao",
+   "nivel": "INFO",
+   "mensagem": "erp_scan_ilegivel.jpg recebido via ERP (11 KB, hash 745f2ccd11…)"
+  },
+  {
+   "seq": 78,
+   "t_ms": 3170,
+   "doc_id": "DOC-0014",
+   "etapa": "extracao",
+   "nivel": "INFO",
+   "mensagem": "ocr: 0 caracteres, leitura 0%"
+  },
+  {
+   "seq": 79,
+   "t_ms": 3172,
+   "doc_id": "DOC-0014",
+   "etapa": "classificacao",
+   "nivel": "INFO",
+   "mensagem": "Agente (simulado) classificou como desconhecido (0%); 0 campos extraídos; RAG: TD-comprovante_pagamento, TD-contrato, TD-documento_pessoal"
+  },
+  {
+   "seq": 80,
+   "t_ms": 3175,
+   "doc_id": "DOC-0014",
+   "etapa": "validacao",
+   "nivel": "WARNING",
+   "mensagem": "0/0 validações ok · confiança 0% → revisão humana (Leitura com baixa confiança (0%): documento ilegível ou mal escaneado)"
+  },
+  {
+   "seq": 81,
+   "t_ms": 3177,
+   "doc_id": "DOC-0014",
+   "etapa": "revisao",
+   "nivel": "WARNING",
+   "mensagem": "Na fila de revisão humana (posição 5): Leitura com baixa confiança (0%): documento ilegível ou mal escaneado; RG-02 · tipo não encontrado na base de documentos; RG-01 · confiança 0% abaixo do limiar 80%"
+  },
+  {
+   "seq": 82,
+   "t_ms": 3178,
+   "doc_id": "DOC-0014",
+   "etapa": "auditoria",
+   "nivel": "INFO",
+   "mensagem": "Trilha completa · revisao · 332 ms ponta a ponta"
+  },
+  {
+   "seq": 83,
+   "t_ms": 3181,
+   "doc_id": "DOC-0015",
+   "etapa": "ingestao",
+   "nivel": "INFO",
+   "mensagem": "erp_ata_comite.pdf recebido via ERP (23 KB, hash 4859f6e3e7…)"
+  },
+  {
+   "seq": 84,
+   "t_ms": 3187,
+   "doc_id": "DOC-0015",
+   "etapa": "extracao",
+   "nivel": "INFO",
+   "mensagem": "pdf-texto: 360 caracteres, leitura 99%"
+  },
+  {
+   "seq": 85,
+   "t_ms": 3189,
+   "doc_id": "DOC-0015",
+   "etapa": "classificacao",
+   "nivel": "INFO",
+   "mensagem": "Agente (simulado) classificou como desconhecido (26%); 0 campos extraídos; RAG: TD-documento_pessoal, TD-comprovante_pagamento, TD-contrato"
+  },
+  {
+   "seq": 86,
+   "t_ms": 3191,
+   "doc_id": "DOC-0015",
+   "etapa": "validacao",
+   "nivel": "WARNING",
+   "mensagem": "0/0 validações ok · confiança 26% → revisão humana (RG-02 · tipo não encontrado na base de documentos)"
+  },
+  {
+   "seq": 87,
+   "t_ms": 3193,
+   "doc_id": "DOC-0015",
+   "etapa": "revisao",
+   "nivel": "WARNING",
+   "mensagem": "Na fila de revisão humana (posição 6): RG-02 · tipo não encontrado na base de documentos; RG-01 · confiança 26% abaixo do limiar 80%"
+  },
+  {
+   "seq": 88,
+   "t_ms": 3194,
+   "doc_id": "DOC-0015",
+   "etapa": "auditoria",
+   "nivel": "INFO",
+   "mensagem": "Trilha completa · revisao · 14 ms ponta a ponta"
+  },
+  {
+   "seq": 89,
+   "t_ms": 3197,
+   "doc_id": "DOC-0016",
+   "etapa": "ingestao",
+   "nivel": "INFO",
+   "mensagem": "erp_contrato_nimbus.pdf recebido via ERP (23 KB, hash f0d0d42be2…)"
+  },
+  {
+   "seq": 90,
+   "t_ms": 3204,
+   "doc_id": "DOC-0016",
+   "etapa": "extracao",
+   "nivel": "INFO",
+   "mensagem": "pdf-texto: 507 caracteres, leitura 99%"
+  },
+  {
+   "seq": 91,
+   "t_ms": 3207,
+   "doc_id": "DOC-0016",
+   "etapa": "classificacao",
+   "nivel": "INFO",
+   "mensagem": "Agente (simulado) classificou como contrato (92%); 8 campos extraídos; RAG: TD-contrato, TD-nota_fiscal, TD-documento_pessoal"
+  },
+  {
+   "seq": 92,
+   "t_ms": 3210,
+   "doc_id": "DOC-0016",
+   "etapa": "validacao",
+   "nivel": "INFO",
+   "mensagem": "12/12 validações ok · confiança 91% → arquivar automaticamente"
+  },
+  {
+   "seq": 93,
+   "t_ms": 3215,
+   "doc_id": "DOC-0016",
+   "etapa": "arquivamento",
+   "nivel": "INFO",
+   "mensagem": "Arquivado em juridico/contratos/2026/03/2026-03-01_contrato_nimbus-cloud-hosting_CT-2026-022.pdf"
+  },
+  {
+   "seq": 94,
+   "t_ms": 3217,
+   "doc_id": "DOC-0016",
+   "etapa": "auditoria",
+   "nivel": "INFO",
+   "mensagem": "Trilha completa · arquivado · 21 ms ponta a ponta"
+  },
+  {
+   "seq": 95,
+   "t_ms": 3222,
+   "doc_id": "DOC-0000",
+   "etapa": "alerta",
+   "nivel": "WARNING",
+   "mensagem": "DOC-0000 (contrato_locacao_galpao.pdf) parado na revisão há 26 h (SLA 24 h) (alerta simulado)"
+  },
+  {
+   "seq": 96,
+   "t_ms": 3223,
+   "doc_id": null,
+   "etapa": "monitor",
+   "nivel": "WARNING",
+   "mensagem": "Monitor de documentos parados: 1 alerta(s) novo(s)"
+  }
+ ]
+}</script><!--DATA_END-->
+
+<script>
+const ETAPAS = [["ingestao","1. Entrada","Drive · e-mail · ERP"],["ingestao2","2. Normalização","hash e idempotência"],["extracao","3. Extração","PDF ou OCR"],["classificacao","4. Agente + RAG","tipo e campos"],["validacao","5. Validação","CNPJ, datas, somas"],["decisao","6. Arquivo ou revisão","limiar 80%"],["auditoria","7. Auditoria","log, métricas, alertas"]];
+const ORDEM = {ingestao:0,extracao:1,classificacao:2,validacao:3,arquivamento:4,revisao:4,auditoria:5};
+const CANAL = {drive:["Google Drive","▲"],email:["E-mail (anexos)","✉"],erp:["ERP","⛁"]};
+const TIPO = {nota_fiscal:"Nota fiscal",contrato:"Contrato",comprovante_pagamento:"Comprovante",documento_pessoal:"Doc. pessoal",desconhecido:"Desconhecido"};
+const FINAIS = new Set(["arquivado","revisao","duplicado","rejeitado"]);
+const $ = s => document.querySelector(s);
+const pct = v => v == null ? "—" : Math.round(v * 100) + "%";
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const brl = v => typeof v === "number" ? v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}) : v;
+
+let base = null;          // payload (resultado.json ou /estado)
+let modo = "replay";      // "vivo" (API + n8n locais) | "replay" (GitHub Pages / arquivo)
+let t = Infinity;         // tempo do replay (ms); Infinity = estado final
+let selecionado = null, filtro = "todos", vistos = new Set(), local = {};
+
+// ---------------------------------------------------------------- dados
+async function carregar() {
+  if (location.protocol.startsWith("http")) {
+    try {
+      const r = await fetch("/estado", {cache: "no-store"});
+      if (r.ok && (r.headers.get("content-type") || "").includes("json")) { base = await r.json(); modo = "vivo"; return; }
+    } catch (e) {}
+    try { const r = await fetch("resultado.json", {cache: "no-store"}); if (r.ok) { base = await r.json(); return; } } catch (e) {}
+  }
+  const el = document.getElementById("dados");
+  if (el) base = JSON.parse(el.textContent);
+}
+
+// Estado de um item no instante t (replay) ou como veio da API (vivo).
+function vista(it) {
+  const v = {...it, ...(local[it.id] || {})};
+  const seed = !!(it.origem && it.origem.nota);
+  if (modo === "vivo" || t === Infinity) {
+    v.visivel = true; v.final = FINAIS.has(v.status);
+    v.idx = v.status === "duplicado" ? 5 : v.final ? 5 : ORDEM[v.etapa] ?? 0;
+    return v;
+  }
+  const passos = (it.linha_do_tempo || []).filter(p => p.t_ms <= t);
+  v.visivel = seed || passos.length > 0;
+  if (seed) { v.final = true; v.idx = 5; return v; }
+  const feitos = new Set(passos.map(p => p.etapa));
+  v.final = feitos.has("auditoria") || (it.status === "duplicado" && feitos.has("ingestao"));
+  v.idx = v.final ? 5 : Math.max(0, ...passos.map(p => ORDEM[p.etapa] ?? 0));
+  if (!feitos.has("classificacao")) { v.tipo = null; v.campos = {}; v.rag = []; }
+  if (!feitos.has("validacao")) { v.confianca = null; v.decisao = null; v.validacoes = []; v.motivos = []; }
+  if (!feitos.has("arquivamento")) v.destino = null;
+  if (!v.final) v.status = it.status === "duplicado" ? "duplicado" : "proc";
+  return v;
+}
+
+function itens() { return (base?.itens || []).map(vista).filter(v => v.visivel); }
+
+function kpis(lista) {
+  const rec = lista.filter(i => !(i.origem && i.origem.nota));
+  const unicos = rec.filter(i => i.status !== "duplicado");
+  const fin = unicos.filter(i => i.final && i.decisao);
+  const auto = fin.filter(i => i.status === "arquivado" && i.decisao === "auto");
+  const tempos = fin.map(i => i.duracao_ms).filter(Boolean);
+  const alertas = (base?.eventos || []).filter(e => e.etapa === "alerta" && (modo === "vivo" || e.t_ms <= t)).length;
+  return {
+    recebidos: rec.length, duplicados: rec.filter(i => i.status === "duplicado").length, auto: auto.length,
+    revisao: lista.filter(i => i.final && i.status === "revisao").length,
+    revisados: lista.filter(i => i.decisao === "revisado").length,
+    taxa: fin.length ? auto.length / fin.length : null,
+    conf: fin.length ? fin.reduce((s, i) => s + (i.confianca || 0), 0) / fin.length : null,
+    tempo: tempos.length ? tempos.reduce((a, b) => a + b, 0) / tempos.length : null,
+    alertas, proc: unicos.filter(i => !i.final).length,
+  };
+}
+
+// ---------------------------------------------------------------- render
+function render() {
+  if (!base) return;
+  const lista = itens(), k = kpis(lista);
+  const ativos = new Set(lista.filter(i => !i.final).map(i => i.idx));
+
+  $("#fluxo").innerHTML = ETAPAS.map(([id, nome, sub], n) => {
+    const idx = [0, 0, 1, 2, 3, 4, 5][n];
+    const qtd = lista.filter(i => !(i.origem && i.origem.nota) && (i.status === "duplicado" ? (n <= 1 || n === 6) : (i.final || i.idx >= idx))).length;
+    return `<div class="passo ${ativos.has(idx) ? "ativo" : ""}"><em>${qtd}</em><b>${nome}</b><span>${sub}</span></div>`;
+  }).join("");
+
+  $("#canais").innerHTML = (base.fontes || []).map(f => {
+    const docs = lista.filter(i => i.canal === f.canal && !(i.origem && i.origem.nota));
+    return `<div class="card canal"><h3>${CANAL[f.canal][1]} ${CANAL[f.canal][0]} <small>· webhook /${f.canal}</small></h3>
+      <small>${f.eventos} eventos · ${docs.length}/${f.arquivos} arquivos recebidos</small>
+      <ul>${docs.map(d => `<li class="${d.status === "duplicado" ? "duplicado" : !d.final ? "proc" : d.status === "arquivado" ? "auto" : "revisao"}" title="${esc(d.nome_original)}">${esc(d.nome_original.replace(/\.(pdf|jpg|png)$/, ""))}</li>`).join("") || '<li>aguardando eventos…</li>'}</ul></div>`;
+  }).join("");
+
+  const kp = [["Recebidos", k.recebidos, ""], ["Duplicados evitados", k.duplicados, ""], ["Arquivados sozinhos", k.auto, "ok"], ["Em revisão humana", k.revisao, "warn"],
+              ["Taxa de automação", pct(k.taxa), "acc"], ["Confiança média", pct(k.conf), ""], ["Tempo médio/doc", k.tempo ? (k.tempo / 1000).toFixed(1) + " s" : "—", ""], ["Alertas", k.alertas, k.alertas ? "bad" : ""]];
+  $("#kpis").innerHTML = kp.map(([n, v, c]) => `<div class="card kpi ${c}"><span>${n}</span><b>${v}</b></div>`).join("");
+
+  const filtrada = lista.filter(i => filtro === "todos" || (filtro === "auto" ? i.decisao === "auto" && i.final : filtro === "revisao" ? (i.status === "revisao" || i.decisao === "revisado") && i.final : i.status === "duplicado"));
+  $("#contagem").textContent = `${lista.length} documento(s)` + (k.proc ? ` · ${k.proc} em processamento` : "");
+  $("#tabela").innerHTML = filtrada.map(i => {
+    const novo = !vistos.has(i.id); vistos.add(i.id);
+    const cor = i.confianca == null ? "var(--line)" : i.confianca >= (base.meta?.parametros?.limiar_confianca ?? .8) ? "var(--ok)" : i.confianca >= .5 ? "var(--warn)" : "var(--bad)";
+    return `<tr data-id="${i.id}" class="${i.id === selecionado ? "sel" : ""} ${novo ? "novo" : ""}">
+      <td class="mono">${i.id}</td><td>${CANAL[i.canal][1]} <span class="mute">${i.canal}</span></td>
+      <td class="mono" title="${esc(i.nome_original)}">${esc(i.nome_original.length > 30 ? i.nome_original.slice(0, 29) + "…" : i.nome_original)}</td>
+      <td class="hide-sm"><div class="etapas">${[0,1,2,3,4,5].map(n => `<i class="${n < i.idx || (i.final && n <= i.idx) ? "f" : n === i.idx && !i.final ? "c" : ""}"></i>`).join("")}</div></td>
+      <td>${i.tipo ? TIPO[i.tipo] || i.tipo : '<span class="mute">—</span>'}</td>
+      <td><div class="barra"><div><i style="width:${(i.confianca || 0) * 100}%;background:${cor}"></i></div><span class="mono">${pct(i.confianca)}</span></div></td>
+      <td>${tag(i)}</td></tr>`;
+  }).join("");
+
+  const fila = lista.filter(i => i.final && i.status === "revisao");
+  $("#filaN").textContent = `${fila.length} aguardando`;
+  const alertados = new Set((base.eventos || []).filter(e => e.etapa === "alerta" && (modo === "vivo" || e.t_ms <= t)).map(e => e.doc_id));
+  $("#fila").innerHTML = fila.map(i => `<div class="item ${alertados.has(i.id) ? "parado" : ""}">
+      <b class="mono">${i.id}</b> · ${esc(i.nome_original)} ${alertados.has(i.id) ? '<span class="tag t-rej">parado &gt; SLA</span>' : ""}
+      ${(i.motivos || []).slice(0, 2).map(m => `<div class="motivo">${esc(m)}</div>`).join("")}
+      <div class="acoes">
+        <select data-tipo="${i.id}">${Object.entries(TIPO).filter(([k]) => k !== "desconhecido").map(([k, n]) => `<option value="${k}" ${k === i.tipo ? "selected" : ""}>${n}</option>`).join("")}</select>
+        <button class="btn s ok" data-acao="aprovar" data-id="${i.id}">✓ Aprovar e arquivar</button>
+        <button class="btn s no" data-acao="rejeitar" data-id="${i.id}">✗ Rejeitar</button>
+      </div></div>`).join("") || '<div class="mute">Fila vazia.</div>';
+
+  const arq = lista.filter(i => i.final && i.status === "arquivado" && i.destino);
+  const pastas = {};
+  arq.forEach(i => { const p = i.destino.split("/"); (pastas[p.slice(0, -1).join("/")] ||= []).push([p.at(-1), i.destino.startsWith("restrito/")]); });
+  $("#arvore").innerHTML = Object.keys(pastas).sort().map(p => `<div class="p">📁 ${esc(p)}/</div>` + pastas[p].map(([f, r]) => `<div class="f ${r ? "r" : ""}">${r ? "🔒" : "📄"} ${esc(f)}</div>`).join("")).join("") || '<div class="mute">Nada arquivado ainda.</div>';
+
+  const porTipo = {}, porCanal = {};
+  lista.filter(i => i.final && !(i.origem && i.origem.nota) && i.status !== "duplicado").forEach(i => { porTipo[TIPO[i.tipo] || "—"] = (porTipo[TIPO[i.tipo] || "—"] || 0) + 1; porCanal[CANAL[i.canal][0]] = (porCanal[CANAL[i.canal][0]] || 0) + 1; });
+  const barras = o => { const m = Math.max(1, ...Object.values(o)); return Object.entries(o).sort((a, b) => b[1] - a[1]).map(([n, v]) => `<div class="l"><span>${n}</span><div><i style="width:${v / m * 100}%"></i></div><b class="mono">${v}</b></div>`).join(""); };
+  $("#dist").innerHTML = barras(porTipo) + '<div style="height:8px"></div>' + barras(porCanal);
+
+  const al = (base.eventos || []).filter(e => e.etapa === "alerta" && (modo === "vivo" || e.t_ms <= t));
+  $("#alertas").innerHTML = al.map(a => `<div class="alerta">🚨 ${esc(a.mensagem)}</div>`).join("") || '<div class="mute">Nenhum alerta.</div>';
+
+  const evs = (base.eventos || []).filter(e => modo === "vivo" || e.t_ms <= t).slice(-160);
+  const log = $("#log"), noFim = log.scrollTop + log.clientHeight >= log.scrollHeight - 30;
+  log.innerHTML = evs.map(e => `<div class="${e.nivel[0]}"><span class="k">{"t":</span>"${(e.t_ms / 1000).toFixed(2)}s"<span class="k">,"nivel":</span>"${e.nivel}"<span class="k">,"etapa":</span>"${e.etapa}"${e.doc_id ? `<span class="k">,"doc":</span>"${e.doc_id}"` : ""}<span class="k">,"msg":</span>"${esc(e.mensagem)}"<span class="k">}</span></div>`).join("");
+  if (noFim) log.scrollTop = log.scrollHeight;
+
+  const m = base.meta || {};
+  $("#meta").textContent = `v${m.versao || "?"} · IA: ${m.modo_ia} · OCR: ${m.ocr} · Python ${m.python} · gerado em ${m.gerado_em ? new Date(m.gerado_em).toLocaleString("pt-BR") : "—"}`;
+  $("#status").innerHTML = modo === "vivo" ? `ao vivo · ${k.proc ? k.proc + " em processamento" : "ocioso"}<br>${(base.eventos || []).length} eventos na trilha` :
+    `${t === Infinity ? "última execução" : "reproduzindo " + (t / 1000).toFixed(1) + " s"}<br>${(base.eventos || []).filter(e => e.t_ms <= t).length} eventos`;
+  if (selecionado) detalhe(selecionado);
+}
+
+function tag(i) {
+  if (i.status === "duplicado") return '<span class="tag t-dup">duplicado</span>';
+  if (!i.final) return '<span class="tag t-proc">processando</span>';
+  if (i.status === "rejeitado") return '<span class="tag t-rej">rejeitado</span>';
+  if (i.decisao === "revisado") return '<span class="tag t-auto">revisado ✓</span>';
+  return i.status === "arquivado" ? '<span class="tag t-auto">arquivado</span>' : '<span class="tag t-revisao">revisão</span>';
+}
+
+function detalhe(id) {
+  const i = itens().find(x => x.id === id);
+  if (!i) return;
+  const campos = Object.entries(i.campos || {}).map(([k, c]) => {
+    const v = k === "itens" ? c.valor.map(x => `${esc(x.descricao)}: ${brl(x.valor)}`).join("<br>") : esc(brl(c.valor));
+    const cor = c.ok === false ? "var(--bad)" : c.confianca >= .8 ? "var(--ok)" : "var(--warn)";
+    return `<div class="campo"><span class="mute">${k}${c.corrigido ? " ✎" : ""}</span><span class="v">${v}</span><div class="barra"><div><i style="width:${c.confianca * 100}%;background:${cor}"></i></div><span class="mono">${pct(c.confianca)}</span></div></div>`;
+  }).join("");
+  $("#detalhe").innerHTML = `<h3><span class="mono">${i.id}</span> · ${esc(i.nome_original)}</h3>
+    <dl><dt>Canal</dt><dd>${CANAL[i.canal][0]} · ${esc(i.origem?.remetente || i.origem?.pasta || i.origem?.tipo_erp || "")}</dd>
+    <dt>Origem</dt><dd class="mono">${esc(i.origem?.id_externo || "")}</dd><dt>Hash</dt><dd class="mono">${i.hash || "—"}…</dd>
+    ${i.duplicado_de ? `<dt>Duplicado de</dt><dd class="mono">${i.duplicado_de} (não reprocessado)</dd>` : ""}
+    <dt>Extração</dt><dd>${i.metodo || "—"} · leitura ${pct(i.confianca_leitura)}</dd>
+    <dt>Tipo</dt><dd>${i.tipo ? (TIPO[i.tipo] || i.tipo) + " · " + pct(i.confianca_tipo) : "—"}</dd><dt>Confiança</dt><dd><b>${pct(i.confianca)}</b> ${tag(i)}</dd></dl>
+    ${campos ? `<h4>Campos extraídos</h4>${campos}` : ""}
+    ${(i.validacoes || []).length ? `<h4>Validações</h4>${i.validacoes.map(v => `<div class="val ${v.ok ? "ok" : "no"}">${v.campo} · ${esc(v.mensagem)}</div>`).join("")}` : ""}
+    ${(i.motivos || []).length ? `<h4>Por que foi para revisão</h4>${i.motivos.map(m => `<div class="motivo">${esc(m)}</div>`).join("")}` : ""}
+    ${(i.rag || []).length ? `<h4>RAG · trechos recuperados</h4>${i.rag.map(r => `<div class="rag"><b>${r.id}</b> ${esc(r.titulo)} <span class="mute mono">score ${r.score}</span></div>`).join("")}` : ""}
+    ${i.destino ? `<h4>Arquivado em</h4><div class="destino">${esc(i.destino)}</div>` : i.destino_previsto && i.final ? `<h4>Destino se aprovado</h4><div class="destino" style="background:var(--warnbg);color:var(--warn)">${esc(i.destino_previsto)}</div>` : ""}
+    ${(i.linha_do_tempo || []).length ? `<h4>Linha do tempo</h4><div class="linha">${i.linha_do_tempo.filter(p => modo === "vivo" || p.t_ms <= t).map(p => `<span>${p.etapa} ${(p.t_ms / 1000).toFixed(2)}s</span>`).join("")}</div>` : ""}
+    ${i.texto ? `<h4>Texto extraído</h4><div class="mono mute" style="white-space:pre-wrap;font-size:11px;max-height:140px;overflow:auto">${esc(i.texto)}</div>` : ""}`;
+}
+
+// ---------------------------------------------------------------- ações
+async function executar() {
+  const b = $("#executar"); b.disabled = true; b.textContent = "⏳ Executando…";
+  selecionado = null; vistos.clear(); local = {};
+  $("#detalhe").innerHTML = '<div class="vazio">Acompanhe os documentos entrando pelos 3 canais…</div>';
+  if (modo === "vivo") {
+    await fetch("/simulador/disparar", {method: "POST", headers: {"content-type": "application/json"}, body: "{}"}).then(r => r.json()).then(r => { if (r.modo === "api") $("#modo").textContent = "ao vivo · API (n8n fora do ar)"; });
+    let ocioso = 0, inicio = Date.now();
+    while (Date.now() - inicio < 120000) {
+      await new Promise(r => setTimeout(r, 700));
+      base = await fetch("/estado", {cache: "no-store"}).then(r => r.json()); render();
+      const k = kpis(itens());
+      ocioso = k.recebidos >= 16 && k.proc === 0 ? ocioso + 1 : 0;
+      if (ocioso >= 4) break;
+    }
+  } else {
+    // Um passo por evento do log (ritmo constante), na ordem real em que aconteceram.
+    const evs = base.eventos, passo = 14000 / evs.length;
+    t = -1; render();
+    for (const e of evs) { await new Promise(r => setTimeout(r, passo)); if (e.t_ms !== t) { t = e.t_ms; render(); } }
+    t = Infinity; render();
+  }
+  b.disabled = false; b.textContent = "▶ Executar";
+}
+
+async function revisar(id, acao) {
+  const tipo = document.querySelector(`select[data-tipo="${id}"]`)?.value;
+  const it = base.itens.find(i => i.id === id);
+  if (modo === "vivo") {
+    await fetch("/simulador/revisao", {method: "POST", headers: {"content-type": "application/json"},
+      body: JSON.stringify({id, acao, revisor: "Revisor (simulador)", tipo: tipo !== it.tipo ? tipo : null})});
+    setTimeout(atualizarVivo, 1200);
+  } else {
+    local[id] = acao === "rejeitar" ? {status: "rejeitado", decisao: "rejeitado"} :
+      {status: "arquivado", decisao: "revisado", tipo, destino: it.destino_previsto || `${tipo}/revisado/${it.nome_original}`};
+    render();
+  }
+}
+
+async function atualizarVivo() { try { base = await fetch("/estado", {cache: "no-store"}).then(r => r.json()); render(); } catch (e) {} }
+
+document.addEventListener("click", e => {
+  const tr = e.target.closest("tbody tr"); if (tr) { selecionado = tr.dataset.id; render(); }
+  const f = e.target.closest("#filtros button"); if (f) { filtro = f.dataset.f; document.querySelectorAll("#filtros button").forEach(x => x.classList.toggle("on", x === f)); render(); }
+  const a = e.target.closest("[data-acao]"); if (a) revisar(a.dataset.id, a.dataset.acao);
+});
+$("#executar").onclick = executar;
+$("#tema").onclick = () => { const r = document.documentElement; r.dataset.tema = r.dataset.tema === "escuro" ? "claro" : "escuro"; localStorage.setItem("tema", r.dataset.tema); };
+if (localStorage.getItem("tema")) document.documentElement.dataset.tema = localStorage.getItem("tema");
+
+carregar().then(() => {
+  const m = $("#modo");
+  if (modo === "vivo") {
+    m.className = "pill vivo"; m.textContent = "ao vivo · n8n + API locais";
+    const l = $("#linkN8n"); l.hidden = false; l.href = `${location.protocol}//${location.hostname}:5678/workflow/docTriagem00001/executions`;
+    setInterval(() => { if (!$("#executar").disabled) atualizarVivo(); }, 3000);
+  } else { m.textContent = "demo · replay do resultado.json"; }
+  render();
+  if (new URLSearchParams(location.search).has("auto")) executar();
+});
+</script>
+</body>
+</html>

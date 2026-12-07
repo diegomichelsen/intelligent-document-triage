@@ -1,0 +1,197 @@
+{
+  "id": "docMonitor00001",
+  "name": "Triagem de documentos · monitor",
+  "active": false,
+  "pinData": {},
+  "nodes": [
+    {
+      "id": "43f6757a-44b5-5396-bc18-2f15cb885ca8",
+      "name": "Sobre",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        -240
+      ],
+      "parameters": {
+        "content": "## Monitor de documentos parados\nA cada 30 min: alerta (Slack) para documento na fila de revisão além do SLA (24 h) ou travado no processamento.",
+        "width": 720,
+        "height": 170
+      }
+    },
+    {
+      "id": "73179cbe-e4a1-5739-b544-143a52171ca8",
+      "name": "A cada 30 minutos",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 30
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "6e97fd9a-6596-5ea9-9761-efa1232740fc",
+      "name": "Ao fim de um lote",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        180
+      ],
+      "webhookId": "2ed92e2c-297c-5286-81ca-d7897f8a2ac3",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "monitor",
+        "options": {}
+      }
+    },
+    {
+      "id": "f9522cd6-f97d-5a97-bf9b-0ef76e8cd129",
+      "name": "Verificar SLA e travamentos",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        80
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "http://api:8000/monitor",
+        "options": {
+          "timeout": 120000,
+          "batching": {
+            "batch": {
+              "batchSize": 20,
+              "batchInterval": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "7118e859-e007-553b-875a-d3d510b57106",
+      "name": "Novos alertas?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        500,
+        80
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "ed1e9a92-e54a-5891-864c-c0287b4d02a2",
+              "leftValue": "={{ $json.alertas_novos.length }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "01b1f83c-81ca-5de1-9ca7-4b759d55cc14",
+      "name": "Alerta enviado (Slack)",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        740,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "109216ac-a2df-5cca-b24d-4d2e5f60e2ce",
+      "name": "Tudo em dia",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        740,
+        180
+      ],
+      "parameters": {}
+    }
+  ],
+  "connections": {
+    "A cada 30 minutos": {
+      "main": [
+        [
+          {
+            "node": "Verificar SLA e travamentos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ao fim de um lote": {
+      "main": [
+        [
+          {
+            "node": "Verificar SLA e travamentos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verificar SLA e travamentos": {
+      "main": [
+        [
+          {
+            "node": "Novos alertas?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Novos alertas?": {
+      "main": [
+        [
+          {
+            "node": "Alerta enviado (Slack)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Tudo em dia",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Sao_Paulo",
+    "saveManualExecutions": true,
+    "saveDataSuccessExecution": "all",
+    "saveDataErrorExecution": "all"
+  }
+}
