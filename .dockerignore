@@ -1,0 +1,6 @@
+.git
+.venv
+output
+__pycache__
+*.pyc
+docs/*.gif

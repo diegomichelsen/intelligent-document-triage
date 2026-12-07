@@ -1,0 +1,122 @@
+{
+  "id": "docRevisao00001",
+  "name": "Triagem de documentos · revisão humana",
+  "active": false,
+  "pinData": {},
+  "nodes": [
+    {
+      "id": "43f6757a-44b5-5396-bc18-2f15cb885ca8",
+      "name": "Sobre",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        -240
+      ],
+      "parameters": {
+        "content": "## Revisão humana\nO revisor aprova, corrige ou rejeita um documento da fila (botões do simulador ou da sua ferramenta interna). Aprovado/corrigido → arquivado com o nome padrão e auditado.",
+        "width": 720,
+        "height": 170
+      }
+    },
+    {
+      "id": "767cbc50-cb0d-5f51-94a7-289366c7bafa",
+      "name": "Decisão do revisor",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "4656c536-07e8-5b16-8202-4fa8f25094ab",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "revisao",
+        "options": {}
+      }
+    },
+    {
+      "id": "41a26e70-99bf-500b-8ef9-5917cb5793a5",
+      "name": "Aplicar decisão + arquivar",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://api:8000/revisao/decidir",
+        "options": {
+          "timeout": 120000,
+          "batching": {
+            "batch": {
+              "batchSize": 20,
+              "batchInterval": 0
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}"
+      }
+    },
+    {
+      "id": "f5a68356-6fde-5715-b706-80eb62839028",
+      "name": "Auditoria",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://api:8000/auditoria",
+        "options": {
+          "timeout": 120000,
+          "batching": {
+            "batch": {
+              "batchSize": 20,
+              "batchInterval": 0
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ id: $json.id }) }}"
+      }
+    }
+  ],
+  "connections": {
+    "Decisão do revisor": {
+      "main": [
+        [
+          {
+            "node": "Aplicar decisão + arquivar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aplicar decisão + arquivar": {
+      "main": [
+        [
+          {
+            "node": "Auditoria",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Sao_Paulo",
+    "saveManualExecutions": true,
+    "saveDataSuccessExecution": "all",
+    "saveDataErrorExecution": "all"
+  }
+}

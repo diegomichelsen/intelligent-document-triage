@@ -1,0 +1,614 @@
+{
+  "id": "docTriagem00001",
+  "name": "Triagem de documentos · ponta a ponta",
+  "active": false,
+  "pinData": {},
+  "nodes": [
+    {
+      "id": "43f6757a-44b5-5396-bc18-2f15cb885ca8",
+      "name": "Sobre",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -460,
+        -300
+      ],
+      "parameters": {
+        "content": "## Triagem inteligente de documentos\n3 canais → normalização + idempotência → extração (PDF/OCR) → agente classificador com RAG → validações e confiança → arquivo automático ou revisão humana → auditoria.\n\n**Como ver rodando:** clique em *Execute workflow* (lote de demonstração) ou use o botão ▶ Executar do simulador em http://localhost:8000 — cada evento vira uma execução na aba *Executions*.",
+        "width": 1060,
+        "height": 220
+      }
+    },
+    {
+      "id": "a99da836-195a-5c47-976c-716ff43d1e93",
+      "name": "Canais",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -460,
+        -40
+      ],
+      "parameters": {
+        "content": "### Entrada (webhooks)\nEm produção: Google Drive Trigger, IMAP/Gmail e o webhook do ERP apontam para estes caminhos.",
+        "width": 400,
+        "height": 640,
+        "color": 7
+      }
+    },
+    {
+      "id": "77b2373e-0e8a-50bd-aa77-03e4fab6bea5",
+      "name": "Google Drive · arquivo criado",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -400,
+        100
+      ],
+      "webhookId": "705ad917-05b7-5622-8f8c-5b23722a3527",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "drive",
+        "options": {}
+      }
+    },
+    {
+      "id": "830039a7-a039-5954-be6e-71fea2841cc2",
+      "name": "E-mail · anexo recebido",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -400,
+        260
+      ],
+      "webhookId": "40e7ae36-c3df-5d05-8294-af9a6d6629ed",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "email",
+        "options": {}
+      }
+    },
+    {
+      "id": "3605973b-f524-58b7-9166-735706775e0c",
+      "name": "ERP · documento criado",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -400,
+        420
+      ],
+      "webhookId": "8e7a6360-67bd-5d04-a751-f262c3971f80",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "erp",
+        "options": {}
+      }
+    },
+    {
+      "id": "bcef10d5-407d-5207-af6d-98c565496814",
+      "name": "Executar lote de demonstração",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -400,
+        580
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "17fc8c06-99a5-5860-b2b8-fa1654ac41d7",
+      "name": "Buscar eventos fictícios",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -180,
+        580
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "http://api:8000/demo/eventos",
+        "options": {
+          "timeout": 120000,
+          "batching": {
+            "batch": {
+              "batchSize": 20,
+              "batchInterval": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "78cde277-79b0-587a-9122-86cdf6f6edc7",
+      "name": "1. Normalizar + idempotência",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        60,
+        260
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://api:8000/ingestao",
+        "options": {
+          "timeout": 120000,
+          "batching": {
+            "batch": {
+              "batchSize": 20,
+              "batchInterval": 0
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ canal: $json.canal ?? $json.webhookUrl.split('/').pop(), body: $json.body }) }}"
+      }
+    },
+    {
+      "id": "fd29bbfd-12ac-5742-b24e-4a59e3aaa341",
+      "name": "Um item por arquivo",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        280,
+        260
+      ],
+      "parameters": {
+        "fieldToSplitOut": "documentos",
+        "options": {}
+      }
+    },
+    {
+      "id": "8b4a6307-fe63-5ad8-a683-afa3cda68828",
+      "name": "Já processado? (hash)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        500,
+        260
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "1e2197dd-a61d-57cb-9dc0-7af712e881d3",
+              "leftValue": "={{ $json.duplicado }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "8853d816-2949-595d-a1c7-f1cb4895dff4",
+      "name": "Ignorar duplicado",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        740,
+        60
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://api:8000/duplicado",
+        "options": {
+          "timeout": 120000,
+          "batching": {
+            "batch": {
+              "batchSize": 20,
+              "batchInterval": 0
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ id: $json.id }) }}"
+      }
+    },
+    {
+      "id": "4344f9f5-5a59-5219-9c95-47e547bdbf05",
+      "name": "2. Extrair texto (PDF/OCR)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        740,
+        380
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://api:8000/extracao",
+        "options": {
+          "timeout": 120000,
+          "batching": {
+            "batch": {
+              "batchSize": 20,
+              "batchInterval": 0
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ id: $json.id }) }}"
+      }
+    },
+    {
+      "id": "7d00ba29-ae7a-50cc-bed1-16dea598c444",
+      "name": "3. Agente classificador (RAG)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        380
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://api:8000/classificacao",
+        "options": {
+          "timeout": 120000,
+          "batching": {
+            "batch": {
+              "batchSize": 20,
+              "batchInterval": 0
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ id: $json.id }) }}"
+      }
+    },
+    {
+      "id": "8a1635bf-c356-52e6-b76f-6a2441394754",
+      "name": "4. Validar + confiança",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1180,
+        380
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://api:8000/validacao",
+        "options": {
+          "timeout": 120000,
+          "batching": {
+            "batch": {
+              "batchSize": 20,
+              "batchInterval": 0
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ id: $json.id }) }}"
+      }
+    },
+    {
+      "id": "f0770e93-65e4-512a-b2a8-4a80c903ed97",
+      "name": "Confiança alta?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1400,
+        380
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "1cedcfde-2077-5b02-8ed4-076322b96054",
+              "leftValue": "={{ $json.decisao }}",
+              "rightValue": "auto",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "fd626022-3d4c-5b99-8324-8b54068d8e8f",
+      "name": "5a. Arquivar (renomear + mover + índice)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1640,
+        240
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://api:8000/arquivamento",
+        "options": {
+          "timeout": 120000,
+          "batching": {
+            "batch": {
+              "batchSize": 20,
+              "batchInterval": 0
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ id: $json.id }) }}"
+      }
+    },
+    {
+      "id": "05e0d096-c960-524d-97b6-dc8082597df2",
+      "name": "5b. Fila de revisão humana",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1640,
+        520
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://api:8000/revisao/enfileirar",
+        "options": {
+          "timeout": 120000,
+          "batching": {
+            "batch": {
+              "batchSize": 20,
+              "batchInterval": 0
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ id: $json.id }) }}"
+      }
+    },
+    {
+      "id": "a1fcd398-7b1a-51dc-a148-f184d67033b1",
+      "name": "6. Auditoria + métricas",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1900,
+        260
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://api:8000/auditoria",
+        "options": {
+          "timeout": 120000,
+          "batching": {
+            "batch": {
+              "batchSize": 20,
+              "batchInterval": 0
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ id: $json.id }) }}"
+      }
+    },
+    {
+      "id": "8066216a-98db-5298-afbb-73197d3a8aeb",
+      "name": "Decisão",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1340,
+        720
+      ],
+      "parameters": {
+        "content": "### Decisão\nArquiva sozinho só com confiança ≥ 80%, validações ok (CNPJ, CPF, datas, somas) e nenhuma regra da empresa pedindo revisão (ex.: NF acima da alçada).",
+        "width": 460,
+        "height": 150,
+        "color": 5
+      }
+    }
+  ],
+  "connections": {
+    "Google Drive · arquivo criado": {
+      "main": [
+        [
+          {
+            "node": "1. Normalizar + idempotência",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "E-mail · anexo recebido": {
+      "main": [
+        [
+          {
+            "node": "1. Normalizar + idempotência",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ERP · documento criado": {
+      "main": [
+        [
+          {
+            "node": "1. Normalizar + idempotência",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Executar lote de demonstração": {
+      "main": [
+        [
+          {
+            "node": "Buscar eventos fictícios",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar eventos fictícios": {
+      "main": [
+        [
+          {
+            "node": "1. Normalizar + idempotência",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1. Normalizar + idempotência": {
+      "main": [
+        [
+          {
+            "node": "Um item por arquivo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Um item por arquivo": {
+      "main": [
+        [
+          {
+            "node": "Já processado? (hash)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Já processado? (hash)": {
+      "main": [
+        [
+          {
+            "node": "Ignorar duplicado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "2. Extrair texto (PDF/OCR)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2. Extrair texto (PDF/OCR)": {
+      "main": [
+        [
+          {
+            "node": "3. Agente classificador (RAG)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3. Agente classificador (RAG)": {
+      "main": [
+        [
+          {
+            "node": "4. Validar + confiança",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "4. Validar + confiança": {
+      "main": [
+        [
+          {
+            "node": "Confiança alta?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Confiança alta?": {
+      "main": [
+        [
+          {
+            "node": "5a. Arquivar (renomear + mover + índice)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "5b. Fila de revisão humana",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "5a. Arquivar (renomear + mover + índice)": {
+      "main": [
+        [
+          {
+            "node": "6. Auditoria + métricas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "5b. Fila de revisão humana": {
+      "main": [
+        [
+          {
+            "node": "6. Auditoria + métricas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ignorar duplicado": {
+      "main": [
+        [
+          {
+            "node": "6. Auditoria + métricas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Sao_Paulo",
+    "saveManualExecutions": true,
+    "saveDataSuccessExecution": "all",
+    "saveDataErrorExecution": "all"
+  }
+}

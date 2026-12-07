@@ -1,0 +1,20 @@
+# API
+fastapi>=0.110
+uvicorn[standard]>=0.29
+httpx>=0.27
+
+# Extração (PDF e OCR). O OCR usa o binário tesseract-ocr (+ tesseract-ocr-por), instalado no Dockerfile/CI.
+pypdf>=4.0
+pypdfium2>=4.0
+pytesseract>=0.3.10
+pillow>=10.0
+
+# Agente classificador com Claude (opcional: sem ANTHROPIC_API_KEY roda em modo simulado)
+anthropic>=1.0
+
+# Relatório e dados de demo
+openpyxl>=3.1
+reportlab>=4.0
+
+# Testes
+pytest>=8.0
