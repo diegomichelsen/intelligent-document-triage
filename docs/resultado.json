@@ -1,12 +1,12 @@
 {
  "meta": {
-  "gerado_em": "2026-12-07T01:59:00.764+00:00",
+  "gerado_em": "2026-12-08T00:15:45.991+00:00",
   "versao": "1.0.0",
-  "ambiente": "local",
+  "ambiente": "github-actions",
   "modo_ia": "simulado",
   "ocr": "tesseract",
-  "python": "3.13.18",
-  "duracao_ms": 3242,
+  "python": "3.12.16",
+  "duracao_ms": 1580,
   "parametros": {
    "limiar_confianca": 0.8,
    "sla_revisao_horas": 24.0,
@@ -43,7 +43,7 @@
   "revisados": 0,
   "taxa_automacao": 0.667,
   "confianca_media": 0.725,
-  "tempo_medio_ms": 214,
+  "tempo_medio_ms": 104,
   "alertas": 1,
   "em_processamento": 0
  },
@@ -72,45 +72,45 @@
    "etapa": "ingestao",
    "execucoes": 16,
    "ms_medio": 0,
-   "ms_total": 5
+   "ms_total": 2
   },
   {
    "etapa": "extracao",
    "execucoes": 15,
-   "ms_medio": 199,
-   "ms_total": 2982
+   "ms_medio": 98,
+   "ms_total": 1470
   },
   {
    "etapa": "classificacao",
    "execucoes": 15,
-   "ms_medio": 1,
-   "ms_total": 8
+   "ms_medio": 0,
+   "ms_total": 4
   },
   {
    "etapa": "validacao",
    "execucoes": 15,
    "ms_medio": 0,
-   "ms_total": 3
+   "ms_total": 2
   },
   {
    "etapa": "lote: preparar",
-   "ms": 16
+   "ms": 1
   },
   {
    "etapa": "lote: canal drive",
-   "ms": 1208
+   "ms": 581
   },
   {
    "etapa": "lote: canal email",
-   "ms": 1604
+   "ms": 844
   },
   {
    "etapa": "lote: canal erp",
-   "ms": 407
+   "ms": 148
   },
   {
    "etapa": "lote: monitor",
-   "ms": 5
+   "ms": 2
   }
  ],
  "itens": [
@@ -159,7 +159,7 @@
    "linha_do_tempo": [
     {
      "etapa": "alerta",
-     "t_ms": 3222,
+     "t_ms": 1574,
      "nivel": "WARNING"
     }
    ],
@@ -183,7 +183,7 @@
    "duplicado_de": null,
    "metodo": "pdf-texto",
    "confianca_leitura": 0.99,
-   "texto": "CONTRATO DE PRESTAÇÃO DE SERVIÇOS Nº CT-2026-014\nCONTRATANTE: Atlas Comércio e Distribuição Ltda\nCNPJ da contratante: 10.433.218/0001-93\nCONTRATADA: Ponte Alta Serviços Contábeis Ltda\nCNPJ da contratada: 89.083.863/0001-83\nCláusula 1 - Objeto: assessoria contábil e fiscal mensal\nCláusula 2 - Valor total do contrato: R$ 36.000,00\nData de assinatura: 10/02/2026\nVigência até: 09/02/2027\nCláusula 9 - Foro da comarca de São Paulo/SP\nAs partes assinam o presente instrumento.\nDocumento fictício gerado para demonstração\n",
+   "texto": "CONTRATO DE PRESTAÇÃO DE SERVIÇOS Nº CT-2026-014\nCONTRATANTE: Atlas Comércio e Distribuição Ltda\nCNPJ da contratante: 10.433.218/0001-93\nCONTRATADA: Ponte Alta Serviços Contábeis Ltda\nCNPJ da contratada: 89.083.863/0001-83\nCláusula 1 - Objeto: assessoria contábil e fiscal mensal\nCláusula 2 - Valor total do contrato: R$ 36.000,00\nData de assinatura: 10/02/2026\nVigência até: 09/02/2027\nCláusula 9 - Foro da comarca de São Paulo/SP\nAs partes assinam o presente instrumento.\nDocumento fictício gerado para demonstração",
    "tipo": "contrato",
    "confianca_tipo": 0.897,
    "confianca": 0.888,
@@ -324,36 +324,36 @@
    "motivos": [],
    "destino": "juridico/contratos/2026/02/2026-02-10_contrato_ponte-alta-servicos-contabeis_CT-2026-014.pdf",
    "revisor": null,
-   "duracao_ms": 86,
+   "duracao_ms": 58,
    "linha_do_tempo": [
     {
      "etapa": "ingestao",
-     "t_ms": 2,
+     "t_ms": 1,
      "nivel": "INFO"
     },
     {
      "etapa": "extracao",
-     "t_ms": 75,
+     "t_ms": 52,
      "nivel": "INFO"
     },
     {
      "etapa": "classificacao",
-     "t_ms": 78,
+     "t_ms": 53,
      "nivel": "INFO"
     },
     {
      "etapa": "validacao",
-     "t_ms": 82,
+     "t_ms": 56,
      "nivel": "INFO"
     },
     {
      "etapa": "arquivamento",
-     "t_ms": 85,
+     "t_ms": 57,
      "nivel": "INFO"
     },
     {
      "etapa": "auditoria",
-     "t_ms": 87,
+     "t_ms": 58,
      "nivel": "INFO"
     }
    ],
@@ -377,7 +377,7 @@
    "duplicado_de": null,
    "metodo": "pdf-texto",
    "confianca_leitura": 0.99,
-   "texto": "NOTA FISCAL DE SERVIÇOS ELETRÔNICA - NFS-e\nNúmero da nota: 000123\nData de emissão: 05/03/2026\nPrestador: Nimbus Cloud Hosting Ltda\nCNPJ do prestador: 19.600.133/0001-27\nTomador: Atlas Comércio e Distribuição Ltda\nCNPJ do tomador: 10.433.218/0001-93\nDiscriminação dos serviços\nItem 1: Hospedagem de servidores - R$ 3.200,00\nItem 2: Backup gerenciado - R$ 850,00\nValor total da nota: R$ 4.050,00\nTributação municipal - ISS retido na fonte\nDocumento fictício gerado para demonstração\n",
+   "texto": "NOTA FISCAL DE SERVIÇOS ELETRÔNICA - NFS-e\nNúmero da nota: 000123\nData de emissão: 05/03/2026\nPrestador: Nimbus Cloud Hosting Ltda\nCNPJ do prestador: 19.600.133/0001-27\nTomador: Atlas Comércio e Distribuição Ltda\nCNPJ do tomador: 10.433.218/0001-93\nDiscriminação dos serviços\nItem 1: Hospedagem de servidores - R$ 3.200,00\nItem 2: Backup gerenciado - R$ 850,00\nValor total da nota: R$ 4.050,00\nTributação municipal - ISS retido na fonte\nDocumento fictício gerado para demonstração",
    "tipo": "nota_fiscal",
    "confianca_tipo": 0.944,
    "confianca": 0.935,
@@ -521,36 +521,36 @@
    "motivos": [],
    "destino": "financeiro/notas-fiscais/2026/03/2026-03-05_nota_fiscal_nimbus-cloud-hosting_000123.pdf",
    "revisor": null,
-   "duracao_ms": 15,
+   "duracao_ms": 8,
    "linha_do_tempo": [
     {
      "etapa": "ingestao",
-     "t_ms": 89,
+     "t_ms": 59,
      "nivel": "INFO"
     },
     {
      "etapa": "extracao",
-     "t_ms": 95,
+     "t_ms": 62,
      "nivel": "INFO"
     },
     {
      "etapa": "classificacao",
-     "t_ms": 98,
+     "t_ms": 64,
      "nivel": "INFO"
     },
     {
      "etapa": "validacao",
-     "t_ms": 100,
+     "t_ms": 65,
      "nivel": "INFO"
     },
     {
      "etapa": "arquivamento",
-     "t_ms": 103,
+     "t_ms": 66,
      "nivel": "INFO"
     },
     {
      "etapa": "auditoria",
-     "t_ms": 105,
+     "t_ms": 67,
      "nivel": "INFO"
     }
    ],
@@ -718,36 +718,36 @@
    "motivos": [],
    "destino": "financeiro/notas-fiscais/2026/03/2026-03-18_nota_fiscal_lumen-marketing-digital_000877.jpg",
    "revisor": null,
-   "duracao_ms": 1055,
+   "duracao_ms": 496,
    "linha_do_tempo": [
     {
      "etapa": "ingestao",
-     "t_ms": 108,
+     "t_ms": 68,
      "nivel": "INFO"
     },
     {
      "etapa": "extracao",
-     "t_ms": 1151,
+     "t_ms": 560,
      "nivel": "INFO"
     },
     {
      "etapa": "classificacao",
-     "t_ms": 1154,
+     "t_ms": 561,
      "nivel": "INFO"
     },
     {
      "etapa": "validacao",
-     "t_ms": 1156,
+     "t_ms": 562,
      "nivel": "INFO"
     },
     {
      "etapa": "arquivamento",
-     "t_ms": 1159,
+     "t_ms": 563,
      "nivel": "INFO"
     },
     {
      "etapa": "auditoria",
-     "t_ms": 1161,
+     "t_ms": 564,
      "nivel": "INFO"
     }
    ],
@@ -771,7 +771,7 @@
    "duplicado_de": null,
    "metodo": "pdf-texto",
    "confianca_leitura": 0.99,
-   "texto": "CONTRATO DE PRESTAÇÃO DE SERVIÇOS Nº CT-2026-031\nCONTRATANTE: Atlas Comércio e Distribuição Ltda\nCNPJ da contratante: 10.433.218/0001-93\nCONTRATADA: Casa Forte Engenharia Ltda\nCNPJ da contratada: 23.511.615/0001-81\nCláusula 1 - Objeto: reforma do centro de distribuição\nCláusula 2 - Valor total do contrato: R$ 128.500,00\nData de assinatura: 02/03/2026\nVigência até: 30/09/2026\nCláusula 9 - Foro da comarca de São Paulo/SP\nAs partes assinam o presente instrumento.\nDocumento fictício gerado para demonstração\n",
+   "texto": "CONTRATO DE PRESTAÇÃO DE SERVIÇOS Nº CT-2026-031\nCONTRATANTE: Atlas Comércio e Distribuição Ltda\nCNPJ da contratante: 10.433.218/0001-93\nCONTRATADA: Casa Forte Engenharia Ltda\nCNPJ da contratada: 23.511.615/0001-81\nCláusula 1 - Objeto: reforma do centro de distribuição\nCláusula 2 - Valor total do contrato: R$ 128.500,00\nData de assinatura: 02/03/2026\nVigência até: 30/09/2026\nCláusula 9 - Foro da comarca de São Paulo/SP\nAs partes assinam o presente instrumento.\nDocumento fictício gerado para demonstração",
    "tipo": "contrato",
    "confianca_tipo": 0.921,
    "confianca": 0.274,
@@ -915,36 +915,36 @@
    ],
    "destino": null,
    "revisor": null,
-   "duracao_ms": 24,
+   "duracao_ms": 8,
    "linha_do_tempo": [
     {
      "etapa": "ingestao",
-     "t_ms": 1163,
+     "t_ms": 565,
      "nivel": "INFO"
     },
     {
      "etapa": "extracao",
-     "t_ms": 1178,
+     "t_ms": 569,
      "nivel": "INFO"
     },
     {
      "etapa": "classificacao",
-     "t_ms": 1182,
+     "t_ms": 570,
      "nivel": "INFO"
     },
     {
      "etapa": "validacao",
-     "t_ms": 1184,
+     "t_ms": 571,
      "nivel": "WARNING"
     },
     {
      "etapa": "revisao",
-     "t_ms": 1186,
+     "t_ms": 572,
      "nivel": "WARNING"
     },
     {
      "etapa": "auditoria",
-     "t_ms": 1188,
+     "t_ms": 573,
      "nivel": "INFO"
     }
    ],
@@ -968,7 +968,7 @@
    "duplicado_de": null,
    "metodo": "pdf-texto",
    "confianca_leitura": 0.99,
-   "texto": "NOTA FISCAL DE SERVIÇOS ELETRÔNICA - NFS-e\nNúmero da nota: 004410\nData de emissão: 20/03/2026\nPrestador: Aurora Tecnologia Ltda\nCNPJ do prestador: 18.495.931/0001-73\nTomador: Atlas Comércio e Distribuição Ltda\nCNPJ do tomador: 10.433.218/0001-93\nDiscriminação dos serviços\nItem 1: Licenças anuais ERP - R$ 61.000,00\nItem 2: Implantação - R$ 14.500,00\nValor total da nota: R$ 75.500,00\nTributação municipal - ISS retido na fonte\nDocumento fictício gerado para demonstração\n",
+   "texto": "NOTA FISCAL DE SERVIÇOS ELETRÔNICA - NFS-e\nNúmero da nota: 004410\nData de emissão: 20/03/2026\nPrestador: Aurora Tecnologia Ltda\nCNPJ do prestador: 18.495.931/0001-73\nTomador: Atlas Comércio e Distribuição Ltda\nCNPJ do tomador: 10.433.218/0001-93\nDiscriminação dos serviços\nItem 1: Licenças anuais ERP - R$ 61.000,00\nItem 2: Implantação - R$ 14.500,00\nValor total da nota: R$ 75.500,00\nTributação municipal - ISS retido na fonte\nDocumento fictício gerado para demonstração",
    "tipo": "nota_fiscal",
    "confianca_tipo": 0.944,
    "confianca": 0.935,
@@ -1114,36 +1114,36 @@
    ],
    "destino": null,
    "revisor": null,
-   "duracao_ms": 17,
+   "duracao_ms": 7,
    "linha_do_tempo": [
     {
      "etapa": "ingestao",
-     "t_ms": 1191,
+     "t_ms": 574,
      "nivel": "INFO"
     },
     {
      "etapa": "extracao",
-     "t_ms": 1199,
+     "t_ms": 577,
      "nivel": "INFO"
     },
     {
      "etapa": "classificacao",
-     "t_ms": 1201,
+     "t_ms": 578,
      "nivel": "INFO"
     },
     {
      "etapa": "validacao",
-     "t_ms": 1202,
+     "t_ms": 579,
      "nivel": "WARNING"
     },
     {
      "etapa": "revisao",
-     "t_ms": 1205,
+     "t_ms": 580,
      "nivel": "WARNING"
     },
     {
      "etapa": "auditoria",
-     "t_ms": 1207,
+     "t_ms": 580,
      "nivel": "INFO"
     }
    ],
@@ -1167,7 +1167,7 @@
    "duplicado_de": null,
    "metodo": "pdf-texto",
    "confianca_leitura": 0.99,
-   "texto": "NOTA FISCAL DE SERVIÇOS ELETRÔNICA - NFS-e\nNúmero da nota: 000951\nData de emissão: 11/03/2026\nPrestador: Vale Verde Logística S.A.\nCNPJ do prestador: 79.402.654/0001-00\nTomador: Atlas Comércio e Distribuição Ltda\nCNPJ do tomador: 10.433.218/0001-93\nDiscriminação dos serviços\nItem 1: Frete rodoviário - R$ 4.200,00\nItem 2: Seguro de carga - R$ 690,00\nValor total da nota: R$ 4.890,00\nTributação municipal - ISS retido na fonte\nDocumento fictício gerado para demonstração\n",
+   "texto": "NOTA FISCAL DE SERVIÇOS ELETRÔNICA - NFS-e\nNúmero da nota: 000951\nData de emissão: 11/03/2026\nPrestador: Vale Verde Logística S.A.\nCNPJ do prestador: 79.402.654/0001-00\nTomador: Atlas Comércio e Distribuição Ltda\nCNPJ do tomador: 10.433.218/0001-93\nDiscriminação dos serviços\nItem 1: Frete rodoviário - R$ 4.200,00\nItem 2: Seguro de carga - R$ 690,00\nValor total da nota: R$ 4.890,00\nTributação municipal - ISS retido na fonte\nDocumento fictício gerado para demonstração",
    "tipo": "nota_fiscal",
    "confianca_tipo": 0.944,
    "confianca": 0.935,
@@ -1311,36 +1311,36 @@
    "motivos": [],
    "destino": "financeiro/notas-fiscais/2026/03/2026-03-11_nota_fiscal_vale-verde-logistica_000951.pdf",
    "revisor": null,
-   "duracao_ms": 27,
+   "duracao_ms": 9,
    "linha_do_tempo": [
     {
      "etapa": "ingestao",
-     "t_ms": 1210,
+     "t_ms": 582,
      "nivel": "INFO"
     },
     {
      "etapa": "extracao",
-     "t_ms": 1225,
+     "t_ms": 586,
      "nivel": "INFO"
     },
     {
      "etapa": "classificacao",
-     "t_ms": 1228,
+     "t_ms": 587,
      "nivel": "INFO"
     },
     {
      "etapa": "validacao",
-     "t_ms": 1230,
+     "t_ms": 588,
      "nivel": "INFO"
     },
     {
      "etapa": "arquivamento",
-     "t_ms": 1234,
+     "t_ms": 589,
      "nivel": "INFO"
     },
     {
      "etapa": "auditoria",
-     "t_ms": 1236,
+     "t_ms": 590,
      "nivel": "INFO"
     }
    ],
@@ -1364,7 +1364,7 @@
    "duplicado_de": null,
    "metodo": "pdf-texto",
    "confianca_leitura": 0.99,
-   "texto": "COMPROVANTE DE PAGAMENTO - TRANSFERÊNCIA PIX\nID da transação: E2026031214Z9A7\nData do pagamento: 12/03/2026\nPagador: Atlas Comércio e Distribuição Ltda\nCNPJ do pagador: 10.433.218/0001-93\nRecebedor: Vale Verde Logística S.A.\nCNPJ do recebedor: 79.402.654/0001-00\nValor pago: R$ 4.890,00\nAutenticação bancária: 9F3A-77C1-0B2E\nDocumento fictício gerado para demonstração\n",
+   "texto": "COMPROVANTE DE PAGAMENTO - TRANSFERÊNCIA PIX\nID da transação: E2026031214Z9A7\nData do pagamento: 12/03/2026\nPagador: Atlas Comércio e Distribuição Ltda\nCNPJ do pagador: 10.433.218/0001-93\nRecebedor: Vale Verde Logística S.A.\nCNPJ do recebedor: 79.402.654/0001-00\nValor pago: R$ 4.890,00\nAutenticação bancária: 9F3A-77C1-0B2E\nDocumento fictício gerado para demonstração",
    "tipo": "comprovante_pagamento",
    "confianca_tipo": 0.959,
    "confianca": 0.949,
@@ -1488,36 +1488,36 @@
    "motivos": [],
    "destino": "financeiro/comprovantes/2026/03/2026-03-12_comprovante_pagamento_vale-verde-logistica_E2026031214Z9A7.pdf",
    "revisor": null,
-   "duracao_ms": 43,
+   "duracao_ms": 16,
    "linha_do_tempo": [
     {
      "etapa": "ingestao",
-     "t_ms": 1213,
+     "t_ms": 583,
      "nivel": "INFO"
     },
     {
      "etapa": "extracao",
-     "t_ms": 1244,
+     "t_ms": 593,
      "nivel": "INFO"
     },
     {
      "etapa": "classificacao",
-     "t_ms": 1247,
+     "t_ms": 595,
      "nivel": "INFO"
     },
     {
      "etapa": "validacao",
-     "t_ms": 1249,
+     "t_ms": 595,
      "nivel": "INFO"
     },
     {
      "etapa": "arquivamento",
-     "t_ms": 1253,
+     "t_ms": 597,
      "nivel": "INFO"
     },
     {
      "etapa": "auditoria",
-     "t_ms": 1255,
+     "t_ms": 598,
      "nivel": "INFO"
     }
    ],
@@ -1665,36 +1665,36 @@
    "motivos": [],
    "destino": "financeiro/comprovantes/2026/03/2026-03-15_comprovante_pagamento_nimbus-cloud-hosting_E2026031509kK2B4.jpg",
    "revisor": null,
-   "duracao_ms": 893,
+   "duracao_ms": 429,
    "linha_do_tempo": [
     {
      "etapa": "ingestao",
-     "t_ms": 1259,
+     "t_ms": 599,
      "nivel": "INFO"
     },
     {
      "etapa": "extracao",
-     "t_ms": 2136,
+     "t_ms": 1023,
      "nivel": "INFO"
     },
     {
      "etapa": "classificacao",
-     "t_ms": 2139,
+     "t_ms": 1025,
      "nivel": "INFO"
     },
     {
      "etapa": "validacao",
-     "t_ms": 2144,
+     "t_ms": 1025,
      "nivel": "INFO"
     },
     {
      "etapa": "arquivamento",
-     "t_ms": 2149,
+     "t_ms": 1027,
      "nivel": "INFO"
     },
     {
      "etapa": "auditoria",
-     "t_ms": 2151,
+     "t_ms": 1028,
      "nivel": "INFO"
     }
    ],
@@ -1729,21 +1729,21 @@
    "motivos": [],
    "destino": null,
    "revisor": null,
-   "duracao_ms": 895,
+   "duracao_ms": 430,
    "linha_do_tempo": [
     {
      "etapa": "ingestao",
-     "t_ms": 1261,
+     "t_ms": 600,
      "nivel": "WARNING"
     },
     {
      "etapa": "auditoria",
-     "t_ms": 2153,
+     "t_ms": 1029,
      "nivel": "INFO"
     },
     {
      "etapa": "auditoria",
-     "t_ms": 2155,
+     "t_ms": 1030,
      "nivel": "INFO"
     }
    ],
@@ -1767,7 +1767,7 @@
    "duplicado_de": null,
    "metodo": "pdf-texto",
    "confianca_leitura": 0.99,
-   "texto": "NOTA FISCAL DE SERVIÇOS ELETRÔNICA - NFS-e\nNúmero da nota: 000302\nData de emissão: 25/03/2026\nPrestador: Lumen Marketing Digital Ltda\nCNPJ do prestador: 59.407.816/0001-87\nTomador: Atlas Comércio e Distribuição Ltda\nCNPJ do tomador: 10.433.218/0001-93\nDiscriminação dos serviços\nItem 1: Campanha de lançamento - R$ 7.800,00\nItem 2: Relatório de performance - R$ 1.200,00\nValor total da nota: R$ 9.800,00\nTributação municipal - ISS retido na fonte\nDocumento fictício gerado para demonstração\n",
+   "texto": "NOTA FISCAL DE SERVIÇOS ELETRÔNICA - NFS-e\nNúmero da nota: 000302\nData de emissão: 25/03/2026\nPrestador: Lumen Marketing Digital Ltda\nCNPJ do prestador: 59.407.816/0001-87\nTomador: Atlas Comércio e Distribuição Ltda\nCNPJ do tomador: 10.433.218/0001-93\nDiscriminação dos serviços\nItem 1: Campanha de lançamento - R$ 7.800,00\nItem 2: Relatório de performance - R$ 1.200,00\nValor total da nota: R$ 9.800,00\nTributação municipal - ISS retido na fonte\nDocumento fictício gerado para demonstração",
    "tipo": "nota_fiscal",
    "confianca_tipo": 0.944,
    "confianca": 0.28,
@@ -1914,36 +1914,36 @@
    ],
    "destino": null,
    "revisor": null,
-   "duracao_ms": 18,
+   "duracao_ms": 10,
    "linha_do_tempo": [
     {
      "etapa": "ingestao",
-     "t_ms": 2158,
+     "t_ms": 1032,
      "nivel": "INFO"
     },
     {
      "etapa": "extracao",
-     "t_ms": 2167,
+     "t_ms": 1037,
      "nivel": "INFO"
     },
     {
      "etapa": "classificacao",
-     "t_ms": 2169,
+     "t_ms": 1038,
      "nivel": "INFO"
     },
     {
      "etapa": "validacao",
-     "t_ms": 2171,
+     "t_ms": 1039,
      "nivel": "WARNING"
     },
     {
      "etapa": "revisao",
-     "t_ms": 2173,
+     "t_ms": 1040,
      "nivel": "WARNING"
     },
     {
      "etapa": "auditoria",
-     "t_ms": 2175,
+     "t_ms": 1041,
      "nivel": "INFO"
     }
    ],
@@ -2063,36 +2063,36 @@
    "motivos": [],
    "destino": "restrito/documentos-pessoais/2019/05/2019-05-03_documento_pessoal_mariana-costa-albuquerque_rg.jpg",
    "revisor": null,
-   "duracao_ms": 633,
+   "duracao_ms": 383,
    "linha_do_tempo": [
     {
      "etapa": "ingestao",
-     "t_ms": 2179,
+     "t_ms": 1043,
      "nivel": "INFO"
     },
     {
      "etapa": "extracao",
-     "t_ms": 2800,
+     "t_ms": 1420,
      "nivel": "INFO"
     },
     {
      "etapa": "classificacao",
-     "t_ms": 2804,
+     "t_ms": 1421,
      "nivel": "INFO"
     },
     {
      "etapa": "validacao",
-     "t_ms": 2806,
+     "t_ms": 1422,
      "nivel": "INFO"
     },
     {
      "etapa": "arquivamento",
-     "t_ms": 2810,
+     "t_ms": 1424,
      "nivel": "INFO"
     },
     {
      "etapa": "auditoria",
-     "t_ms": 2811,
+     "t_ms": 1424,
      "nivel": "INFO"
     }
    ],
@@ -2115,7 +2115,7 @@
    "duplicado_de": null,
    "metodo": "pdf-texto",
    "confianca_leitura": 0.99,
-   "texto": "COMPROVANTE DE PAGAMENTO - TRANSFERÊNCIA PIX\nID da transação: E2026031011P3C8\nData do pagamento: 10/03/2026\nPagador: Atlas Comércio e Distribuição Ltda\nCNPJ do pagador: 10.433.218/0001-93\nRecebedor: Ponte Alta Serviços Contábeis Ltda\nCNPJ do recebedor: 89.083.863/0001-83\nValor pago: R$ 3.000,00\nAutenticação bancária: 9F3A-77C1-0B2E\nDocumento fictício gerado para demonstração\n",
+   "texto": "COMPROVANTE DE PAGAMENTO - TRANSFERÊNCIA PIX\nID da transação: E2026031011P3C8\nData do pagamento: 10/03/2026\nPagador: Atlas Comércio e Distribuição Ltda\nCNPJ do pagador: 10.433.218/0001-93\nRecebedor: Ponte Alta Serviços Contábeis Ltda\nCNPJ do recebedor: 89.083.863/0001-83\nValor pago: R$ 3.000,00\nAutenticação bancária: 9F3A-77C1-0B2E\nDocumento fictício gerado para demonstração",
    "tipo": "comprovante_pagamento",
    "confianca_tipo": 0.938,
    "confianca": 0.929,
@@ -2239,36 +2239,36 @@
    "motivos": [],
    "destino": "financeiro/comprovantes/2026/03/2026-03-10_comprovante_pagamento_ponte-alta-servicos-contabeis_E2026031011P3C8.pdf",
    "revisor": null,
-   "duracao_ms": 15,
+   "duracao_ms": 8,
    "linha_do_tempo": [
     {
      "etapa": "ingestao",
-     "t_ms": 2817,
+     "t_ms": 1428,
      "nivel": "INFO"
     },
     {
      "etapa": "extracao",
-     "t_ms": 2822,
+     "t_ms": 1431,
      "nivel": "INFO"
     },
     {
      "etapa": "classificacao",
-     "t_ms": 2824,
+     "t_ms": 1432,
      "nivel": "INFO"
     },
     {
      "etapa": "validacao",
-     "t_ms": 2826,
+     "t_ms": 1433,
      "nivel": "INFO"
     },
     {
      "etapa": "arquivamento",
-     "t_ms": 2829,
+     "t_ms": 1434,
      "nivel": "INFO"
     },
     {
      "etapa": "auditoria",
-     "t_ms": 2831,
+     "t_ms": 1435,
      "nivel": "INFO"
     }
    ],
@@ -2291,7 +2291,7 @@
    "duplicado_de": null,
    "metodo": "pdf-texto",
    "confianca_leitura": 0.99,
-   "texto": "NOTA FISCAL DE SERVIÇOS ELETRÔNICA - NFS-e\nNúmero da nota: 001207\nData de emissão: 27/03/2026\nPrestador: Casa Forte Engenharia Ltda\nCNPJ do prestador: 23.511.615/0001-88\nTomador: Atlas Comércio e Distribuição Ltda\nCNPJ do tomador: 10.433.218/0001-93\nDiscriminação dos serviços\nItem 1: Medição 1 da reforma - R$ 18.000,00\nItem 2: Materiais - R$ 6.350,00\nValor total da nota: R$ 24.350,00\nTributação municipal - ISS retido na fonte\nDocumento fictício gerado para demonstração\n",
+   "texto": "NOTA FISCAL DE SERVIÇOS ELETRÔNICA - NFS-e\nNúmero da nota: 001207\nData de emissão: 27/03/2026\nPrestador: Casa Forte Engenharia Ltda\nCNPJ do prestador: 23.511.615/0001-88\nTomador: Atlas Comércio e Distribuição Ltda\nCNPJ do tomador: 10.433.218/0001-93\nDiscriminação dos serviços\nItem 1: Medição 1 da reforma - R$ 18.000,00\nItem 2: Materiais - R$ 6.350,00\nValor total da nota: R$ 24.350,00\nTributação municipal - ISS retido na fonte\nDocumento fictício gerado para demonstração",
    "tipo": "nota_fiscal",
    "confianca_tipo": 0.944,
    "confianca": 0.935,
@@ -2435,36 +2435,36 @@
    "motivos": [],
    "destino": "financeiro/notas-fiscais/2026/03/2026-03-27_nota_fiscal_casa-forte-engenharia_001207.pdf",
    "revisor": null,
-   "duracao_ms": 13,
+   "duracao_ms": 8,
    "linha_do_tempo": [
     {
      "etapa": "ingestao",
-     "t_ms": 2833,
+     "t_ms": 1436,
      "nivel": "INFO"
     },
     {
      "etapa": "extracao",
-     "t_ms": 2838,
+     "t_ms": 1439,
      "nivel": "INFO"
     },
     {
      "etapa": "classificacao",
-     "t_ms": 2839,
+     "t_ms": 1440,
      "nivel": "INFO"
     },
     {
      "etapa": "validacao",
-     "t_ms": 2841,
+     "t_ms": 1441,
      "nivel": "INFO"
     },
     {
      "etapa": "arquivamento",
-     "t_ms": 2844,
+     "t_ms": 1443,
      "nivel": "INFO"
     },
     {
      "etapa": "auditoria",
-     "t_ms": 2845,
+     "t_ms": 1444,
      "nivel": "INFO"
     }
    ],
@@ -2518,36 +2518,36 @@
    ],
    "destino": null,
    "revisor": null,
-   "duracao_ms": 332,
+   "duracao_ms": 112,
    "linha_do_tempo": [
     {
      "etapa": "ingestao",
-     "t_ms": 2847,
+     "t_ms": 1445,
      "nivel": "INFO"
     },
     {
      "etapa": "extracao",
-     "t_ms": 3170,
+     "t_ms": 1553,
      "nivel": "INFO"
     },
     {
      "etapa": "classificacao",
-     "t_ms": 3172,
+     "t_ms": 1554,
      "nivel": "INFO"
     },
     {
      "etapa": "validacao",
-     "t_ms": 3175,
+     "t_ms": 1555,
      "nivel": "WARNING"
     },
     {
      "etapa": "revisao",
-     "t_ms": 3177,
+     "t_ms": 1556,
      "nivel": "WARNING"
     },
     {
      "etapa": "auditoria",
-     "t_ms": 3178,
+     "t_ms": 1556,
      "nivel": "INFO"
     }
    ],
@@ -2570,7 +2570,7 @@
    "duplicado_de": null,
    "metodo": "pdf-texto",
    "confianca_leitura": 0.99,
-   "texto": "ATA DA REUNIÃO DO COMITÊ DE INOVAÇÃO Nº 07/2026\nRealizada em 30/03/2026, na sala 4 do escritório central.\nParticipantes: diretoria de operações, produto e dados.\nPauta: roadmap de automações do segundo trimestre.\nEncaminhamentos: priorizar a triagem de documentos.\nNada mais havendo a tratar, encerrou-se a reunião.\nDocumento fictício gerado para demonstração\n",
+   "texto": "ATA DA REUNIÃO DO COMITÊ DE INOVAÇÃO Nº 07/2026\nRealizada em 30/03/2026, na sala 4 do escritório central.\nParticipantes: diretoria de operações, produto e dados.\nPauta: roadmap de automações do segundo trimestre.\nEncaminhamentos: priorizar a triagem de documentos.\nNada mais havendo a tratar, encerrou-se a reunião.\nDocumento fictício gerado para demonstração",
    "tipo": "desconhecido",
    "confianca_tipo": 0.264,
    "confianca": 0.264,
@@ -2600,36 +2600,36 @@
    ],
    "destino": null,
    "revisor": null,
-   "duracao_ms": 14,
+   "duracao_ms": 7,
    "linha_do_tempo": [
     {
      "etapa": "ingestao",
-     "t_ms": 3181,
+     "t_ms": 1558,
      "nivel": "INFO"
     },
     {
      "etapa": "extracao",
-     "t_ms": 3187,
+     "t_ms": 1561,
      "nivel": "INFO"
     },
     {
      "etapa": "classificacao",
-     "t_ms": 3189,
+     "t_ms": 1562,
      "nivel": "INFO"
     },
     {
      "etapa": "validacao",
-     "t_ms": 3191,
+     "t_ms": 1562,
      "nivel": "WARNING"
     },
     {
      "etapa": "revisao",
-     "t_ms": 3193,
+     "t_ms": 1563,
      "nivel": "WARNING"
     },
     {
      "etapa": "auditoria",
-     "t_ms": 3194,
+     "t_ms": 1564,
      "nivel": "INFO"
     }
    ],
@@ -2652,7 +2652,7 @@
    "duplicado_de": null,
    "metodo": "pdf-texto",
    "confianca_leitura": 0.99,
-   "texto": "CONTRATO DE PRESTAÇÃO DE SERVIÇOS Nº CT-2026-022\nCONTRATANTE: Atlas Comércio e Distribuição Ltda\nCNPJ da contratante: 10.433.218/0001-93\nCONTRATADA: Nimbus Cloud Hosting Ltda\nCNPJ da contratada: 19.600.133/0001-27\nCláusula 1 - Objeto: hospedagem e sustentação em nuvem\nCláusula 2 - Valor total do contrato: R$ 48.600,00\nData de assinatura: 01/03/2026\nVigência até: 28/02/2027\nCláusula 9 - Foro da comarca de São Paulo/SP\nAs partes assinam o presente instrumento.\nDocumento fictício gerado para demonstração\n",
+   "texto": "CONTRATO DE PRESTAÇÃO DE SERVIÇOS Nº CT-2026-022\nCONTRATANTE: Atlas Comércio e Distribuição Ltda\nCNPJ da contratante: 10.433.218/0001-93\nCONTRATADA: Nimbus Cloud Hosting Ltda\nCNPJ da contratada: 19.600.133/0001-27\nCláusula 1 - Objeto: hospedagem e sustentação em nuvem\nCláusula 2 - Valor total do contrato: R$ 48.600,00\nData de assinatura: 01/03/2026\nVigência até: 28/02/2027\nCláusula 9 - Foro da comarca de São Paulo/SP\nAs partes assinam o presente instrumento.\nDocumento fictício gerado para demonstração",
    "tipo": "contrato",
    "confianca_tipo": 0.921,
    "confianca": 0.912,
@@ -2793,36 +2793,36 @@
    "motivos": [],
    "destino": "juridico/contratos/2026/03/2026-03-01_contrato_nimbus-cloud-hosting_CT-2026-022.pdf",
    "revisor": null,
-   "duracao_ms": 21,
+   "duracao_ms": 8,
    "linha_do_tempo": [
     {
      "etapa": "ingestao",
-     "t_ms": 3197,
+     "t_ms": 1565,
      "nivel": "INFO"
     },
     {
      "etapa": "extracao",
-     "t_ms": 3204,
+     "t_ms": 1568,
      "nivel": "INFO"
     },
     {
      "etapa": "classificacao",
-     "t_ms": 3207,
+     "t_ms": 1569,
      "nivel": "INFO"
     },
     {
      "etapa": "validacao",
-     "t_ms": 3210,
+     "t_ms": 1570,
      "nivel": "INFO"
     },
     {
      "etapa": "arquivamento",
-     "t_ms": 3215,
+     "t_ms": 1572,
      "nivel": "INFO"
     },
     {
      "etapa": "auditoria",
-     "t_ms": 3217,
+     "t_ms": 1573,
      "nivel": "INFO"
     }
    ],
@@ -2840,7 +2840,7 @@
  "alertas": [
   {
    "seq": 1,
-   "ts": "2026-12-07T01:59:00.757+00:00",
+   "ts": "2026-12-08T00:15:45.988+00:00",
    "tipo": "parado_fila",
    "doc_id": "DOC-0000",
    "mensagem": "DOC-0000 (contrato_locacao_galpao.pdf) parado na revisão há 26 h (SLA 24 h)",
@@ -2880,7 +2880,7 @@
   },
   {
    "seq": 2,
-   "t_ms": 2,
+   "t_ms": 1,
    "doc_id": "DOC-0001",
    "etapa": "ingestao",
    "nivel": "INFO",
@@ -2888,15 +2888,15 @@
   },
   {
    "seq": 3,
-   "t_ms": 75,
+   "t_ms": 52,
    "doc_id": "DOC-0001",
    "etapa": "extracao",
    "nivel": "INFO",
-   "mensagem": "pdf-texto: 518 caracteres, leitura 99%"
+   "mensagem": "pdf-texto: 517 caracteres, leitura 99%"
   },
   {
    "seq": 4,
-   "t_ms": 78,
+   "t_ms": 53,
    "doc_id": "DOC-0001",
    "etapa": "classificacao",
    "nivel": "INFO",
@@ -2904,7 +2904,7 @@
   },
   {
    "seq": 5,
-   "t_ms": 82,
+   "t_ms": 56,
    "doc_id": "DOC-0001",
    "etapa": "validacao",
    "nivel": "INFO",
@@ -2912,7 +2912,7 @@
   },
   {
    "seq": 6,
-   "t_ms": 85,
+   "t_ms": 57,
    "doc_id": "DOC-0001",
    "etapa": "arquivamento",
    "nivel": "INFO",
@@ -2920,15 +2920,15 @@
   },
   {
    "seq": 7,
-   "t_ms": 87,
+   "t_ms": 58,
    "doc_id": "DOC-0001",
    "etapa": "auditoria",
    "nivel": "INFO",
-   "mensagem": "Trilha completa · arquivado · 86 ms ponta a ponta"
+   "mensagem": "Trilha completa · arquivado · 58 ms ponta a ponta"
   },
   {
    "seq": 8,
-   "t_ms": 89,
+   "t_ms": 59,
    "doc_id": "DOC-0002",
    "etapa": "ingestao",
    "nivel": "INFO",
@@ -2936,15 +2936,15 @@
   },
   {
    "seq": 9,
-   "t_ms": 95,
+   "t_ms": 62,
    "doc_id": "DOC-0002",
    "etapa": "extracao",
    "nivel": "INFO",
-   "mensagem": "pdf-texto: 481 caracteres, leitura 99%"
+   "mensagem": "pdf-texto: 480 caracteres, leitura 99%"
   },
   {
    "seq": 10,
-   "t_ms": 98,
+   "t_ms": 64,
    "doc_id": "DOC-0002",
    "etapa": "classificacao",
    "nivel": "INFO",
@@ -2952,7 +2952,7 @@
   },
   {
    "seq": 11,
-   "t_ms": 100,
+   "t_ms": 65,
    "doc_id": "DOC-0002",
    "etapa": "validacao",
    "nivel": "INFO",
@@ -2960,7 +2960,7 @@
   },
   {
    "seq": 12,
-   "t_ms": 103,
+   "t_ms": 66,
    "doc_id": "DOC-0002",
    "etapa": "arquivamento",
    "nivel": "INFO",
@@ -2968,15 +2968,15 @@
   },
   {
    "seq": 13,
-   "t_ms": 105,
+   "t_ms": 67,
    "doc_id": "DOC-0002",
    "etapa": "auditoria",
    "nivel": "INFO",
-   "mensagem": "Trilha completa · arquivado · 15 ms ponta a ponta"
+   "mensagem": "Trilha completa · arquivado · 8 ms ponta a ponta"
   },
   {
    "seq": 14,
-   "t_ms": 108,
+   "t_ms": 68,
    "doc_id": "DOC-0003",
    "etapa": "ingestao",
    "nivel": "INFO",
@@ -2984,7 +2984,7 @@
   },
   {
    "seq": 15,
-   "t_ms": 1151,
+   "t_ms": 560,
    "doc_id": "DOC-0003",
    "etapa": "extracao",
    "nivel": "INFO",
@@ -2992,7 +2992,7 @@
   },
   {
    "seq": 16,
-   "t_ms": 1154,
+   "t_ms": 561,
    "doc_id": "DOC-0003",
    "etapa": "classificacao",
    "nivel": "INFO",
@@ -3000,7 +3000,7 @@
   },
   {
    "seq": 17,
-   "t_ms": 1156,
+   "t_ms": 562,
    "doc_id": "DOC-0003",
    "etapa": "validacao",
    "nivel": "INFO",
@@ -3008,7 +3008,7 @@
   },
   {
    "seq": 18,
-   "t_ms": 1159,
+   "t_ms": 563,
    "doc_id": "DOC-0003",
    "etapa": "arquivamento",
    "nivel": "INFO",
@@ -3016,15 +3016,15 @@
   },
   {
    "seq": 19,
-   "t_ms": 1161,
+   "t_ms": 564,
    "doc_id": "DOC-0003",
    "etapa": "auditoria",
    "nivel": "INFO",
-   "mensagem": "Trilha completa · arquivado · 1055 ms ponta a ponta"
+   "mensagem": "Trilha completa · arquivado · 496 ms ponta a ponta"
   },
   {
    "seq": 20,
-   "t_ms": 1163,
+   "t_ms": 565,
    "doc_id": "DOC-0004",
    "etapa": "ingestao",
    "nivel": "INFO",
@@ -3032,15 +3032,15 @@
   },
   {
    "seq": 21,
-   "t_ms": 1178,
+   "t_ms": 569,
    "doc_id": "DOC-0004",
    "etapa": "extracao",
    "nivel": "INFO",
-   "mensagem": "pdf-texto: 509 caracteres, leitura 99%"
+   "mensagem": "pdf-texto: 508 caracteres, leitura 99%"
   },
   {
    "seq": 22,
-   "t_ms": 1182,
+   "t_ms": 570,
    "doc_id": "DOC-0004",
    "etapa": "classificacao",
    "nivel": "INFO",
@@ -3048,7 +3048,7 @@
   },
   {
    "seq": 23,
-   "t_ms": 1184,
+   "t_ms": 571,
    "doc_id": "DOC-0004",
    "etapa": "validacao",
    "nivel": "WARNING",
@@ -3056,7 +3056,7 @@
   },
   {
    "seq": 24,
-   "t_ms": 1186,
+   "t_ms": 572,
    "doc_id": "DOC-0004",
    "etapa": "revisao",
    "nivel": "WARNING",
@@ -3064,15 +3064,15 @@
   },
   {
    "seq": 25,
-   "t_ms": 1188,
+   "t_ms": 573,
    "doc_id": "DOC-0004",
    "etapa": "auditoria",
    "nivel": "INFO",
-   "mensagem": "Trilha completa · revisao · 24 ms ponta a ponta"
+   "mensagem": "Trilha completa · revisao · 8 ms ponta a ponta"
   },
   {
    "seq": 26,
-   "t_ms": 1191,
+   "t_ms": 574,
    "doc_id": "DOC-0005",
    "etapa": "ingestao",
    "nivel": "INFO",
@@ -3080,15 +3080,15 @@
   },
   {
    "seq": 27,
-   "t_ms": 1199,
+   "t_ms": 577,
    "doc_id": "DOC-0005",
    "etapa": "extracao",
    "nivel": "INFO",
-   "mensagem": "pdf-texto: 472 caracteres, leitura 99%"
+   "mensagem": "pdf-texto: 471 caracteres, leitura 99%"
   },
   {
    "seq": 28,
-   "t_ms": 1201,
+   "t_ms": 578,
    "doc_id": "DOC-0005",
    "etapa": "classificacao",
    "nivel": "INFO",
@@ -3096,7 +3096,7 @@
   },
   {
    "seq": 29,
-   "t_ms": 1202,
+   "t_ms": 579,
    "doc_id": "DOC-0005",
    "etapa": "validacao",
    "nivel": "WARNING",
@@ -3104,7 +3104,7 @@
   },
   {
    "seq": 30,
-   "t_ms": 1205,
+   "t_ms": 580,
    "doc_id": "DOC-0005",
    "etapa": "revisao",
    "nivel": "WARNING",
@@ -3112,15 +3112,15 @@
   },
   {
    "seq": 31,
-   "t_ms": 1207,
+   "t_ms": 580,
    "doc_id": "DOC-0005",
    "etapa": "auditoria",
    "nivel": "INFO",
-   "mensagem": "Trilha completa · revisao · 17 ms ponta a ponta"
+   "mensagem": "Trilha completa · revisao · 7 ms ponta a ponta"
   },
   {
    "seq": 32,
-   "t_ms": 1210,
+   "t_ms": 582,
    "doc_id": "DOC-0006",
    "etapa": "ingestao",
    "nivel": "INFO",
@@ -3128,7 +3128,7 @@
   },
   {
    "seq": 33,
-   "t_ms": 1213,
+   "t_ms": 583,
    "doc_id": "DOC-0007",
    "etapa": "ingestao",
    "nivel": "INFO",
@@ -3136,15 +3136,15 @@
   },
   {
    "seq": 34,
-   "t_ms": 1225,
+   "t_ms": 586,
    "doc_id": "DOC-0006",
    "etapa": "extracao",
    "nivel": "INFO",
-   "mensagem": "pdf-texto: 471 caracteres, leitura 99%"
+   "mensagem": "pdf-texto: 470 caracteres, leitura 99%"
   },
   {
    "seq": 35,
-   "t_ms": 1228,
+   "t_ms": 587,
    "doc_id": "DOC-0006",
    "etapa": "classificacao",
    "nivel": "INFO",
@@ -3152,7 +3152,7 @@
   },
   {
    "seq": 36,
-   "t_ms": 1230,
+   "t_ms": 588,
    "doc_id": "DOC-0006",
    "etapa": "validacao",
    "nivel": "INFO",
@@ -3160,7 +3160,7 @@
   },
   {
    "seq": 37,
-   "t_ms": 1234,
+   "t_ms": 589,
    "doc_id": "DOC-0006",
    "etapa": "arquivamento",
    "nivel": "INFO",
@@ -3168,23 +3168,23 @@
   },
   {
    "seq": 38,
-   "t_ms": 1236,
+   "t_ms": 590,
    "doc_id": "DOC-0006",
    "etapa": "auditoria",
    "nivel": "INFO",
-   "mensagem": "Trilha completa · arquivado · 27 ms ponta a ponta"
+   "mensagem": "Trilha completa · arquivado · 9 ms ponta a ponta"
   },
   {
    "seq": 39,
-   "t_ms": 1244,
+   "t_ms": 593,
    "doc_id": "DOC-0007",
    "etapa": "extracao",
    "nivel": "INFO",
-   "mensagem": "pdf-texto: 369 caracteres, leitura 99%"
+   "mensagem": "pdf-texto: 368 caracteres, leitura 99%"
   },
   {
    "seq": 40,
-   "t_ms": 1247,
+   "t_ms": 595,
    "doc_id": "DOC-0007",
    "etapa": "classificacao",
    "nivel": "INFO",
@@ -3192,7 +3192,7 @@
   },
   {
    "seq": 41,
-   "t_ms": 1249,
+   "t_ms": 595,
    "doc_id": "DOC-0007",
    "etapa": "validacao",
    "nivel": "INFO",
@@ -3200,7 +3200,7 @@
   },
   {
    "seq": 42,
-   "t_ms": 1253,
+   "t_ms": 597,
    "doc_id": "DOC-0007",
    "etapa": "arquivamento",
    "nivel": "INFO",
@@ -3208,15 +3208,15 @@
   },
   {
    "seq": 43,
-   "t_ms": 1255,
+   "t_ms": 598,
    "doc_id": "DOC-0007",
    "etapa": "auditoria",
    "nivel": "INFO",
-   "mensagem": "Trilha completa · arquivado · 43 ms ponta a ponta"
+   "mensagem": "Trilha completa · arquivado · 16 ms ponta a ponta"
   },
   {
    "seq": 44,
-   "t_ms": 1259,
+   "t_ms": 599,
    "doc_id": "DOC-0008",
    "etapa": "ingestao",
    "nivel": "INFO",
@@ -3224,7 +3224,7 @@
   },
   {
    "seq": 45,
-   "t_ms": 1261,
+   "t_ms": 600,
    "doc_id": "DOC-0009",
    "etapa": "ingestao",
    "nivel": "WARNING",
@@ -3232,7 +3232,7 @@
   },
   {
    "seq": 46,
-   "t_ms": 2136,
+   "t_ms": 1023,
    "doc_id": "DOC-0008",
    "etapa": "extracao",
    "nivel": "INFO",
@@ -3240,7 +3240,7 @@
   },
   {
    "seq": 47,
-   "t_ms": 2139,
+   "t_ms": 1025,
    "doc_id": "DOC-0008",
    "etapa": "classificacao",
    "nivel": "INFO",
@@ -3248,7 +3248,7 @@
   },
   {
    "seq": 48,
-   "t_ms": 2144,
+   "t_ms": 1025,
    "doc_id": "DOC-0008",
    "etapa": "validacao",
    "nivel": "INFO",
@@ -3256,7 +3256,7 @@
   },
   {
    "seq": 49,
-   "t_ms": 2149,
+   "t_ms": 1027,
    "doc_id": "DOC-0008",
    "etapa": "arquivamento",
    "nivel": "INFO",
@@ -3264,15 +3264,15 @@
   },
   {
    "seq": 50,
-   "t_ms": 2151,
+   "t_ms": 1028,
    "doc_id": "DOC-0008",
    "etapa": "auditoria",
    "nivel": "INFO",
-   "mensagem": "Trilha completa · arquivado · 893 ms ponta a ponta"
+   "mensagem": "Trilha completa · arquivado · 429 ms ponta a ponta"
   },
   {
    "seq": 51,
-   "t_ms": 2153,
+   "t_ms": 1029,
    "doc_id": "DOC-0009",
    "etapa": "auditoria",
    "nivel": "INFO",
@@ -3280,15 +3280,15 @@
   },
   {
    "seq": 52,
-   "t_ms": 2155,
+   "t_ms": 1030,
    "doc_id": "DOC-0009",
    "etapa": "auditoria",
    "nivel": "INFO",
-   "mensagem": "Trilha completa · duplicado · 895 ms ponta a ponta"
+   "mensagem": "Trilha completa · duplicado · 430 ms ponta a ponta"
   },
   {
    "seq": 53,
-   "t_ms": 2158,
+   "t_ms": 1032,
    "doc_id": "DOC-0010",
    "etapa": "ingestao",
    "nivel": "INFO",
@@ -3296,15 +3296,15 @@
   },
   {
    "seq": 54,
-   "t_ms": 2167,
+   "t_ms": 1037,
    "doc_id": "DOC-0010",
    "etapa": "extracao",
    "nivel": "INFO",
-   "mensagem": "pdf-texto: 491 caracteres, leitura 99%"
+   "mensagem": "pdf-texto: 490 caracteres, leitura 99%"
   },
   {
    "seq": 55,
-   "t_ms": 2169,
+   "t_ms": 1038,
    "doc_id": "DOC-0010",
    "etapa": "classificacao",
    "nivel": "INFO",
@@ -3312,7 +3312,7 @@
   },
   {
    "seq": 56,
-   "t_ms": 2171,
+   "t_ms": 1039,
    "doc_id": "DOC-0010",
    "etapa": "validacao",
    "nivel": "WARNING",
@@ -3320,7 +3320,7 @@
   },
   {
    "seq": 57,
-   "t_ms": 2173,
+   "t_ms": 1040,
    "doc_id": "DOC-0010",
    "etapa": "revisao",
    "nivel": "WARNING",
@@ -3328,15 +3328,15 @@
   },
   {
    "seq": 58,
-   "t_ms": 2175,
+   "t_ms": 1041,
    "doc_id": "DOC-0010",
    "etapa": "auditoria",
    "nivel": "INFO",
-   "mensagem": "Trilha completa · revisao · 18 ms ponta a ponta"
+   "mensagem": "Trilha completa · revisao · 10 ms ponta a ponta"
   },
   {
    "seq": 59,
-   "t_ms": 2179,
+   "t_ms": 1043,
    "doc_id": "DOC-0011",
    "etapa": "ingestao",
    "nivel": "INFO",
@@ -3344,7 +3344,7 @@
   },
   {
    "seq": 60,
-   "t_ms": 2800,
+   "t_ms": 1420,
    "doc_id": "DOC-0011",
    "etapa": "extracao",
    "nivel": "INFO",
@@ -3352,7 +3352,7 @@
   },
   {
    "seq": 61,
-   "t_ms": 2804,
+   "t_ms": 1421,
    "doc_id": "DOC-0011",
    "etapa": "classificacao",
    "nivel": "INFO",
@@ -3360,7 +3360,7 @@
   },
   {
    "seq": 62,
-   "t_ms": 2806,
+   "t_ms": 1422,
    "doc_id": "DOC-0011",
    "etapa": "validacao",
    "nivel": "INFO",
@@ -3368,7 +3368,7 @@
   },
   {
    "seq": 63,
-   "t_ms": 2810,
+   "t_ms": 1424,
    "doc_id": "DOC-0011",
    "etapa": "arquivamento",
    "nivel": "INFO",
@@ -3376,15 +3376,15 @@
   },
   {
    "seq": 64,
-   "t_ms": 2811,
+   "t_ms": 1424,
    "doc_id": "DOC-0011",
    "etapa": "auditoria",
    "nivel": "INFO",
-   "mensagem": "Trilha completa · arquivado · 633 ms ponta a ponta"
+   "mensagem": "Trilha completa · arquivado · 383 ms ponta a ponta"
   },
   {
    "seq": 65,
-   "t_ms": 2817,
+   "t_ms": 1428,
    "doc_id": "DOC-0012",
    "etapa": "ingestao",
    "nivel": "INFO",
@@ -3392,15 +3392,15 @@
   },
   {
    "seq": 66,
-   "t_ms": 2822,
+   "t_ms": 1431,
    "doc_id": "DOC-0012",
    "etapa": "extracao",
    "nivel": "INFO",
-   "mensagem": "pdf-texto: 378 caracteres, leitura 99%"
+   "mensagem": "pdf-texto: 377 caracteres, leitura 99%"
   },
   {
    "seq": 67,
-   "t_ms": 2824,
+   "t_ms": 1432,
    "doc_id": "DOC-0012",
    "etapa": "classificacao",
    "nivel": "INFO",
@@ -3408,7 +3408,7 @@
   },
   {
    "seq": 68,
-   "t_ms": 2826,
+   "t_ms": 1433,
    "doc_id": "DOC-0012",
    "etapa": "validacao",
    "nivel": "INFO",
@@ -3416,7 +3416,7 @@
   },
   {
    "seq": 69,
-   "t_ms": 2829,
+   "t_ms": 1434,
    "doc_id": "DOC-0012",
    "etapa": "arquivamento",
    "nivel": "INFO",
@@ -3424,15 +3424,15 @@
   },
   {
    "seq": 70,
-   "t_ms": 2831,
+   "t_ms": 1435,
    "doc_id": "DOC-0012",
    "etapa": "auditoria",
    "nivel": "INFO",
-   "mensagem": "Trilha completa · arquivado · 15 ms ponta a ponta"
+   "mensagem": "Trilha completa · arquivado · 8 ms ponta a ponta"
   },
   {
    "seq": 71,
-   "t_ms": 2833,
+   "t_ms": 1436,
    "doc_id": "DOC-0013",
    "etapa": "ingestao",
    "nivel": "INFO",
@@ -3440,15 +3440,15 @@
   },
   {
    "seq": 72,
-   "t_ms": 2838,
+   "t_ms": 1439,
    "doc_id": "DOC-0013",
    "etapa": "extracao",
    "nivel": "INFO",
-   "mensagem": "pdf-texto: 474 caracteres, leitura 99%"
+   "mensagem": "pdf-texto: 473 caracteres, leitura 99%"
   },
   {
    "seq": 73,
-   "t_ms": 2839,
+   "t_ms": 1440,
    "doc_id": "DOC-0013",
    "etapa": "classificacao",
    "nivel": "INFO",
@@ -3456,7 +3456,7 @@
   },
   {
    "seq": 74,
-   "t_ms": 2841,
+   "t_ms": 1441,
    "doc_id": "DOC-0013",
    "etapa": "validacao",
    "nivel": "INFO",
@@ -3464,7 +3464,7 @@
   },
   {
    "seq": 75,
-   "t_ms": 2844,
+   "t_ms": 1443,
    "doc_id": "DOC-0013",
    "etapa": "arquivamento",
    "nivel": "INFO",
@@ -3472,15 +3472,15 @@
   },
   {
    "seq": 76,
-   "t_ms": 2845,
+   "t_ms": 1444,
    "doc_id": "DOC-0013",
    "etapa": "auditoria",
    "nivel": "INFO",
-   "mensagem": "Trilha completa · arquivado · 13 ms ponta a ponta"
+   "mensagem": "Trilha completa · arquivado · 8 ms ponta a ponta"
   },
   {
    "seq": 77,
-   "t_ms": 2847,
+   "t_ms": 1445,
    "doc_id": "DOC-0014",
    "etapa": "ingestao",
    "nivel": "INFO",
@@ -3488,7 +3488,7 @@
   },
   {
    "seq": 78,
-   "t_ms": 3170,
+   "t_ms": 1553,
    "doc_id": "DOC-0014",
    "etapa": "extracao",
    "nivel": "INFO",
@@ -3496,7 +3496,7 @@
   },
   {
    "seq": 79,
-   "t_ms": 3172,
+   "t_ms": 1554,
    "doc_id": "DOC-0014",
    "etapa": "classificacao",
    "nivel": "INFO",
@@ -3504,7 +3504,7 @@
   },
   {
    "seq": 80,
-   "t_ms": 3175,
+   "t_ms": 1555,
    "doc_id": "DOC-0014",
    "etapa": "validacao",
    "nivel": "WARNING",
@@ -3512,7 +3512,7 @@
   },
   {
    "seq": 81,
-   "t_ms": 3177,
+   "t_ms": 1556,
    "doc_id": "DOC-0014",
    "etapa": "revisao",
    "nivel": "WARNING",
@@ -3520,15 +3520,15 @@
   },
   {
    "seq": 82,
-   "t_ms": 3178,
+   "t_ms": 1556,
    "doc_id": "DOC-0014",
    "etapa": "auditoria",
    "nivel": "INFO",
-   "mensagem": "Trilha completa · revisao · 332 ms ponta a ponta"
+   "mensagem": "Trilha completa · revisao · 112 ms ponta a ponta"
   },
   {
    "seq": 83,
-   "t_ms": 3181,
+   "t_ms": 1558,
    "doc_id": "DOC-0015",
    "etapa": "ingestao",
    "nivel": "INFO",
@@ -3536,15 +3536,15 @@
   },
   {
    "seq": 84,
-   "t_ms": 3187,
+   "t_ms": 1561,
    "doc_id": "DOC-0015",
    "etapa": "extracao",
    "nivel": "INFO",
-   "mensagem": "pdf-texto: 360 caracteres, leitura 99%"
+   "mensagem": "pdf-texto: 359 caracteres, leitura 99%"
   },
   {
    "seq": 85,
-   "t_ms": 3189,
+   "t_ms": 1562,
    "doc_id": "DOC-0015",
    "etapa": "classificacao",
    "nivel": "INFO",
@@ -3552,7 +3552,7 @@
   },
   {
    "seq": 86,
-   "t_ms": 3191,
+   "t_ms": 1562,
    "doc_id": "DOC-0015",
    "etapa": "validacao",
    "nivel": "WARNING",
@@ -3560,7 +3560,7 @@
   },
   {
    "seq": 87,
-   "t_ms": 3193,
+   "t_ms": 1563,
    "doc_id": "DOC-0015",
    "etapa": "revisao",
    "nivel": "WARNING",
@@ -3568,15 +3568,15 @@
   },
   {
    "seq": 88,
-   "t_ms": 3194,
+   "t_ms": 1564,
    "doc_id": "DOC-0015",
    "etapa": "auditoria",
    "nivel": "INFO",
-   "mensagem": "Trilha completa · revisao · 14 ms ponta a ponta"
+   "mensagem": "Trilha completa · revisao · 7 ms ponta a ponta"
   },
   {
    "seq": 89,
-   "t_ms": 3197,
+   "t_ms": 1565,
    "doc_id": "DOC-0016",
    "etapa": "ingestao",
    "nivel": "INFO",
@@ -3584,15 +3584,15 @@
   },
   {
    "seq": 90,
-   "t_ms": 3204,
+   "t_ms": 1568,
    "doc_id": "DOC-0016",
    "etapa": "extracao",
    "nivel": "INFO",
-   "mensagem": "pdf-texto: 507 caracteres, leitura 99%"
+   "mensagem": "pdf-texto: 506 caracteres, leitura 99%"
   },
   {
    "seq": 91,
-   "t_ms": 3207,
+   "t_ms": 1569,
    "doc_id": "DOC-0016",
    "etapa": "classificacao",
    "nivel": "INFO",
@@ -3600,7 +3600,7 @@
   },
   {
    "seq": 92,
-   "t_ms": 3210,
+   "t_ms": 1570,
    "doc_id": "DOC-0016",
    "etapa": "validacao",
    "nivel": "INFO",
@@ -3608,7 +3608,7 @@
   },
   {
    "seq": 93,
-   "t_ms": 3215,
+   "t_ms": 1572,
    "doc_id": "DOC-0016",
    "etapa": "arquivamento",
    "nivel": "INFO",
@@ -3616,15 +3616,15 @@
   },
   {
    "seq": 94,
-   "t_ms": 3217,
+   "t_ms": 1573,
    "doc_id": "DOC-0016",
    "etapa": "auditoria",
    "nivel": "INFO",
-   "mensagem": "Trilha completa · arquivado · 21 ms ponta a ponta"
+   "mensagem": "Trilha completa · arquivado · 8 ms ponta a ponta"
   },
   {
    "seq": 95,
-   "t_ms": 3222,
+   "t_ms": 1574,
    "doc_id": "DOC-0000",
    "etapa": "alerta",
    "nivel": "WARNING",
@@ -3632,7 +3632,7 @@
   },
   {
    "seq": 96,
-   "t_ms": 3223,
+   "t_ms": 1575,
    "doc_id": null,
    "etapa": "monitor",
    "nivel": "WARNING",
