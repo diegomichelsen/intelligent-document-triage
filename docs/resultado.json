@@ -1,12 +1,12 @@
 {
  "meta": {
-  "gerado_em": "2026-12-10T01:14:17.603+00:00",
+  "gerado_em": "2026-12-11T04:01:21.060+00:00",
   "versao": "1.0.0",
   "ambiente": "github-actions",
   "modo_ia": "simulado",
   "ocr": "tesseract",
   "python": "3.12.16",
-  "duracao_ms": 2079,
+  "duracao_ms": 1543,
   "parametros": {
    "limiar_confianca": 0.8,
    "sla_revisao_horas": 24.0,
@@ -43,7 +43,7 @@
   "revisados": 0,
   "taxa_automacao": 0.667,
   "confianca_media": 0.725,
-  "tempo_medio_ms": 137,
+  "tempo_medio_ms": 100,
   "alertas": 1,
   "em_processamento": 0
  },
@@ -77,8 +77,8 @@
   {
    "etapa": "extracao",
    "execucoes": 15,
-   "ms_medio": 109,
-   "ms_total": 1639
+   "ms_medio": 90,
+   "ms_total": 1353
   },
   {
    "etapa": "classificacao",
@@ -98,15 +98,15 @@
   },
   {
    "etapa": "lote: canal drive",
-   "ms": 669
+   "ms": 539
   },
   {
    "etapa": "lote: canal email",
-   "ms": 1015
+   "ms": 789
   },
   {
    "etapa": "lote: canal erp",
-   "ms": 388
+   "ms": 178
   },
   {
    "etapa": "lote: monitor",
@@ -159,7 +159,7 @@
    "linha_do_tempo": [
     {
      "etapa": "alerta",
-     "t_ms": 2074,
+     "t_ms": 1507,
      "nivel": "WARNING"
     }
    ],
@@ -324,7 +324,7 @@
    "motivos": [],
    "destino": "juridico/contratos/2026/02/2026-02-10_contrato_ponte-alta-servicos-contabeis_CT-2026-014.pdf",
    "revisor": null,
-   "duracao_ms": 69,
+   "duracao_ms": 61,
    "linha_do_tempo": [
     {
      "etapa": "ingestao",
@@ -333,27 +333,27 @@
     },
     {
      "etapa": "extracao",
-     "t_ms": 62,
+     "t_ms": 54,
      "nivel": "INFO"
     },
     {
      "etapa": "classificacao",
-     "t_ms": 64,
+     "t_ms": 56,
      "nivel": "INFO"
     },
     {
      "etapa": "validacao",
-     "t_ms": 67,
+     "t_ms": 59,
      "nivel": "INFO"
     },
     {
      "etapa": "arquivamento",
-     "t_ms": 69,
+     "t_ms": 61,
      "nivel": "INFO"
     },
     {
      "etapa": "auditoria",
-     "t_ms": 70,
+     "t_ms": 62,
      "nivel": "INFO"
     }
    ],
@@ -521,36 +521,36 @@
    "motivos": [],
    "destino": "financeiro/notas-fiscais/2026/03/2026-03-05_nota_fiscal_nimbus-cloud-hosting_000123.pdf",
    "revisor": null,
-   "duracao_ms": 10,
+   "duracao_ms": 9,
    "linha_do_tempo": [
     {
      "etapa": "ingestao",
-     "t_ms": 71,
+     "t_ms": 63,
      "nivel": "INFO"
     },
     {
      "etapa": "extracao",
-     "t_ms": 75,
+     "t_ms": 67,
      "nivel": "INFO"
     },
     {
      "etapa": "classificacao",
-     "t_ms": 77,
+     "t_ms": 68,
      "nivel": "INFO"
     },
     {
      "etapa": "validacao",
-     "t_ms": 78,
+     "t_ms": 70,
      "nivel": "INFO"
     },
     {
      "etapa": "arquivamento",
-     "t_ms": 80,
+     "t_ms": 71,
      "nivel": "INFO"
     },
     {
      "etapa": "auditoria",
-     "t_ms": 81,
+     "t_ms": 72,
      "nivel": "INFO"
     }
    ],
@@ -718,36 +718,36 @@
    "motivos": [],
    "destino": "financeiro/notas-fiscais/2026/03/2026-03-18_nota_fiscal_lumen-marketing-digital_000877.jpg",
    "revisor": null,
-   "duracao_ms": 560,
+   "duracao_ms": 447,
    "linha_do_tempo": [
     {
      "etapa": "ingestao",
-     "t_ms": 83,
+     "t_ms": 74,
      "nivel": "INFO"
     },
     {
      "etapa": "extracao",
-     "t_ms": 618,
+     "t_ms": 514,
      "nivel": "INFO"
     },
     {
      "etapa": "classificacao",
-     "t_ms": 620,
+     "t_ms": 516,
      "nivel": "INFO"
     },
     {
      "etapa": "validacao",
-     "t_ms": 638,
+     "t_ms": 517,
      "nivel": "INFO"
     },
     {
      "etapa": "arquivamento",
-     "t_ms": 641,
+     "t_ms": 519,
      "nivel": "INFO"
     },
     {
      "etapa": "auditoria",
-     "t_ms": 642,
+     "t_ms": 520,
      "nivel": "INFO"
     }
    ],
@@ -915,36 +915,36 @@
    ],
    "destino": null,
    "revisor": null,
-   "duracao_ms": 12,
+   "duracao_ms": 8,
    "linha_do_tempo": [
     {
      "etapa": "ingestao",
-     "t_ms": 644,
+     "t_ms": 521,
      "nivel": "INFO"
     },
     {
      "etapa": "extracao",
-     "t_ms": 649,
+     "t_ms": 525,
      "nivel": "INFO"
     },
     {
      "etapa": "classificacao",
-     "t_ms": 650,
+     "t_ms": 526,
      "nivel": "INFO"
     },
     {
      "etapa": "validacao",
-     "t_ms": 653,
+     "t_ms": 527,
      "nivel": "WARNING"
     },
     {
      "etapa": "revisao",
-     "t_ms": 655,
+     "t_ms": 528,
      "nivel": "WARNING"
     },
     {
      "etapa": "auditoria",
-     "t_ms": 656,
+     "t_ms": 529,
      "nivel": "INFO"
     }
    ],
@@ -1114,36 +1114,36 @@
    ],
    "destino": null,
    "revisor": null,
-   "duracao_ms": 10,
+   "duracao_ms": 9,
    "linha_do_tempo": [
     {
      "etapa": "ingestao",
-     "t_ms": 658,
+     "t_ms": 531,
      "nivel": "INFO"
     },
     {
      "etapa": "extracao",
-     "t_ms": 663,
+     "t_ms": 534,
      "nivel": "INFO"
     },
     {
      "etapa": "classificacao",
-     "t_ms": 664,
+     "t_ms": 536,
      "nivel": "INFO"
     },
     {
      "etapa": "validacao",
-     "t_ms": 665,
+     "t_ms": 537,
      "nivel": "WARNING"
     },
     {
      "etapa": "revisao",
-     "t_ms": 667,
+     "t_ms": 538,
      "nivel": "WARNING"
     },
     {
      "etapa": "auditoria",
-     "t_ms": 668,
+     "t_ms": 539,
      "nivel": "INFO"
     }
    ],
@@ -1311,36 +1311,36 @@
    "motivos": [],
    "destino": "financeiro/notas-fiscais/2026/03/2026-03-11_nota_fiscal_vale-verde-logistica_000951.pdf",
    "revisor": null,
-   "duracao_ms": 14,
+   "duracao_ms": 10,
    "linha_do_tempo": [
     {
      "etapa": "ingestao",
-     "t_ms": 671,
+     "t_ms": 541,
      "nivel": "INFO"
     },
     {
      "etapa": "extracao",
-     "t_ms": 676,
+     "t_ms": 545,
      "nivel": "INFO"
     },
     {
      "etapa": "classificacao",
-     "t_ms": 678,
+     "t_ms": 546,
      "nivel": "INFO"
     },
     {
      "etapa": "validacao",
-     "t_ms": 680,
+     "t_ms": 547,
      "nivel": "INFO"
     },
     {
      "etapa": "arquivamento",
-     "t_ms": 682,
+     "t_ms": 549,
      "nivel": "INFO"
     },
     {
      "etapa": "auditoria",
-     "t_ms": 685,
+     "t_ms": 550,
      "nivel": "INFO"
     }
    ],
@@ -1488,36 +1488,36 @@
    "motivos": [],
    "destino": "financeiro/comprovantes/2026/03/2026-03-12_comprovante_pagamento_vale-verde-logistica_E2026031214Z9A7.pdf",
    "revisor": null,
-   "duracao_ms": 26,
+   "duracao_ms": 19,
    "linha_do_tempo": [
     {
      "etapa": "ingestao",
-     "t_ms": 672,
+     "t_ms": 542,
      "nivel": "INFO"
     },
     {
      "etapa": "extracao",
-     "t_ms": 689,
+     "t_ms": 554,
      "nivel": "INFO"
     },
     {
      "etapa": "classificacao",
-     "t_ms": 691,
+     "t_ms": 555,
      "nivel": "INFO"
     },
     {
      "etapa": "validacao",
-     "t_ms": 694,
+     "t_ms": 557,
      "nivel": "INFO"
     },
     {
      "etapa": "arquivamento",
-     "t_ms": 696,
+     "t_ms": 559,
      "nivel": "INFO"
     },
     {
      "etapa": "auditoria",
-     "t_ms": 698,
+     "t_ms": 559,
      "nivel": "INFO"
     }
    ],
@@ -1665,36 +1665,36 @@
    "motivos": [],
    "destino": "financeiro/comprovantes/2026/03/2026-03-15_comprovante_pagamento_nimbus-cloud-hosting_E2026031509kK2B4.jpg",
    "revisor": null,
-   "duracao_ms": 540,
+   "duracao_ms": 406,
    "linha_do_tempo": [
     {
      "etapa": "ingestao",
-     "t_ms": 701,
+     "t_ms": 561,
      "nivel": "INFO"
     },
     {
      "etapa": "extracao",
-     "t_ms": 1171,
+     "t_ms": 961,
      "nivel": "INFO"
     },
     {
      "etapa": "classificacao",
-     "t_ms": 1234,
+     "t_ms": 962,
      "nivel": "INFO"
     },
     {
      "etapa": "validacao",
-     "t_ms": 1236,
+     "t_ms": 963,
      "nivel": "INFO"
     },
     {
      "etapa": "arquivamento",
-     "t_ms": 1238,
+     "t_ms": 966,
      "nivel": "INFO"
     },
     {
      "etapa": "auditoria",
-     "t_ms": 1240,
+     "t_ms": 967,
      "nivel": "INFO"
     }
    ],
@@ -1729,21 +1729,21 @@
    "motivos": [],
    "destino": null,
    "revisor": null,
-   "duracao_ms": 541,
+   "duracao_ms": 407,
    "linha_do_tempo": [
     {
      "etapa": "ingestao",
-     "t_ms": 702,
+     "t_ms": 562,
      "nivel": "WARNING"
     },
     {
      "etapa": "auditoria",
-     "t_ms": 1242,
+     "t_ms": 968,
      "nivel": "INFO"
     },
     {
      "etapa": "auditoria",
-     "t_ms": 1243,
+     "t_ms": 969,
      "nivel": "INFO"
     }
    ],
@@ -1914,36 +1914,36 @@
    ],
    "destino": null,
    "revisor": null,
-   "duracao_ms": 10,
+   "duracao_ms": 9,
    "linha_do_tempo": [
     {
      "etapa": "ingestao",
-     "t_ms": 1244,
+     "t_ms": 971,
      "nivel": "INFO"
     },
     {
      "etapa": "extracao",
-     "t_ms": 1249,
+     "t_ms": 974,
      "nivel": "INFO"
     },
     {
      "etapa": "classificacao",
-     "t_ms": 1250,
+     "t_ms": 975,
      "nivel": "INFO"
     },
     {
      "etapa": "validacao",
-     "t_ms": 1252,
+     "t_ms": 977,
      "nivel": "WARNING"
     },
     {
      "etapa": "revisao",
-     "t_ms": 1253,
+     "t_ms": 978,
      "nivel": "WARNING"
     },
     {
      "etapa": "auditoria",
-     "t_ms": 1255,
+     "t_ms": 979,
      "nivel": "INFO"
     }
    ],
@@ -2063,36 +2063,36 @@
    "motivos": [],
    "destino": "restrito/documentos-pessoais/2019/05/2019-05-03_documento_pessoal_mariana-costa-albuquerque_rg.jpg",
    "revisor": null,
-   "duracao_ms": 428,
+   "duracao_ms": 347,
    "linha_do_tempo": [
     {
      "etapa": "ingestao",
-     "t_ms": 1257,
+     "t_ms": 981,
      "nivel": "INFO"
     },
     {
      "etapa": "extracao",
-     "t_ms": 1677,
+     "t_ms": 1320,
      "nivel": "INFO"
     },
     {
      "etapa": "classificacao",
-     "t_ms": 1679,
+     "t_ms": 1322,
      "nivel": "INFO"
     },
     {
      "etapa": "validacao",
-     "t_ms": 1680,
+     "t_ms": 1323,
      "nivel": "INFO"
     },
     {
      "etapa": "arquivamento",
-     "t_ms": 1683,
+     "t_ms": 1326,
      "nivel": "INFO"
     },
     {
      "etapa": "auditoria",
-     "t_ms": 1684,
+     "t_ms": 1327,
      "nivel": "INFO"
     }
    ],
@@ -2239,36 +2239,36 @@
    "motivos": [],
    "destino": "financeiro/comprovantes/2026/03/2026-03-10_comprovante_pagamento_ponte-alta-servicos-contabeis_E2026031011P3C8.pdf",
    "revisor": null,
-   "duracao_ms": 10,
+   "duracao_ms": 11,
    "linha_do_tempo": [
     {
      "etapa": "ingestao",
-     "t_ms": 1687,
+     "t_ms": 1330,
      "nivel": "INFO"
     },
     {
      "etapa": "extracao",
-     "t_ms": 1691,
+     "t_ms": 1335,
      "nivel": "INFO"
     },
     {
      "etapa": "classificacao",
-     "t_ms": 1692,
+     "t_ms": 1336,
      "nivel": "INFO"
     },
     {
      "etapa": "validacao",
-     "t_ms": 1693,
+     "t_ms": 1337,
      "nivel": "INFO"
     },
     {
      "etapa": "arquivamento",
-     "t_ms": 1696,
+     "t_ms": 1339,
      "nivel": "INFO"
     },
     {
      "etapa": "auditoria",
-     "t_ms": 1697,
+     "t_ms": 1341,
      "nivel": "INFO"
     }
    ],
@@ -2435,36 +2435,36 @@
    "motivos": [],
    "destino": "financeiro/notas-fiscais/2026/03/2026-03-27_nota_fiscal_casa-forte-engenharia_001207.pdf",
    "revisor": null,
-   "duracao_ms": 10,
+   "duracao_ms": 9,
    "linha_do_tempo": [
     {
      "etapa": "ingestao",
-     "t_ms": 1699,
+     "t_ms": 1342,
      "nivel": "INFO"
     },
     {
      "etapa": "extracao",
-     "t_ms": 1702,
+     "t_ms": 1346,
      "nivel": "INFO"
     },
     {
      "etapa": "classificacao",
-     "t_ms": 1704,
+     "t_ms": 1347,
      "nivel": "INFO"
     },
     {
      "etapa": "validacao",
-     "t_ms": 1705,
+     "t_ms": 1348,
      "nivel": "INFO"
     },
     {
      "etapa": "arquivamento",
-     "t_ms": 1707,
+     "t_ms": 1350,
      "nivel": "INFO"
     },
     {
      "etapa": "auditoria",
-     "t_ms": 1708,
+     "t_ms": 1351,
      "nivel": "INFO"
     }
    ],
@@ -2518,36 +2518,36 @@
    ],
    "destino": null,
    "revisor": null,
-   "duracao_ms": 341,
+   "duracao_ms": 115,
    "linha_do_tempo": [
     {
      "etapa": "ingestao",
-     "t_ms": 1710,
+     "t_ms": 1353,
      "nivel": "INFO"
     },
     {
      "etapa": "extracao",
-     "t_ms": 1840,
+     "t_ms": 1464,
      "nivel": "INFO"
     },
     {
      "etapa": "classificacao",
-     "t_ms": 1842,
+     "t_ms": 1465,
      "nivel": "INFO"
     },
     {
      "etapa": "validacao",
-     "t_ms": 1843,
+     "t_ms": 1466,
      "nivel": "WARNING"
     },
     {
      "etapa": "revisao",
-     "t_ms": 2049,
+     "t_ms": 1467,
      "nivel": "WARNING"
     },
     {
      "etapa": "auditoria",
-     "t_ms": 2050,
+     "t_ms": 1468,
      "nivel": "INFO"
     }
    ],
@@ -2600,36 +2600,36 @@
    ],
    "destino": null,
    "revisor": null,
-   "duracao_ms": 8,
+   "duracao_ms": 22,
    "linha_do_tempo": [
     {
      "etapa": "ingestao",
-     "t_ms": 2052,
+     "t_ms": 1470,
      "nivel": "INFO"
     },
     {
      "etapa": "extracao",
-     "t_ms": 2056,
+     "t_ms": 1473,
      "nivel": "INFO"
     },
     {
      "etapa": "classificacao",
-     "t_ms": 2057,
+     "t_ms": 1474,
      "nivel": "INFO"
     },
     {
      "etapa": "validacao",
-     "t_ms": 2058,
+     "t_ms": 1475,
      "nivel": "WARNING"
     },
     {
      "etapa": "revisao",
-     "t_ms": 2059,
+     "t_ms": 1476,
      "nivel": "WARNING"
     },
     {
      "etapa": "auditoria",
-     "t_ms": 2060,
+     "t_ms": 1491,
      "nivel": "INFO"
     }
    ],
@@ -2793,36 +2793,36 @@
    "motivos": [],
    "destino": "juridico/contratos/2026/03/2026-03-01_contrato_nimbus-cloud-hosting_CT-2026-022.pdf",
    "revisor": null,
-   "duracao_ms": 10,
+   "duracao_ms": 13,
    "linha_do_tempo": [
     {
      "etapa": "ingestao",
-     "t_ms": 2062,
+     "t_ms": 1495,
      "nivel": "INFO"
     },
     {
      "etapa": "extracao",
-     "t_ms": 2066,
+     "t_ms": 1499,
      "nivel": "INFO"
     },
     {
      "etapa": "classificacao",
-     "t_ms": 2067,
+     "t_ms": 1500,
      "nivel": "INFO"
     },
     {
      "etapa": "validacao",
-     "t_ms": 2068,
+     "t_ms": 1501,
      "nivel": "INFO"
     },
     {
      "etapa": "arquivamento",
-     "t_ms": 2071,
+     "t_ms": 1504,
      "nivel": "INFO"
     },
     {
      "etapa": "auditoria",
-     "t_ms": 2072,
+     "t_ms": 1505,
      "nivel": "INFO"
     }
    ],
@@ -2840,7 +2840,7 @@
  "alertas": [
   {
    "seq": 1,
-   "ts": "2026-12-10T01:14:17.599+00:00",
+   "ts": "2026-12-11T04:01:21.057+00:00",
    "tipo": "parado_fila",
    "doc_id": "DOC-0000",
    "mensagem": "DOC-0000 (contrato_locacao_galpao.pdf) parado na revisão há 26 h (SLA 24 h)",
@@ -2888,7 +2888,7 @@
   },
   {
    "seq": 3,
-   "t_ms": 62,
+   "t_ms": 54,
    "doc_id": "DOC-0001",
    "etapa": "extracao",
    "nivel": "INFO",
@@ -2896,7 +2896,7 @@
   },
   {
    "seq": 4,
-   "t_ms": 64,
+   "t_ms": 56,
    "doc_id": "DOC-0001",
    "etapa": "classificacao",
    "nivel": "INFO",
@@ -2904,7 +2904,7 @@
   },
   {
    "seq": 5,
-   "t_ms": 67,
+   "t_ms": 59,
    "doc_id": "DOC-0001",
    "etapa": "validacao",
    "nivel": "INFO",
@@ -2912,7 +2912,7 @@
   },
   {
    "seq": 6,
-   "t_ms": 69,
+   "t_ms": 61,
    "doc_id": "DOC-0001",
    "etapa": "arquivamento",
    "nivel": "INFO",
@@ -2920,15 +2920,15 @@
   },
   {
    "seq": 7,
-   "t_ms": 70,
+   "t_ms": 62,
    "doc_id": "DOC-0001",
    "etapa": "auditoria",
    "nivel": "INFO",
-   "mensagem": "Trilha completa · arquivado · 69 ms ponta a ponta"
+   "mensagem": "Trilha completa · arquivado · 61 ms ponta a ponta"
   },
   {
    "seq": 8,
-   "t_ms": 71,
+   "t_ms": 63,
    "doc_id": "DOC-0002",
    "etapa": "ingestao",
    "nivel": "INFO",
@@ -2936,7 +2936,7 @@
   },
   {
    "seq": 9,
-   "t_ms": 75,
+   "t_ms": 67,
    "doc_id": "DOC-0002",
    "etapa": "extracao",
    "nivel": "INFO",
@@ -2944,7 +2944,7 @@
   },
   {
    "seq": 10,
-   "t_ms": 77,
+   "t_ms": 68,
    "doc_id": "DOC-0002",
    "etapa": "classificacao",
    "nivel": "INFO",
@@ -2952,7 +2952,7 @@
   },
   {
    "seq": 11,
-   "t_ms": 78,
+   "t_ms": 70,
    "doc_id": "DOC-0002",
    "etapa": "validacao",
    "nivel": "INFO",
@@ -2960,7 +2960,7 @@
   },
   {
    "seq": 12,
-   "t_ms": 80,
+   "t_ms": 71,
    "doc_id": "DOC-0002",
    "etapa": "arquivamento",
    "nivel": "INFO",
@@ -2968,15 +2968,15 @@
   },
   {
    "seq": 13,
-   "t_ms": 81,
+   "t_ms": 72,
    "doc_id": "DOC-0002",
    "etapa": "auditoria",
    "nivel": "INFO",
-   "mensagem": "Trilha completa · arquivado · 10 ms ponta a ponta"
+   "mensagem": "Trilha completa · arquivado · 9 ms ponta a ponta"
   },
   {
    "seq": 14,
-   "t_ms": 83,
+   "t_ms": 74,
    "doc_id": "DOC-0003",
    "etapa": "ingestao",
    "nivel": "INFO",
@@ -2984,7 +2984,7 @@
   },
   {
    "seq": 15,
-   "t_ms": 618,
+   "t_ms": 514,
    "doc_id": "DOC-0003",
    "etapa": "extracao",
    "nivel": "INFO",
@@ -2992,7 +2992,7 @@
   },
   {
    "seq": 16,
-   "t_ms": 620,
+   "t_ms": 516,
    "doc_id": "DOC-0003",
    "etapa": "classificacao",
    "nivel": "INFO",
@@ -3000,7 +3000,7 @@
   },
   {
    "seq": 17,
-   "t_ms": 638,
+   "t_ms": 517,
    "doc_id": "DOC-0003",
    "etapa": "validacao",
    "nivel": "INFO",
@@ -3008,7 +3008,7 @@
   },
   {
    "seq": 18,
-   "t_ms": 641,
+   "t_ms": 519,
    "doc_id": "DOC-0003",
    "etapa": "arquivamento",
    "nivel": "INFO",
@@ -3016,15 +3016,15 @@
   },
   {
    "seq": 19,
-   "t_ms": 642,
+   "t_ms": 520,
    "doc_id": "DOC-0003",
    "etapa": "auditoria",
    "nivel": "INFO",
-   "mensagem": "Trilha completa · arquivado · 560 ms ponta a ponta"
+   "mensagem": "Trilha completa · arquivado · 447 ms ponta a ponta"
   },
   {
    "seq": 20,
-   "t_ms": 644,
+   "t_ms": 521,
    "doc_id": "DOC-0004",
    "etapa": "ingestao",
    "nivel": "INFO",
@@ -3032,7 +3032,7 @@
   },
   {
    "seq": 21,
-   "t_ms": 649,
+   "t_ms": 525,
    "doc_id": "DOC-0004",
    "etapa": "extracao",
    "nivel": "INFO",
@@ -3040,7 +3040,7 @@
   },
   {
    "seq": 22,
-   "t_ms": 650,
+   "t_ms": 526,
    "doc_id": "DOC-0004",
    "etapa": "classificacao",
    "nivel": "INFO",
@@ -3048,7 +3048,7 @@
   },
   {
    "seq": 23,
-   "t_ms": 653,
+   "t_ms": 527,
    "doc_id": "DOC-0004",
    "etapa": "validacao",
    "nivel": "WARNING",
@@ -3056,7 +3056,7 @@
   },
   {
    "seq": 24,
-   "t_ms": 655,
+   "t_ms": 528,
    "doc_id": "DOC-0004",
    "etapa": "revisao",
    "nivel": "WARNING",
@@ -3064,15 +3064,15 @@
   },
   {
    "seq": 25,
-   "t_ms": 656,
+   "t_ms": 529,
    "doc_id": "DOC-0004",
    "etapa": "auditoria",
    "nivel": "INFO",
-   "mensagem": "Trilha completa · revisao · 12 ms ponta a ponta"
+   "mensagem": "Trilha completa · revisao · 8 ms ponta a ponta"
   },
   {
    "seq": 26,
-   "t_ms": 658,
+   "t_ms": 531,
    "doc_id": "DOC-0005",
    "etapa": "ingestao",
    "nivel": "INFO",
@@ -3080,7 +3080,7 @@
   },
   {
    "seq": 27,
-   "t_ms": 663,
+   "t_ms": 534,
    "doc_id": "DOC-0005",
    "etapa": "extracao",
    "nivel": "INFO",
@@ -3088,7 +3088,7 @@
   },
   {
    "seq": 28,
-   "t_ms": 664,
+   "t_ms": 536,
    "doc_id": "DOC-0005",
    "etapa": "classificacao",
    "nivel": "INFO",
@@ -3096,7 +3096,7 @@
   },
   {
    "seq": 29,
-   "t_ms": 665,
+   "t_ms": 537,
    "doc_id": "DOC-0005",
    "etapa": "validacao",
    "nivel": "WARNING",
@@ -3104,7 +3104,7 @@
   },
   {
    "seq": 30,
-   "t_ms": 667,
+   "t_ms": 538,
    "doc_id": "DOC-0005",
    "etapa": "revisao",
    "nivel": "WARNING",
@@ -3112,15 +3112,15 @@
   },
   {
    "seq": 31,
-   "t_ms": 668,
+   "t_ms": 539,
    "doc_id": "DOC-0005",
    "etapa": "auditoria",
    "nivel": "INFO",
-   "mensagem": "Trilha completa · revisao · 10 ms ponta a ponta"
+   "mensagem": "Trilha completa · revisao · 9 ms ponta a ponta"
   },
   {
    "seq": 32,
-   "t_ms": 671,
+   "t_ms": 541,
    "doc_id": "DOC-0006",
    "etapa": "ingestao",
    "nivel": "INFO",
@@ -3128,7 +3128,7 @@
   },
   {
    "seq": 33,
-   "t_ms": 672,
+   "t_ms": 542,
    "doc_id": "DOC-0007",
    "etapa": "ingestao",
    "nivel": "INFO",
@@ -3136,7 +3136,7 @@
   },
   {
    "seq": 34,
-   "t_ms": 676,
+   "t_ms": 545,
    "doc_id": "DOC-0006",
    "etapa": "extracao",
    "nivel": "INFO",
@@ -3144,7 +3144,7 @@
   },
   {
    "seq": 35,
-   "t_ms": 678,
+   "t_ms": 546,
    "doc_id": "DOC-0006",
    "etapa": "classificacao",
    "nivel": "INFO",
@@ -3152,7 +3152,7 @@
   },
   {
    "seq": 36,
-   "t_ms": 680,
+   "t_ms": 547,
    "doc_id": "DOC-0006",
    "etapa": "validacao",
    "nivel": "INFO",
@@ -3160,7 +3160,7 @@
   },
   {
    "seq": 37,
-   "t_ms": 682,
+   "t_ms": 549,
    "doc_id": "DOC-0006",
    "etapa": "arquivamento",
    "nivel": "INFO",
@@ -3168,15 +3168,15 @@
   },
   {
    "seq": 38,
-   "t_ms": 685,
+   "t_ms": 550,
    "doc_id": "DOC-0006",
    "etapa": "auditoria",
    "nivel": "INFO",
-   "mensagem": "Trilha completa · arquivado · 14 ms ponta a ponta"
+   "mensagem": "Trilha completa · arquivado · 10 ms ponta a ponta"
   },
   {
    "seq": 39,
-   "t_ms": 689,
+   "t_ms": 554,
    "doc_id": "DOC-0007",
    "etapa": "extracao",
    "nivel": "INFO",
@@ -3184,7 +3184,7 @@
   },
   {
    "seq": 40,
-   "t_ms": 691,
+   "t_ms": 555,
    "doc_id": "DOC-0007",
    "etapa": "classificacao",
    "nivel": "INFO",
@@ -3192,7 +3192,7 @@
   },
   {
    "seq": 41,
-   "t_ms": 694,
+   "t_ms": 557,
    "doc_id": "DOC-0007",
    "etapa": "validacao",
    "nivel": "INFO",
@@ -3200,7 +3200,7 @@
   },
   {
    "seq": 42,
-   "t_ms": 696,
+   "t_ms": 559,
    "doc_id": "DOC-0007",
    "etapa": "arquivamento",
    "nivel": "INFO",
@@ -3208,15 +3208,15 @@
   },
   {
    "seq": 43,
-   "t_ms": 698,
+   "t_ms": 559,
    "doc_id": "DOC-0007",
    "etapa": "auditoria",
    "nivel": "INFO",
-   "mensagem": "Trilha completa · arquivado · 26 ms ponta a ponta"
+   "mensagem": "Trilha completa · arquivado · 19 ms ponta a ponta"
   },
   {
    "seq": 44,
-   "t_ms": 701,
+   "t_ms": 561,
    "doc_id": "DOC-0008",
    "etapa": "ingestao",
    "nivel": "INFO",
@@ -3224,7 +3224,7 @@
   },
   {
    "seq": 45,
-   "t_ms": 702,
+   "t_ms": 562,
    "doc_id": "DOC-0009",
    "etapa": "ingestao",
    "nivel": "WARNING",
@@ -3232,7 +3232,7 @@
   },
   {
    "seq": 46,
-   "t_ms": 1171,
+   "t_ms": 961,
    "doc_id": "DOC-0008",
    "etapa": "extracao",
    "nivel": "INFO",
@@ -3240,7 +3240,7 @@
   },
   {
    "seq": 47,
-   "t_ms": 1234,
+   "t_ms": 962,
    "doc_id": "DOC-0008",
    "etapa": "classificacao",
    "nivel": "INFO",
@@ -3248,7 +3248,7 @@
   },
   {
    "seq": 48,
-   "t_ms": 1236,
+   "t_ms": 963,
    "doc_id": "DOC-0008",
    "etapa": "validacao",
    "nivel": "INFO",
@@ -3256,7 +3256,7 @@
   },
   {
    "seq": 49,
-   "t_ms": 1238,
+   "t_ms": 966,
    "doc_id": "DOC-0008",
    "etapa": "arquivamento",
    "nivel": "INFO",
@@ -3264,15 +3264,15 @@
   },
   {
    "seq": 50,
-   "t_ms": 1240,
+   "t_ms": 967,
    "doc_id": "DOC-0008",
    "etapa": "auditoria",
    "nivel": "INFO",
-   "mensagem": "Trilha completa · arquivado · 540 ms ponta a ponta"
+   "mensagem": "Trilha completa · arquivado · 406 ms ponta a ponta"
   },
   {
    "seq": 51,
-   "t_ms": 1242,
+   "t_ms": 968,
    "doc_id": "DOC-0009",
    "etapa": "auditoria",
    "nivel": "INFO",
@@ -3280,15 +3280,15 @@
   },
   {
    "seq": 52,
-   "t_ms": 1243,
+   "t_ms": 969,
    "doc_id": "DOC-0009",
    "etapa": "auditoria",
    "nivel": "INFO",
-   "mensagem": "Trilha completa · duplicado · 541 ms ponta a ponta"
+   "mensagem": "Trilha completa · duplicado · 407 ms ponta a ponta"
   },
   {
    "seq": 53,
-   "t_ms": 1244,
+   "t_ms": 971,
    "doc_id": "DOC-0010",
    "etapa": "ingestao",
    "nivel": "INFO",
@@ -3296,7 +3296,7 @@
   },
   {
    "seq": 54,
-   "t_ms": 1249,
+   "t_ms": 974,
    "doc_id": "DOC-0010",
    "etapa": "extracao",
    "nivel": "INFO",
@@ -3304,7 +3304,7 @@
   },
   {
    "seq": 55,
-   "t_ms": 1250,
+   "t_ms": 975,
    "doc_id": "DOC-0010",
    "etapa": "classificacao",
    "nivel": "INFO",
@@ -3312,7 +3312,7 @@
   },
   {
    "seq": 56,
-   "t_ms": 1252,
+   "t_ms": 977,
    "doc_id": "DOC-0010",
    "etapa": "validacao",
    "nivel": "WARNING",
@@ -3320,7 +3320,7 @@
   },
   {
    "seq": 57,
-   "t_ms": 1253,
+   "t_ms": 978,
    "doc_id": "DOC-0010",
    "etapa": "revisao",
    "nivel": "WARNING",
@@ -3328,15 +3328,15 @@
   },
   {
    "seq": 58,
-   "t_ms": 1255,
+   "t_ms": 979,
    "doc_id": "DOC-0010",
    "etapa": "auditoria",
    "nivel": "INFO",
-   "mensagem": "Trilha completa · revisao · 10 ms ponta a ponta"
+   "mensagem": "Trilha completa · revisao · 9 ms ponta a ponta"
   },
   {
    "seq": 59,
-   "t_ms": 1257,
+   "t_ms": 981,
    "doc_id": "DOC-0011",
    "etapa": "ingestao",
    "nivel": "INFO",
@@ -3344,7 +3344,7 @@
   },
   {
    "seq": 60,
-   "t_ms": 1677,
+   "t_ms": 1320,
    "doc_id": "DOC-0011",
    "etapa": "extracao",
    "nivel": "INFO",
@@ -3352,7 +3352,7 @@
   },
   {
    "seq": 61,
-   "t_ms": 1679,
+   "t_ms": 1322,
    "doc_id": "DOC-0011",
    "etapa": "classificacao",
    "nivel": "INFO",
@@ -3360,7 +3360,7 @@
   },
   {
    "seq": 62,
-   "t_ms": 1680,
+   "t_ms": 1323,
    "doc_id": "DOC-0011",
    "etapa": "validacao",
    "nivel": "INFO",
@@ -3368,7 +3368,7 @@
   },
   {
    "seq": 63,
-   "t_ms": 1683,
+   "t_ms": 1326,
    "doc_id": "DOC-0011",
    "etapa": "arquivamento",
    "nivel": "INFO",
@@ -3376,15 +3376,15 @@
   },
   {
    "seq": 64,
-   "t_ms": 1684,
+   "t_ms": 1327,
    "doc_id": "DOC-0011",
    "etapa": "auditoria",
    "nivel": "INFO",
-   "mensagem": "Trilha completa · arquivado · 428 ms ponta a ponta"
+   "mensagem": "Trilha completa · arquivado · 347 ms ponta a ponta"
   },
   {
    "seq": 65,
-   "t_ms": 1687,
+   "t_ms": 1330,
    "doc_id": "DOC-0012",
    "etapa": "ingestao",
    "nivel": "INFO",
@@ -3392,7 +3392,7 @@
   },
   {
    "seq": 66,
-   "t_ms": 1691,
+   "t_ms": 1335,
    "doc_id": "DOC-0012",
    "etapa": "extracao",
    "nivel": "INFO",
@@ -3400,7 +3400,7 @@
   },
   {
    "seq": 67,
-   "t_ms": 1692,
+   "t_ms": 1336,
    "doc_id": "DOC-0012",
    "etapa": "classificacao",
    "nivel": "INFO",
@@ -3408,7 +3408,7 @@
   },
   {
    "seq": 68,
-   "t_ms": 1693,
+   "t_ms": 1337,
    "doc_id": "DOC-0012",
    "etapa": "validacao",
    "nivel": "INFO",
@@ -3416,7 +3416,7 @@
   },
   {
    "seq": 69,
-   "t_ms": 1696,
+   "t_ms": 1339,
    "doc_id": "DOC-0012",
    "etapa": "arquivamento",
    "nivel": "INFO",
@@ -3424,15 +3424,15 @@
   },
   {
    "seq": 70,
-   "t_ms": 1697,
+   "t_ms": 1341,
    "doc_id": "DOC-0012",
    "etapa": "auditoria",
    "nivel": "INFO",
-   "mensagem": "Trilha completa · arquivado · 10 ms ponta a ponta"
+   "mensagem": "Trilha completa · arquivado · 11 ms ponta a ponta"
   },
   {
    "seq": 71,
-   "t_ms": 1699,
+   "t_ms": 1342,
    "doc_id": "DOC-0013",
    "etapa": "ingestao",
    "nivel": "INFO",
@@ -3440,7 +3440,7 @@
   },
   {
    "seq": 72,
-   "t_ms": 1702,
+   "t_ms": 1346,
    "doc_id": "DOC-0013",
    "etapa": "extracao",
    "nivel": "INFO",
@@ -3448,7 +3448,7 @@
   },
   {
    "seq": 73,
-   "t_ms": 1704,
+   "t_ms": 1347,
    "doc_id": "DOC-0013",
    "etapa": "classificacao",
    "nivel": "INFO",
@@ -3456,7 +3456,7 @@
   },
   {
    "seq": 74,
-   "t_ms": 1705,
+   "t_ms": 1348,
    "doc_id": "DOC-0013",
    "etapa": "validacao",
    "nivel": "INFO",
@@ -3464,7 +3464,7 @@
   },
   {
    "seq": 75,
-   "t_ms": 1707,
+   "t_ms": 1350,
    "doc_id": "DOC-0013",
    "etapa": "arquivamento",
    "nivel": "INFO",
@@ -3472,15 +3472,15 @@
   },
   {
    "seq": 76,
-   "t_ms": 1708,
+   "t_ms": 1351,
    "doc_id": "DOC-0013",
    "etapa": "auditoria",
    "nivel": "INFO",
-   "mensagem": "Trilha completa · arquivado · 10 ms ponta a ponta"
+   "mensagem": "Trilha completa · arquivado · 9 ms ponta a ponta"
   },
   {
    "seq": 77,
-   "t_ms": 1710,
+   "t_ms": 1353,
    "doc_id": "DOC-0014",
    "etapa": "ingestao",
    "nivel": "INFO",
@@ -3488,7 +3488,7 @@
   },
   {
    "seq": 78,
-   "t_ms": 1840,
+   "t_ms": 1464,
    "doc_id": "DOC-0014",
    "etapa": "extracao",
    "nivel": "INFO",
@@ -3496,7 +3496,7 @@
   },
   {
    "seq": 79,
-   "t_ms": 1842,
+   "t_ms": 1465,
    "doc_id": "DOC-0014",
    "etapa": "classificacao",
    "nivel": "INFO",
@@ -3504,7 +3504,7 @@
   },
   {
    "seq": 80,
-   "t_ms": 1843,
+   "t_ms": 1466,
    "doc_id": "DOC-0014",
    "etapa": "validacao",
    "nivel": "WARNING",
@@ -3512,7 +3512,7 @@
   },
   {
    "seq": 81,
-   "t_ms": 2049,
+   "t_ms": 1467,
    "doc_id": "DOC-0014",
    "etapa": "revisao",
    "nivel": "WARNING",
@@ -3520,15 +3520,15 @@
   },
   {
    "seq": 82,
-   "t_ms": 2050,
+   "t_ms": 1468,
    "doc_id": "DOC-0014",
    "etapa": "auditoria",
    "nivel": "INFO",
-   "mensagem": "Trilha completa · revisao · 341 ms ponta a ponta"
+   "mensagem": "Trilha completa · revisao · 115 ms ponta a ponta"
   },
   {
    "seq": 83,
-   "t_ms": 2052,
+   "t_ms": 1470,
    "doc_id": "DOC-0015",
    "etapa": "ingestao",
    "nivel": "INFO",
@@ -3536,7 +3536,7 @@
   },
   {
    "seq": 84,
-   "t_ms": 2056,
+   "t_ms": 1473,
    "doc_id": "DOC-0015",
    "etapa": "extracao",
    "nivel": "INFO",
@@ -3544,7 +3544,7 @@
   },
   {
    "seq": 85,
-   "t_ms": 2057,
+   "t_ms": 1474,
    "doc_id": "DOC-0015",
    "etapa": "classificacao",
    "nivel": "INFO",
@@ -3552,7 +3552,7 @@
   },
   {
    "seq": 86,
-   "t_ms": 2058,
+   "t_ms": 1475,
    "doc_id": "DOC-0015",
    "etapa": "validacao",
    "nivel": "WARNING",
@@ -3560,7 +3560,7 @@
   },
   {
    "seq": 87,
-   "t_ms": 2059,
+   "t_ms": 1476,
    "doc_id": "DOC-0015",
    "etapa": "revisao",
    "nivel": "WARNING",
@@ -3568,15 +3568,15 @@
   },
   {
    "seq": 88,
-   "t_ms": 2060,
+   "t_ms": 1491,
    "doc_id": "DOC-0015",
    "etapa": "auditoria",
    "nivel": "INFO",
-   "mensagem": "Trilha completa · revisao · 8 ms ponta a ponta"
+   "mensagem": "Trilha completa · revisao · 22 ms ponta a ponta"
   },
   {
    "seq": 89,
-   "t_ms": 2062,
+   "t_ms": 1495,
    "doc_id": "DOC-0016",
    "etapa": "ingestao",
    "nivel": "INFO",
@@ -3584,7 +3584,7 @@
   },
   {
    "seq": 90,
-   "t_ms": 2066,
+   "t_ms": 1499,
    "doc_id": "DOC-0016",
    "etapa": "extracao",
    "nivel": "INFO",
@@ -3592,7 +3592,7 @@
   },
   {
    "seq": 91,
-   "t_ms": 2067,
+   "t_ms": 1500,
    "doc_id": "DOC-0016",
    "etapa": "classificacao",
    "nivel": "INFO",
@@ -3600,7 +3600,7 @@
   },
   {
    "seq": 92,
-   "t_ms": 2068,
+   "t_ms": 1501,
    "doc_id": "DOC-0016",
    "etapa": "validacao",
    "nivel": "INFO",
@@ -3608,7 +3608,7 @@
   },
   {
    "seq": 93,
-   "t_ms": 2071,
+   "t_ms": 1504,
    "doc_id": "DOC-0016",
    "etapa": "arquivamento",
    "nivel": "INFO",
@@ -3616,15 +3616,15 @@
   },
   {
    "seq": 94,
-   "t_ms": 2072,
+   "t_ms": 1505,
    "doc_id": "DOC-0016",
    "etapa": "auditoria",
    "nivel": "INFO",
-   "mensagem": "Trilha completa · arquivado · 10 ms ponta a ponta"
+   "mensagem": "Trilha completa · arquivado · 13 ms ponta a ponta"
   },
   {
    "seq": 95,
-   "t_ms": 2074,
+   "t_ms": 1507,
    "doc_id": "DOC-0000",
    "etapa": "alerta",
    "nivel": "WARNING",
@@ -3632,7 +3632,7 @@
   },
   {
    "seq": 96,
-   "t_ms": 2074,
+   "t_ms": 1507,
    "doc_id": null,
    "etapa": "monitor",
    "nivel": "WARNING",
