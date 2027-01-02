@@ -4,7 +4,7 @@
 
 [![Triagem de documentos](https://github.com/diegomichelsen/intelligent-document-triage/actions/workflows/triagem.yml/badge.svg)](https://github.com/diegomichelsen/intelligent-document-triage/actions/workflows/triagem.yml)
 [![Testes](https://github.com/diegomichelsen/intelligent-document-triage/actions/workflows/testes.yml/badge.svg)](https://github.com/diegomichelsen/intelligent-document-triage/actions/workflows/testes.yml)
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
 ![Testes](https://img.shields.io/badge/testes-33%20passando-brightgreen)
 ![n8n](https://img.shields.io/badge/n8n-orquestração-EA4B71?logo=n8n&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-compose-2496ED?logo=docker&logoColor=white)
@@ -92,6 +92,7 @@ O painel fica em `docs/index.html` e funciona offline. Para subir a API com o n8
 | [Regras e resultados](docs/regras.md) | regras de negócio, critérios e resultados completos |
 | [Operação](docs/operacao.md) | instalação, configuração, publicação e caminho até a produção |
 | [Contexto](docs/contexto.md) | o problema em detalhe e a visão geral (PT e EN) |
+| [Segurança](SECURITY.md) | como avisar uma falha e o que protege o projeto |
 | [Como contribuir](CONTRIBUTING.md) | ambiente, verificações e padrão de commits |
 | [Changelog](CHANGELOG.md) | histórico de mudanças |
 

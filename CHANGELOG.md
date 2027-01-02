@@ -4,6 +4,19 @@ Mudanças relevantes deste projeto. O formato segue o [Keep a Changelog](https:/
 
 ## Não lançado
 
+### Adicionado
+
+- Política de segurança em `SECURITY.md`, atualizações pelo Dependabot e regra pronta para proteger a `main` em `.github/rulesets/main.json` (2027-01-02).
+
+### Alterado
+
+- Actions do GitHub atualizadas para as versões atuais (2027-01-02).
+- A API no Docker roda sem root e as portas só abrem na própria máquina (2027-01-02).
+
+### Segurança
+
+- Python mínimo passa a ser 3.11: o 3.10 saiu de suporte e ficaria preso ao Pillow 12.3.0, que tem falhas conhecidas (2027-01-02).
+
 ## [1.0.0] - 2027-01-02
 
 ### Adicionado
