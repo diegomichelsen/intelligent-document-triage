@@ -5,7 +5,7 @@
 [![Triagem de documentos](https://github.com/diegomichelsen/intelligent-document-triage/actions/workflows/triagem.yml/badge.svg)](https://github.com/diegomichelsen/intelligent-document-triage/actions/workflows/triagem.yml)
 [![Testes](https://github.com/diegomichelsen/intelligent-document-triage/actions/workflows/testes.yml/badge.svg)](https://github.com/diegomichelsen/intelligent-document-triage/actions/workflows/testes.yml)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
-![Testes](https://img.shields.io/badge/testes-30%20passando-brightgreen)
+![Testes](https://img.shields.io/badge/testes-33%20passando-brightgreen)
 ![n8n](https://img.shields.io/badge/n8n-orquestração-EA4B71?logo=n8n&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-compose-2496ED?logo=docker&logoColor=white)
 ![Licença](https://img.shields.io/badge/licença-MIT-blue)
@@ -43,7 +43,7 @@ Lote fictício com 16 arquivos recebidos, no modo simulado:
 | Arquivados automaticamente | **10 de 15** (67%) |
 | Acerto contra o gabarito plantado | **15 de 15** |
 | Duplicados barrados | **1** |
-| Testes automatizados | **30** |
+| Testes automatizados | **33** |
 
 Tabela completa em [docs/regras.md](docs/regras.md).
 
