@@ -1,23 +1,32 @@
-# Intelligent Document Triage
+# 📄 Triagem inteligente de documentos
 
 **Triagem de documentos com OCR e IA que arquiva sozinha o que é seguro e manda o resto para revisão, com o motivo.**
 
-[![CI](https://github.com/diegomichelsen/intelligent-document-triage/actions/workflows/testes.yml/badge.svg?branch=main)](https://github.com/diegomichelsen/intelligent-document-triage/actions/workflows/testes.yml)
-[![Triagem diária](https://github.com/diegomichelsen/intelligent-document-triage/actions/workflows/triagem.yml/badge.svg?branch=main)](https://github.com/diegomichelsen/intelligent-document-triage/actions/workflows/triagem.yml)
-![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
-[![Licença MIT](https://img.shields.io/badge/licença-MIT-blue)](LICENSE)
+[![Triagem de documentos](https://github.com/diegomichelsen/intelligent-document-triage/actions/workflows/triagem.yml/badge.svg)](https://github.com/diegomichelsen/intelligent-document-triage/actions/workflows/triagem.yml)
+[![Testes](https://github.com/diegomichelsen/intelligent-document-triage/actions/workflows/testes.yml/badge.svg)](https://github.com/diegomichelsen/intelligent-document-triage/actions/workflows/testes.yml)
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![Testes](https://img.shields.io/badge/testes-30%20passando-brightgreen)
+![n8n](https://img.shields.io/badge/n8n-orquestração-EA4B71?logo=n8n&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-compose-2496ED?logo=docker&logoColor=white)
+![Licença](https://img.shields.io/badge/licença-MIT-blue)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![Claude](https://img.shields.io/badge/Claude-D97757?logo=claude&logoColor=white)
+![RAG](https://img.shields.io/badge/RAG-0F766E)
+![OCR Tesseract](https://img.shields.io/badge/OCR%20Tesseract-5C6BC0)
+![Humano no circuito](https://img.shields.io/badge/Humano%20no%20circuito-5A4FCF)
+![LGPD](https://img.shields.io/badge/LGPD-37474F)
 
-**[Demo ao vivo](https://diegomichelsen.github.io/intelligent-document-triage/)** · [Arquitetura](docs/arquitetura.md) · [Regras e resultados](docs/regras.md) · [Operação](docs/operacao.md)
+👉 **[Demo ao vivo](https://diegomichelsen.github.io/intelligent-document-triage/)** · [Arquitetura](docs/arquitetura.md) · [Regras e resultados](docs/regras.md) · [Operação](docs/operacao.md)
 
 ![Demonstração: Simulador disparando os webhooks, n8n executando o fluxo e o painel com o resultado](docs/demo.gif)
 
 > **EN** · Document triage orchestrated by n8n: multi-channel intake, hash deduplication, OCR, RAG-grounded classification, field-level validation and a human review queue with an audit trail. All demo data is fictional.
 
-## Problema
+## 🔎 Problema
 
 Notas fiscais, contratos e comprovantes chegam por canais diferentes. Alguém abre um por um, confere CNPJ, datas e valores, renomeia e move. É lento, gera duplicidade e expõe dados pessoais.
 
-## Solução
+## 💡 Solução
 
 - **Três canais, um fluxo:** Drive, e-mail e ERP, com duplicados barrados por hash.
 - **Leitura de PDF e imagem:** texto nativo ou OCR, com confiança por campo.
@@ -25,7 +34,7 @@ Notas fiscais, contratos e comprovantes chegam por canais diferentes. Alguém ab
 - **Revisão humana com motivo:** só o que precisa de julgamento chega à pessoa.
 - **LGPD:** documento pessoal vai para pasta restrita, com CPF mascarado.
 
-## Resultados
+## 📊 Resultados
 
 Lote fictício com 16 arquivos recebidos, no modo simulado:
 
@@ -38,7 +47,7 @@ Lote fictício com 16 arquivos recebidos, no modo simulado:
 
 Tabela completa em [docs/regras.md](docs/regras.md).
 
-## Arquitetura
+## 🏗️ Arquitetura
 
 ```mermaid
 flowchart LR
@@ -62,7 +71,7 @@ flowchart LR
 
 Camadas, arquivos e decisões de qualidade em [docs/arquitetura.md](docs/arquitetura.md).
 
-## Como rodar
+## 🚀 Como rodar
 
 ```bash
 git clone https://github.com/diegomichelsen/intelligent-document-triage.git
@@ -75,7 +84,7 @@ pytest                      # testes
 
 O painel fica em `docs/index.html` e funciona offline. Para subir a API com o n8n, use `docker compose up --build`. Configuração e publicação em [docs/operacao.md](docs/operacao.md).
 
-## Documentação
+## 📚 Documentação
 
 | Documento | Conteúdo |
 |---|---|
@@ -83,7 +92,7 @@ O painel fica em `docs/index.html` e funciona offline. Para subir a API com o n8
 | [Regras e resultados](docs/regras.md) | regras de negócio, critérios e resultados completos |
 | [Operação](docs/operacao.md) | instalação, configuração, publicação e caminho até a produção |
 
-## Roadmap
+## 🗺️ Roadmap
 
 - [x] 3 canais por webhook com normalização e idempotência por hash
 - [x] Extração de PDF e OCR com confiança
@@ -97,7 +106,7 @@ O painel fica em `docs/index.html` e funciona offline. Para subir a API com o n8
 - [ ] Aprendizado com as correções da revisão (exemplos few-shot por tipo)
 - [ ] PostgreSQL e n8n em modo fila
 
-## Licença e autor
+## 👤 Licença e autor
 
 Distribuído sob a licença [MIT](LICENSE). Empresas, CNPJs, CPF e valores são fictícios.
 
