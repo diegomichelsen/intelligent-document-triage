@@ -60,15 +60,15 @@ flowchart LR
 │   ├── base_conhecimento/    # tipos de documento e regras da empresa (RAG)
 │   └── gabarito.json         # tipo e decisão esperados por documento
 ├── docs/                     # GitHub Pages: index.html (simulador) · resultado.json · demo.gif
-├── scripts/                  # gerar_workflows.py · gravar_gif.py · gravar_gif.sh
+├── scripts/                  # gerar_workflows.py · gravar_gif.py · gravar_gif.sh · notas_release.py
 ├── tests/test_triagem.py
 ├── docker-compose.yml · Dockerfile · .env.example
-└── .github/workflows/        # testes.yml (push/PR) · triagem.yml (diária)
+└── .github/workflows/        # testes.yml (push/PR) · triagem.yml (diária) · release.yml (versão nova)
 ```
 
 ## Qualidade e confiabilidade
 
-- **30 testes** (pytest): CNPJ/CPF, soma dos itens, vigência, data futura, campo obrigatório, penalidade de confiança, cada regra de decisão, normalização dos 3 canais, eventos inválidos, replay idempotente, anexo base64, bloqueio de path traversal, PDF e OCR, RAG + classificador por tipo, tolerância a erros de OCR, nome padrão, **pipeline acertando 15/15 do gabarito**, LGPD (CPF mascarado), revisão humana (aprovar/corrigir/rejeitar), monitor sem alerta repetido, **API encadeada exatamente como o n8n chama** e **workflows do n8n apontando para rotas que existem**.
+- **33 testes** (pytest): CNPJ/CPF, soma dos itens, vigência, data futura, campo obrigatório, penalidade de confiança, cada regra de decisão, normalização dos 3 canais, eventos inválidos, replay idempotente, anexo base64, bloqueio de path traversal, PDF e OCR, RAG + classificador por tipo, tolerância a erros de OCR, nome padrão, **pipeline acertando 15/15 do gabarito**, LGPD (CPF mascarado), revisão humana (aprovar/corrigir/rejeitar), monitor sem alerta repetido, **API encadeada exatamente como o n8n chama** e **workflows do n8n apontando para rotas que existem**.
 - **CI antes de tudo**: lint (ruff) + testes em todo push/PR; a execução diária só roda depois dos testes.
 - **Testado com Docker**: `docker compose up` sobe API e n8n, importa e publica os 3 workflows; os 14 eventos disparados pelo simulador viram 14 execuções com sucesso no n8n e o lote manual roda no canvas com o mesmo resultado do Python.
 - **Validação de entrada**: payload de webhook fora do contrato do canal é rejeitado (422) e logado.

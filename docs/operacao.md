@@ -39,7 +39,7 @@ python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\a
 pip install -r requirements-dev.txt                         # OCR: instale também o tesseract-ocr (+ por)
 python -m src.gerar_dados                               # opcional: os dados já estão no repositório
 python -m src.triagem                                   # processa o lote e atualiza docs/
-pytest                                                  # 30 testes
+pytest                                                  # 33 testes
 uvicorn src.api.main:app --port 8000                    # simulador em http://localhost:8000 (sem n8n processa direto na API)
 ```
 
@@ -63,9 +63,9 @@ Abra `docs/index.html` com duplo clique para ver o painel offline (os dados est�
 
 ## Publicação
 
-1. **Settings → Pages**: *Deploy from a branch*, branch `main`, pasta `/docs`.
-2. **Settings → Actions → General → Workflow permissions**: *Read and write permissions*.
-3. **Actions → Triagem de documentos → Run workflow** (depois roda todo dia às 08:00 de Brasília).
+1. **Settings → Pages**: Source **GitHub Actions**.
+2. **Actions → Triagem de documentos → Run workflow** (depois roda a cada merge na `main` e todo dia às 08:00 de Brasília).
+3. O resultado da rotina vai direto para o painel publicado. Os arquivos em `docs/` são o retrato usado offline e no Docker.
 4. Opcional: segredos `ANTHROPIC_API_KEY` e `SLACK_WEBHOOK_URL` em *Settings → Secrets and variables → Actions*.
 
 ## Do demo à produção
