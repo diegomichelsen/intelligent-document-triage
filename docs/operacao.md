@@ -36,7 +36,7 @@ O roteiro (`scripts/gravar_gif.py`, Playwright + ffmpeg): simulador disparando o
 
 ```bash
 python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
-pip install -r requirements.txt                         # OCR: instale também o tesseract-ocr (+ por)
+pip install -r requirements-dev.txt                         # OCR: instale também o tesseract-ocr (+ por)
 python -m src.gerar_dados                               # opcional: os dados já estão no repositório
 python -m src.triagem                                   # processa o lote e atualiza docs/
 pytest                                                  # 30 testes
