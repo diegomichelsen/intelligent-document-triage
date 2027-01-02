@@ -1,6 +1,6 @@
 # API
 fastapi>=0.110
-uvicorn[standard]>=0.29
+uvicorn[standard]>=0.58.0
 httpx>=0.27
 
 # Extração (PDF e OCR). O OCR usa o binário tesseract-ocr (+ tesseract-ocr-por), instalado no Dockerfile/CI.
